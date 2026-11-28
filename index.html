@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RMGV</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080d18;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#101b30;
+ padding:16px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #168cff;
+}
+.logo{font-size:25px;font-weight:bold;color:#29a9ff}
+.status{font-size:11px;color:#aaa}
+h3{margin:18px 12px 10px}
+.stories{
+ display:flex;
+ gap:14px;
+ overflow-x:auto;
+ padding:12px;
+}
+.story{text-align:center;min-width:65px;font-size:12px}
+.circle{
+ width:58px;height:58px;border-radius:50%;
+ border:3px solid #168cff;
+ background:#263a59;
+ display:grid;place-items:center;
+ font-size:23px;
+}
+.upload{
+ margin:12px;padding:15px;
+ background:#101b30;border-radius:12px;
+}
+input,button{
+ padding:11px;border:0;border-radius:8px;
+}
+input[type=text]{width:100%;margin:8px 0}
+button{
+ background:#168cff;color:white;
+ font-weight:bold;cursor:pointer;
+}
+.post{
+ margin:12px;padding:12px;
+ background:#101b30;border-radius:12px;
+}
+.post img,.post video{
+ width:100%;max-height:400px;
+ object-fit:contain;border-radius:9px;
+ margin-top:10px;
+}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{flex:1}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#101b30;display:flex;
+ justify-content:space-around;padding:14px 5px;
+ border-top:1px solid #168cff;
+}
+nav span{font-size:13px}
+#feed{padding-bottom:75px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">RMGV</div>
+ <div class="status" id="firebaseStatus">Connecting...</div>
+</header>
+
+<h3>Stories</h3>
+<div class="stories">
+ <div class="story"><div class="circle">＋</div>Your Story</div>
+ <div class="story"><div class="circle">😊</div>Friend 1</div>
+ <div class="story"><div class="circle">🔥</div>Friend 2</div>
+ <div class="story"><div class="circle">❤️</div>Friend 3</div>
+ <div class="story"><div class="circle">🎵</div>Friend 4</div>
+</div>
+
+<div class="upload">
+ <h3>Create Post</h3>
+ <input type="text" id="caption" placeholder="Write something...">
+ <input type="file" id="media" accept="image/*,video/*">
+ <br><br>
+ <button onclick="addPost()">Share Post</button>
+</div>
+
+<h3>Home Feed</h3>
+<div id="feed"></div>
+
+<nav>
+ <span>🏠 Home</span>
+ <span>🔍 Search</span>
+ <span>＋ Create</span>
+ <span>💬 Chat</span>
+ <span>👤 Profile</span>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+ apiKey: "AIzaSyBebBwT5qZdlQw3bjOSlNqcI2huGlEB3oU",
+ authDomain: "rmgv-17d83.firebaseapp.com",
+ projectId: "rmgv-17d83",
+ storageBucket: "rmgv-17d83.firebasestorage.app",
+ messagingSenderId: "552638811378",
+ appId: "1:552638811378:web:b2bea99a5c054c4b3b946b",
+ measurementId: "G-X1F6QE5Z2E"
+};
+
+try {
+ if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+ }
+ const db = firebase.firestore();
+ document.getElementById("firebaseStatus").innerText =
+ "Firebase Connected";
+} catch(error) {
+ document.getElementById("firebaseStatus").innerText =
+ "Firebase Not Connected";
+}
+
+function addPost(){
+ const file = document.getElementById("media").files[0];
+ const caption = document.getElementById("caption").value;
+
+ if(!file){
+  alert("Please select a photo or video");
+  return;
+ }
+
+ const url = URL.createObjectURL(file);
+ const post = document.createElement("div");
+ post.className = "post";
+
+ const title = document.createElement("p");
+ title.textContent = caption || "New Post";
+ post.appendChild(title);
+
+ let media;
+ if(file.type.startsWith("video/")){
+  media = document.createElement("video");
+  media.controls = true;
+ }else{
+  media = document.createElement("img");
+ }
+ media.src = url;
+ post.appendChild(media);
+
+ const actions = document.createElement("div");
+ actions.className = "actions";
+
+ const like = document.createElement("button");
+ like.textContent = "♡ Like";
+ like.onclick = function(){
+  like.textContent =
+   like.textContent === "♡ Like" ? "♥ Liked" : "♡ Like";
+ };
+
+ const comment = document.createElement("button");
+ comment.textContent = "Comment";
+ comment.onclick = function(){
+  const reply = prompt("Write a comment:");
+  if(reply){
+   const message = document.createElement("p");
+   message.textContent = "💬 " + reply;
+   post.appendChild(message);
+  }
+ };
+
+ actions.appendChild(like);
+ actions.appendChild(comment);
+ post.appendChild(actions);
+
+ document.getElementById("feed").prepend(post);
+ document.getElementById("caption").value = "";
+ document.getElementById("media").value = "";
+}
+</script>
+
+</body>
+</html>
