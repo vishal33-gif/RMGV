@@ -5,74 +5,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RMGV</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#080d18;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#101b30;
- padding:16px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #168cff;
-}
+body{margin:0;background:#080d18;color:white;font-family:Arial}
+header{background:#101b30;padding:16px;display:flex;justify-content:space-between;border-bottom:1px solid #168cff}
 .logo{font-size:25px;font-weight:bold;color:#29a9ff}
-.status{font-size:11px;color:#aaa}
-h3{margin:18px 12px 10px}
-.stories{
- display:flex;
- gap:14px;
- overflow-x:auto;
- padding:12px;
-}
+.status{font-size:12px;color:#aaa}
+.login{max-width:400px;margin:50px auto;padding:20px;background:#101b30;border-radius:12px}
+h2,h3{text-align:center}
+input,button{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px}
+button{background:#168cff;color:white;font-weight:bold}
+#app{display:none;padding-bottom:75px}
+.stories{display:flex;gap:12px;overflow:auto;padding:12px}
 .story{text-align:center;min-width:65px;font-size:12px}
-.circle{
- width:58px;height:58px;border-radius:50%;
- border:3px solid #168cff;
- background:#263a59;
- display:grid;place-items:center;
- font-size:23px;
-}
-.upload{
- margin:12px;padding:15px;
- background:#101b30;border-radius:12px;
-}
-input,button{
- padding:11px;border:0;border-radius:8px;
-}
-input[type=text]{width:100%;margin:8px 0}
-button{
- background:#168cff;color:white;
- font-weight:bold;cursor:pointer;
-}
-.post{
- margin:12px;padding:12px;
- background:#101b30;border-radius:12px;
-}
-.post img,.post video{
- width:100%;max-height:400px;
- object-fit:contain;border-radius:9px;
- margin-top:10px;
-}
-.actions{display:flex;gap:10px;margin-top:12px}
-.actions button{flex:1}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#101b30;display:flex;
- justify-content:space-around;padding:14px 5px;
- border-top:1px solid #168cff;
-}
-nav span{font-size:13px}
-#feed{padding-bottom:75px}
+.circle{width:58px;height:58px;border-radius:50%;border:3px solid #168cff;background:#263a59;display:grid;place-items:center;font-size:23px}
+.upload,.post{margin:12px;padding:15px;background:#101b30;border-radius:12px}
+.post img,.post video{width:100%;max-height:400px;object-fit:contain;margin-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101b30;display:flex;justify-content:space-around;padding:15px 3px}
+nav span{font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -80,25 +32,37 @@ nav span{font-size:13px}
  <div class="status" id="firebaseStatus">Connecting...</div>
 </header>
 
-<h3>Stories</h3>
-<div class="stories">
- <div class="story"><div class="circle">＋</div>Your Story</div>
- <div class="story"><div class="circle">😊</div>Friend 1</div>
- <div class="story"><div class="circle">🔥</div>Friend 2</div>
- <div class="story"><div class="circle">❤️</div>Friend 3</div>
- <div class="story"><div class="circle">🎵</div>Friend 4</div>
+<div class="login" id="loginPage">
+ <h2>Welcome to RMGV</h2>
+ <p>Login with your phone number</p>
+ <input id="phone" type="tel" placeholder="10 digit mobile number" maxlength="10">
+ <div id="recaptcha-container"></div>
+ <button onclick="sendOTP()">Send OTP</button>
+ <input id="otp" type="text" placeholder="Enter OTP">
+ <button onclick="verifyOTP()">Verify OTP</button>
+ <p id="message"></p>
 </div>
 
-<div class="upload">
- <h3>Create Post</h3>
- <input type="text" id="caption" placeholder="Write something...">
- <input type="file" id="media" accept="image/*,video/*">
- <br><br>
- <button onclick="addPost()">Share Post</button>
-</div>
+<div id="app">
+ <h3>Stories</h3>
+ <div class="stories">
+  <div class="story"><div class="circle">＋</div>Your Story</div>
+  <div class="story"><div class="circle">😊</div>Friend 1</div>
+  <div class="story"><div class="circle">🔥</div>Friend 2</div>
+  <div class="story"><div class="circle">❤️</div>Friend 3</div>
+ </div>
 
-<h3>Home Feed</h3>
-<div id="feed"></div>
+ <div class="upload">
+  <h3>Create Post</h3>
+  <input type="text" id="caption" placeholder="Write something...">
+  <input type="file" id="media" accept="image/*,video/*">
+  <button onclick="addPost()">Share Post</button>
+ </div>
+
+ <h3>Home Feed</h3>
+ <div id="feed"></div>
+ <button onclick="logout()">Logout</button>
+</div>
 
 <nav>
  <span>🏠 Home</span>
@@ -109,7 +73,7 @@ nav span{font-size:13px}
 </nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 
 <script>
 const firebaseConfig = {
@@ -122,75 +86,103 @@ const firebaseConfig = {
  measurementId: "G-X1F6QE5Z2E"
 };
 
-try {
- if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
- }
- const db = firebase.firestore();
- document.getElementById("firebaseStatus").innerText =
- "Firebase Connected";
-} catch(error) {
- document.getElementById("firebaseStatus").innerText =
- "Firebase Not Connected";
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+let confirmationResult;
+let recaptchaVerifier;
+
+document.getElementById("firebaseStatus").innerText="Firebase Connected";
+
+function showMessage(msg){
+ document.getElementById("message").innerText=msg;
 }
 
-function addPost(){
- const file = document.getElementById("media").files[0];
- const caption = document.getElementById("caption").value;
+async function sendOTP(){
+ const number=document.getElementById("phone").value.trim();
 
- if(!file){
-  alert("Please select a photo or video");
+ if(!/^[0-9]{10}$/.test(number)){
+  showMessage("Enter a valid 10 digit number");
   return;
  }
 
- const url = URL.createObjectURL(file);
- const post = document.createElement("div");
- post.className = "post";
+ try{
+  if(!recaptchaVerifier){
+   recaptchaVerifier=new firebase.auth.RecaptchaVerifier(
+    "recaptcha-container",
+    {size:"normal"},
+    auth
+   );
+   await recaptchaVerifier.render();
+  }
 
- const title = document.createElement("p");
- title.textContent = caption || "New Post";
+  confirmationResult=await auth.signInWithPhoneNumber("+91"+number,recaptchaVerifier);
+  showMessage("OTP sent successfully");
+ }catch(error){
+  showMessage(error.message);
+ }
+}
+
+async function verifyOTP(){
+ const otp=document.getElementById("otp").value.trim();
+
+ if(!confirmationResult){
+  showMessage("First send OTP");
+  return;
+ }
+
+ try{
+  await confirmationResult.confirm(otp);
+  showMessage("Login successful");
+ }catch(error){
+  showMessage("Invalid OTP. Try again.");
+ }
+}
+
+auth.onAuthStateChanged(user=>{
+ if(user){
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("app").style.display="block";
+ }else{
+  document.getElementById("loginPage").style.display="block";
+  document.getElementById("app").style.display="none";
+ }
+});
+
+function logout(){
+ auth.signOut();
+}
+
+function addPost(){
+ const file=document.getElementById("media").files[0];
+ const caption=document.getElementById("caption").value;
+
+ if(!file){
+  alert("Select a photo or video");
+  return;
+ }
+
+ const url=URL.createObjectURL(file);
+ const post=document.createElement("div");
+ post.className="post";
+
+ const title=document.createElement("p");
+ title.textContent=caption || "New Post";
  post.appendChild(title);
 
  let media;
  if(file.type.startsWith("video/")){
-  media = document.createElement("video");
-  media.controls = true;
+  media=document.createElement("video");
+  media.controls=true;
  }else{
-  media = document.createElement("img");
+  media=document.createElement("img");
  }
- media.src = url;
+ media.src=url;
  post.appendChild(media);
 
- const actions = document.createElement("div");
- actions.className = "actions";
-
- const like = document.createElement("button");
- like.textContent = "♡ Like";
- like.onclick = function(){
-  like.textContent =
-   like.textContent === "♡ Like" ? "♥ Liked" : "♡ Like";
- };
-
- const comment = document.createElement("button");
- comment.textContent = "Comment";
- comment.onclick = function(){
-  const reply = prompt("Write a comment:");
-  if(reply){
-   const message = document.createElement("p");
-   message.textContent = "💬 " + reply;
-   post.appendChild(message);
-  }
- };
-
- actions.appendChild(like);
- actions.appendChild(comment);
- post.appendChild(actions);
-
  document.getElementById("feed").prepend(post);
- document.getElementById("caption").value = "";
- document.getElementById("media").value = "";
+ document.getElementById("caption").value="";
+ document.getElementById("media").value="";
 }
 </script>
-
 </body>
 </html>
