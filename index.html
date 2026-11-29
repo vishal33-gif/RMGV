@@ -96,7 +96,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const stamp=()=>firebase.firestore.FieldValue.serverTimestamp();
 function msg(id,t){$(id).textContent=t}
-function showMoreMenu(){$("moreMenu").classList.toggle("hidden")}function hideMoreMenu(){$("moreMenu").classList.add("hidden")}\nfunction showTab(tab){hideMoreMenu();document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));$("tab-"+tab).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="saved")loadSaved()}
+function showMoreMenu(){$("moreMenu").classList.toggle("hidden")}function hideMoreMenu(){$("moreMenu").classList.add("hidden")}
+function showTab(tab){hideMoreMenu();document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));$("tab-"+tab).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="saved")loadSaved()}
 async function signup(){try{const c=await auth.createUserWithEmailAndPassword($("authEmail").value.trim(),$("authPass").value);await c.user.updateProfile({displayName:$("authName").value.trim()||"RMGV Member"});await db.collection("users").doc(c.user.uid).set({uid:c.user.uid,name:c.user.displayName,email:c.user.email,bio:"",photo:"",privacy:"public",createdAt:stamp()},{merge:true});msg("authMsg","Account created.")}catch(e){msg("authMsg",e.message)}}
 async function login(){try{await auth.signInWithEmailAndPassword($("authEmail").value.trim(),$("authPass").value)}catch(e){msg("authMsg",e.message)}}
 async function logout(){if(chatUnsub)chatUnsub();if(feedUnsub)feedUnsub();await auth.signOut()}
