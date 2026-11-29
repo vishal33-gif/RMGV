@@ -1,76 +1,61 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="gu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RMGV</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial}
-header{background:#101b30;padding:16px;display:flex;justify-content:space-between;border-bottom:1px solid #168cff}
-.logo{font-size:25px;font-weight:bold;color:#29a9ff}
-.status{font-size:12px;color:#aaa}
-.login{max-width:400px;margin:50px auto;padding:20px;background:#101b30;border-radius:12px}
-h2,h3{text-align:center}
-input,button{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px}
-button{background:#168cff;color:white;font-weight:bold}
-#app{display:none;padding-bottom:75px}
-.stories{display:flex;gap:12px;overflow:auto;padding:12px}
-.story{text-align:center;min-width:65px;font-size:12px}
-.circle{width:58px;height:58px;border-radius:50%;border:3px solid #168cff;background:#263a59;display:grid;place-items:center;font-size:23px}
-.upload,.post{margin:12px;padding:15px;background:#101b30;border-radius:12px}
-.post img,.post video{width:100%;max-height:400px;object-fit:contain;margin-top:10px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#101b30;display:flex;justify-content:space-around;padding:15px 3px}
-nav span{font-size:12px}
+body{
+ margin:0;background:#080d18;color:white;
+ font-family:Arial,sans-serif;
+ display:flex;justify-content:center;
+ align-items:center;min-height:100vh;
+}
+.card{
+ width:90%;max-width:380px;
+ background:#101b30;padding:25px;
+ border-radius:16px;text-align:center;
+}
+h1{color:#36a3ff}
+input,button{
+ width:100%;padding:14px;margin:9px 0;
+ border:0;border-radius:8px;font-size:16px;
+}
+input{background:#fff;color:#111}
+button{background:#1688ef;color:white;font-weight:bold}
+#message{color:#ffd166;font-size:14px}
+.hidden{display:none}
 </style>
 </head>
 <body>
+<div class="card">
+<h1>RMGV</h1>
+<p>Welcome to RMGV</p>
 
-<header>
- <div class="logo">RMGV</div>
- <div class="status" id="firebaseStatus">Connecting...</div>
-</header>
+<div id="login">
+<input id="phone" type="tel"
+placeholder="10 digit mobile number"
+maxlength="10">
+<div id="recaptcha-container"></div>
+<button onclick="sendOTP()">Send OTP</button>
 
-<div class="login" id="loginPage">
- <h2>Welcome to RMGV</h2>
- <p>Login with your phone number</p>
- <input id="phone" type="tel" placeholder="10 digit mobile number" maxlength="10">
- <div id="recaptcha-container"></div>
- <button onclick="sendOTP()">Send OTP</button>
- <input id="otp" type="text" placeholder="Enter OTP">
- <button onclick="verifyOTP()">Verify OTP</button>
- <p id="message"></p>
+<div id="otp-area" class="hidden">
+<input id="otp" type="text"
+placeholder="Enter OTP" maxlength="6">
+<button onclick="verifyOTP()">Verify OTP</button>
+</div>
 </div>
 
-<div id="app">
- <h3>Stories</h3>
- <div class="stories">
-  <div class="story"><div class="circle">＋</div>Your Story</div>
-  <div class="story"><div class="circle">😊</div>Friend 1</div>
-  <div class="story"><div class="circle">🔥</div>Friend 2</div>
-  <div class="story"><div class="circle">❤️</div>Friend 3</div>
- </div>
-
- <div class="upload">
-  <h3>Create Post</h3>
-  <input type="text" id="caption" placeholder="Write something...">
-  <input type="file" id="media" accept="image/*,video/*">
-  <button onclick="addPost()">Share Post</button>
- </div>
-
- <h3>Home Feed</h3>
- <div id="feed"></div>
- <button onclick="logout()">Logout</button>
+<div id="welcome" class="hidden">
+<h2>Login Successful!</h2>
+<p>Welcome to RMGV</p>
+<button onclick="logout()">Logout</button>
 </div>
 
-<nav>
- <span>🏠 Home</span>
- <span>🔍 Search</span>
- <span>＋ Create</span>
- <span>💬 Chat</span>
- <span>👤 Profile</span>
-</nav>
+<p id="message"></p>
+</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -88,100 +73,64 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
+
 let confirmationResult;
-let recaptchaVerifier;
 
-document.getElementById("firebaseStatus").innerText="Firebase Connected";
+window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+ "recaptcha-container",
+ {size:"normal"}
+);
 
-function showMessage(msg){
- document.getElementById("message").innerText=msg;
-}
+recaptchaVerifier.render();
 
-async function sendOTP(){
- const number=document.getElementById("phone").value.trim();
+function sendOTP(){
+ const number = document.getElementById("phone").value.trim();
+ const message = document.getElementById("message");
 
  if(!/^[0-9]{10}$/.test(number)){
-  showMessage("Enter a valid 10 digit number");
+  message.innerText="Enter a valid 10 digit number";
   return;
  }
 
- try{
-  if(!recaptchaVerifier){
-   recaptchaVerifier=new firebase.auth.RecaptchaVerifier(
-    "recaptcha-container",
-    {size:"normal"},
-    auth
-   );
-   await recaptchaVerifier.render();
-  }
-
-  confirmationResult=await auth.signInWithPhoneNumber("+91"+number,recaptchaVerifier);
-  showMessage("OTP sent successfully");
- }catch(error){
-  showMessage(error.message);
- }
+ message.innerText="Please wait...";
+ auth.signInWithPhoneNumber("+91"+number,recaptchaVerifier)
+ .then(result=>{
+  confirmationResult=result;
+  document.getElementById("otp-area").classList.remove("hidden");
+  message.innerText="OTP step ready. Enter your test code.";
+ })
+ .catch(error=>{
+  message.innerText=error.code+" : "+error.message;
+  recaptchaVerifier.clear();
+  window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+   "recaptcha-container",{size:"normal"}
+  );
+  recaptchaVerifier.render();
+ });
 }
 
-async function verifyOTP(){
- const otp=document.getElementById("otp").value.trim();
-
+function verifyOTP(){
+ const code=document.getElementById("otp").value.trim();
  if(!confirmationResult){
-  showMessage("First send OTP");
+  document.getElementById("message").innerText="Send OTP first";
   return;
  }
 
- try{
-  await confirmationResult.confirm(otp);
-  showMessage("Login successful");
- }catch(error){
-  showMessage("Invalid OTP. Try again.");
- }
+ confirmationResult.confirm(code)
+ .then(()=>{
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("welcome").classList.remove("hidden");
+  document.getElementById("message").innerText="";
+ })
+ .catch(error=>{
+  document.getElementById("message").innerText=error.code+" : "+error.message;
+ });
 }
-
-auth.onAuthStateChanged(user=>{
- if(user){
-  document.getElementById("loginPage").style.display="none";
-  document.getElementById("app").style.display="block";
- }else{
-  document.getElementById("loginPage").style.display="block";
-  document.getElementById("app").style.display="none";
- }
-});
 
 function logout(){
- auth.signOut();
-}
-
-function addPost(){
- const file=document.getElementById("media").files[0];
- const caption=document.getElementById("caption").value;
-
- if(!file){
-  alert("Select a photo or video");
-  return;
- }
-
- const url=URL.createObjectURL(file);
- const post=document.createElement("div");
- post.className="post";
-
- const title=document.createElement("p");
- title.textContent=caption || "New Post";
- post.appendChild(title);
-
- let media;
- if(file.type.startsWith("video/")){
-  media=document.createElement("video");
-  media.controls=true;
- }else{
-  media=document.createElement("img");
- }
- media.src=url;
- post.appendChild(media);
-
- document.getElementById("feed").prepend(post);
- document.getElementById("caption").value="";
- document.getElementById("media").value="";
+ auth.signOut().then(()=>{
+  location.reload();
+ });
 }
 </script>
 </body>
