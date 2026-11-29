@@ -13,7 +13,7 @@
 <body>
 <header class="top"><div class="topin"><button class="top-action" title="Create post" onclick="showTab('home');setTimeout(()=>document.getElementById('postText').focus(),50)">＋</button><div class="brand">RMGV</div><div class="row" style="flex:0;align-items:center"><span id="who" class="muted small"></span><button class="top-action" title="Notifications" onclick="alert('Notifications will appear here when notification service is connected.')">♡</button><button id="logout" class="ghost hidden" onclick="logout()">Log out</button></div></div></header>
 
-<section id="authView" class="wrap auth hidden">
+<section id="authView" class="wrap auth">
  <div class="panel">
   <h1>Welcome to RMGV</h1><p class="muted">Connect • Create • Discover</p>
   <input id="authName" class="field" placeholder="Your name (for sign up)">
@@ -24,7 +24,7 @@
  </div>
 </section>
 
-<main id="appView" class="wrap">
+<main id="appView" class="wrap hidden">
  <nav class="nav">
   <button data-tab="home" class="active" title="Home" onclick="showTab('home')"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span class="nav-label">Home</span></button>
   <button data-tab="reels" title="Reels" onclick="showTab('reels')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4z"/></svg><span class="nav-label">Reels</span></button>
@@ -110,16 +110,25 @@ async function login(){try{await auth.signInWithEmailAndPassword($("authEmail").
 async function logout(){if(chatUnsub)chatUnsub();if(feedUnsub)feedUnsub();await auth.signOut()}
 auth.onAuthStateChanged(async u=>{
  me=u;
- $("authView").classList.add("hidden");
- $("appView").classList.remove("hidden");
  $("logout").classList.add("hidden");
  $("settingsLogout").classList.toggle("hidden",!u);
  $("menuLogin").classList.toggle("hidden",!!u);
  $("who").textContent=u?(u.displayName||u.email):"";
- if(u){try{await loadProfile()}catch(e){profile={};$("miniProfile").textContent="Profile error: "+e.message}}
- else{profile={};$("miniProfile").textContent="Browsing as guest";}
- loadStories().catch(e=>{$("storyList").textContent="Stories unavailable: "+e.message});loadPosts();loadCollection("reels","reelFeed");loadCollection("reels","homeReels");loadCollection("videos","videoFeed");loadCollection("businessIdeas","ideaFeed");
- if(!u&&chatUnsub){chatUnsub();chatUnsub=null}
+ $("authView").classList.toggle("hidden",!!u);
+ $("appView").classList.toggle("hidden",!u);
+ if(!u){
+  profile={};
+  if(chatUnsub){chatUnsub();chatUnsub=null}
+  if(feedUnsub){feedUnsub();feedUnsub=null}
+  return;
+ }
+ try{await loadProfile()}catch(e){profile={};$("miniProfile").textContent="Profile error: "+e.message}
+ loadStories().catch(e=>{$("storyList").textContent="Stories unavailable: "+e.message});
+ loadPosts();
+ loadCollection("reels","reelFeed");
+ loadCollection("reels","homeReels");
+ loadCollection("videos","videoFeed");
+ loadCollection("businessIdeas","ideaFeed");
 });
 async function loadProfile(){const s=await db.collection("users").doc(me.uid).get();profile=s.exists?s.data():{};$("profileName").value=profile.name||me.displayName||"";$("profileBio").value=profile.bio||"";$("profilePrivacy").value=profile.privacy||"public";$("profilePhotoPreview").src=profile.photo||"";$("miniProfile").innerHTML=`<b>${esc(profile.name||me.displayName||"RMGV Member")}</b><p>${esc(profile.bio||"Add a short bio")}</p><span class="pill">${esc(profile.privacy||"public")}</span>`}
 async function uploadToStorage(file,folder){if(!file)throw Error("Choose a file first.");if(file.size>100*1024*1024)throw Error("File is larger than 100 MB.");const path=`${folder}/${me.uid}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;const {data,error}=await sb.storage.from("Videos").upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;const {data:urlData}=sb.storage.from("Videos").getPublicUrl(data.path);return urlData.publicUrl}
