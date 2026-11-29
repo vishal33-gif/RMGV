@@ -10,46 +10,136 @@
 body{
  margin:0;background:#080d18;color:white;
  font-family:Arial,sans-serif;
- display:flex;justify-content:center;
- align-items:center;min-height:100vh;
+}
+header{
+ background:#101b30;padding:15px 18px;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #263c5c;
+ position:sticky;top:0;z-index:5;
+}
+header h1{margin:0;color:#36a3ff;font-size:25px}
+button{
+ border:0;border-radius:8px;padding:12px;
+ background:#1688ef;color:white;
+ font-size:15px;font-weight:bold;cursor:pointer;
+}
+input,textarea{
+ width:100%;padding:13px;margin:8px 0;
+ border:0;border-radius:8px;font-size:15px;
+ background:white;color:#111;
 }
 .card{
+ background:#101b30;padding:18px;
+ border-radius:14px;margin:14px 0;
+}
+#login{
  width:90%;max-width:380px;
- background:#101b30;padding:25px;
- border-radius:16px;text-align:center;
+ margin:70px auto;background:#101b30;
+ padding:24px;border-radius:16px;text-align:center;
 }
-h1{color:#36a3ff}
-input,button{
- width:100%;padding:14px;margin:9px 0;
- border:0;border-radius:8px;font-size:16px;
-}
-input{background:white;color:#111}
-button{background:#1688ef;color:white;font-weight:bold}
+#login h1{color:#36a3ff}
 #message{color:#ffd166;font-size:14px}
+#home{display:none;max-width:650px;margin:auto;padding:12px}
+.section-title{color:#55b5ff;margin-top:24px}
+.stories{display:flex;gap:12px;overflow-x:auto}
+.story{
+ min-width:75px;height:95px;border-radius:14px;
+ background:#243e66;display:flex;
+ align-items:center;justify-content:center;
+ text-align:center;font-size:13px;padding:5px;
+}
+.post{background:#101b30;padding:16px;border-radius:14px;margin:14px 0}
+.post small{color:#9eb5d3}
+.post p{line-height:1.5}
+.video-box{
+ background:#172a45;height:155px;border-radius:10px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:42px;margin:10px 0;
+}
+.idea{border-left:3px solid #1688ef;padding-left:12px}
+#postMessage{min-height:75px;resize:vertical}
+.hidden{display:none}
 </style>
 </head>
 <body>
 
-<div class="card">
+<header>
 <h1>RMGV</h1>
-<p>Welcome to RMGV</p>
+<button id="topLogout" style="display:none" onclick="logout()">Logout</button>
+</header>
 
 <div id="login">
+<h1>Welcome to RMGV</h1>
+<p>Connect • Share • Grow</p>
+
 <input id="email" type="email" placeholder="Email address">
 <input id="password" type="password" placeholder="Password">
 
-<button onclick="login()">Login</button>
-<button onclick="signup()">Create Account</button>
-</div>
-
-<div id="welcome" style="display:none">
-<h2>Login Successful!</h2>
-<p>Welcome to RMGV 🎉</p>
-<button onclick="logout()">Logout</button>
-</div>
-
+<button style="width:100%" onclick="login()">Login</button>
+<button style="width:100%;background:#263e60" onclick="signup()">Create Account</button>
 <p id="message"></p>
 </div>
+
+<main id="home">
+
+<h2>🏠 Home Feed</h2>
+<p>Welcome to RMGV Community!</p>
+
+<h3 class="section-title">📸 Stories</h3>
+<div class="stories">
+<div class="story">➕<br>Your Story</div>
+<div class="story">🌟<br>Friends</div>
+<div class="story">🎨<br>Creators</div>
+<div class="story">🌍<br>Community</div>
+</div>
+
+<h3 class="section-title">✍️ Create a Post</h3>
+<div class="card">
+<textarea id="postMessage" placeholder="What's on your mind?"></textarea>
+<button style="width:100%" onclick="addPost()">Publish Post</button>
+</div>
+
+<h3 class="section-title">📰 Latest Posts</h3>
+<div id="feed">
+<div class="post">
+<strong>RMGV Community</strong>
+<p>Welcome to RMGV! Share your ideas and connect with people.</p>
+<small>Community post</small>
+</div>
+</div>
+
+<h3 class="section-title">🎬 Short Videos</h3>
+<div class="post">
+<div class="video-box">▶️</div>
+<strong>Short Video</strong>
+<p>Short video section is ready for content.</p>
+</div>
+
+<h3 class="section-title">🎥 Long Videos</h3>
+<div class="post">
+<div class="video-box">▶️</div>
+<strong>Long Video</strong>
+<p>Long video section is ready for content.</p>
+</div>
+
+<h3 class="section-title">💡 Business Ideas</h3>
+<div class="card idea">
+<strong>Online Business</strong>
+<p>Learn about online shops and digital services.</p>
+</div>
+<div class="card idea">
+<strong>Creative Business</strong>
+<p>Explore ideas for art, design and content creation.</p>
+</div>
+<div class="card idea">
+<strong>Local Business</strong>
+<p>Discover ways to share local products and services.</p>
+</div>
+
+<p style="text-align:center;color:#8da5c5;padding:20px">
+RMGV • Connect • Share • Grow
+</p>
+</main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -75,20 +165,34 @@ function getDetails(){
  };
 }
 
+function showMessage(message){
+ document.getElementById("message").innerText=message;
+}
+
 function login(){
  const {email,password}=getDetails();
+ if(!email || !password){
+  showMessage("Enter email and password.");
+  return;
+ }
+ showMessage("Please wait...");
  auth.signInWithEmailAndPassword(email,password)
- .catch(error=>{
-  document.getElementById("message").innerText=error.message;
- });
+ .catch(error=>showMessage(error.message));
 }
 
 function signup(){
  const {email,password}=getDetails();
+ if(!email || !password){
+  showMessage("Enter email and password.");
+  return;
+ }
+ if(password.length<6){
+  showMessage("Password must be at least 6 characters.");
+  return;
+ }
+ showMessage("Creating account...");
  auth.createUserWithEmailAndPassword(email,password)
- .catch(error=>{
-  document.getElementById("message").innerText=error.message;
- });
+ .catch(error=>showMessage(error.message));
 }
 
 function logout(){
@@ -96,15 +200,39 @@ function logout(){
 }
 
 auth.onAuthStateChanged(user=>{
- if(user){
-  document.getElementById("login").style.display="none";
-  document.getElementById("welcome").style.display="block";
-  document.getElementById("message").innerText="";
- }else{
-  document.getElementById("login").style.display="block";
-  document.getElementById("welcome").style.display="none";
- }
+ document.getElementById("login").style.display=user?"none":"block";
+ document.getElementById("home").style.display=user?"block":"none";
+ document.getElementById("topLogout").style.display=user?"block":"none";
+ if(!user) showMessage("");
 });
+
+function addPost(){
+ const box=document.getElementById("postMessage");
+ const message=box.value.trim();
+ if(!message){
+  alert("Please write something first.");
+  return;
+ }
+ const post=document.createElement("div");
+ post.className="post";
+
+ const title=document.createElement("strong");
+ title.innerText="You";
+
+ const content=document.createElement("p");
+ content.innerText=message;
+
+ const time=document.createElement("small");
+ time.innerText="Just now";
+
+ post.appendChild(title);
+ post.appendChild(content);
+ post.appendChild(time);
+
+ document.getElementById("feed").prepend(post);
+ box.value="";
+}
 </script>
 </body>
-</html>
+ </html>
+ 
