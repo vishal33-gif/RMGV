@@ -5,24 +5,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RMGV</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
 header{background:#101b30;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263c5c;position:sticky;top:0;z-index:5}
 header h1{margin:0;color:#36a3ff;font-size:25px}
 button{border:0;border-radius:8px;padding:11px;background:#1688ef;color:white;font-size:14px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
-input,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font-size:15px;background:white;color:#111}
+button:disabled{opacity:.5}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font-size:15px;background:white;color:#111}
 textarea{resize:vertical}
 #login{width:90%;max-width:380px;margin:65px auto;background:#101b30;padding:24px;border-radius:16px;text-align:center}
 #login h1{color:#36a3ff}
 #message,#postStatus{color:#ffd166;font-size:14px;overflow-wrap:anywhere}
-#home{display:none;max-width:680px;margin:auto;padding:12px}
-.section-title{color:#55b5ff;margin-top:24px}
-.card,.profile-card{background:#101b30;padding:18px;border-radius:14px;margin:14px 0}
+#home{display:none;max-width:720px;margin:auto;padding:12px}
+.section-title{color:#55b5ff;margin-top:25px}
+.card,.profile-card,.post{background:#101b30;padding:16px;border-radius:14px;margin:14px 0;overflow-wrap:anywhere}
 .stories{display:flex;gap:12px;overflow-x:auto}
 .story{min-width:75px;height:95px;border-radius:14px;background:#243e66;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;padding:5px}
-.post{background:#101b30;padding:16px;border-radius:14px;margin:14px 0;overflow-wrap:anywhere}
 .post small{color:#9eb5d3}
 .post p{line-height:1.5;white-space:pre-wrap}
 .post-header{display:flex;gap:10px;align-items:center;margin-bottom:12px}
@@ -48,12 +48,16 @@ textarea{resize:vertical}
 .profile-info small{color:#9eb5d3;overflow-wrap:anywhere}
 .profile-bio{color:#c5d6eb;white-space:pre-wrap}
 #profilePhoto{background:#172a45;color:white}
-#postMessage{min-height:85px}
-.video-box{background:#172a45;height:155px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:42px;margin:10px 0}
+video{width:100%;max-height:420px;background:#000;border-radius:10px;margin-top:10px}
 .idea{border-left:3px solid #1688ef;padding-left:12px}
 .empty{text-align:center;color:#9eb5d3;padding:18px}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin:15px 0}
+.tabs button{white-space:nowrap;background:#263e60}
+.tabs button.active{background:#1688ef}
+.hidden{display:none!important}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -72,9 +76,19 @@ textarea{resize:vertical}
 </div>
 
 <main id="home">
-<h2>🏠 Home Feed</h2>
+
+<h2>🏠 RMGV Home</h2>
 <p>Welcome to RMGV Community!</p>
 
+<div class="tabs">
+<button class="active" onclick="showSection('mainFeed',this)">Home</button>
+<button onclick="showSection('videoSection',this)">Videos</button>
+<button onclick="showSection('businessSection',this)">Business</button>
+<button onclick="showSection('profileSection',this)">Profile</button>
+</div>
+
+<!-- PROFILE -->
+<section id="profileSection" class="hidden">
 <h3 class="section-title">👤 My Profile</h3>
 <div class="profile-card">
  <div class="profile-top">
@@ -84,7 +98,6 @@ textarea{resize:vertical}
    <small id="profileEmail"></small>
   </div>
  </div>
-
  <label for="profilePhoto">📷 Choose Profile Photo</label>
  <input id="profilePhoto" type="file" accept="image/*">
  <input id="profileName" placeholder="Your Name" maxlength="40">
@@ -92,7 +105,10 @@ textarea{resize:vertical}
  <button style="width:100%" onclick="saveProfile()">Save Profile</button>
  <p id="profileStatus" class="status"></p>
 </div>
+</section>
 
+<!-- HOME FEED -->
+<section id="mainFeed">
 <h3 class="section-title">📸 Stories</h3>
 <div class="stories">
  <div class="story">➕<br>Your Story</div>
@@ -105,39 +121,50 @@ textarea{resize:vertical}
 <div class="card">
  <textarea id="postMessage" placeholder="What's on your mind?" maxlength="1000"></textarea>
  <button style="width:100%" onclick="addPost()">Publish Post</button>
- <p id="postStatus"></p>
+ <p id="postStatus" class="status"></p>
 </div>
 
 <h3 class="section-title">📰 Latest Posts</h3>
 <div id="feed"><p class="empty">Loading posts...</p></div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videoSection" class="hidden">
+<h3 class="section-title">🎬 Upload Video</h3>
+<div class="card">
+ <input id="videoTitle" placeholder="Video title" maxlength="100">
+ <textarea id="videoDescription" placeholder="Video description..." maxlength="500"></textarea>
+ <select id="videoType">
+  <option value="short">Short Video</option>
+  <option value="long">Long Video</option>
+ </select>
+ <input id="videoFile" type="file" accept="video/*">
+ <button style="width:100%" id="uploadVideoBtn" onclick="uploadVideo()">Upload Video</button>
+ <p id="videoStatus" class="status"></p>
+ <small>Maximum upload size: 50 MB. Short videos should be up to 60 seconds.</small>
+</div>
 
 <h3 class="section-title">🎬 Short Videos</h3>
-<div class="post">
- <div class="video-box">▶️</div>
- <strong>Short Video</strong>
- <p>Short video section is ready for content.</p>
-</div>
+<div id="shortVideos"><p class="empty">Loading short videos...</p></div>
 
 <h3 class="section-title">🎥 Long Videos</h3>
-<div class="post">
- <div class="video-box">▶️</div>
- <strong>Long Video</strong>
- <p>Long video section is ready for content.</p>
+<div id="longVideos"><p class="empty">Loading long videos...</p></div>
+</section>
+
+<!-- BUSINESS IDEAS -->
+<section id="businessSection" class="hidden">
+<h3 class="section-title">💡 Share a Business Idea</h3>
+<div class="card">
+ <input id="ideaTitle" placeholder="Business idea title" maxlength="100">
+ <textarea id="ideaDescription" placeholder="Explain your business idea..." maxlength="1500"></textarea>
+ <input id="ideaCategory" placeholder="Category (Online, Local, Creative...)" maxlength="50">
+ <button style="width:100%" onclick="addBusinessIdea()">Publish Business Idea</button>
+ <p id="ideaStatus" class="status"></p>
 </div>
 
-<h3 class="section-title">💡 Business Ideas</h3>
-<div class="card idea">
- <strong>Online Business</strong>
- <p>Learn about online shops and digital services.</p>
-</div>
-<div class="card idea">
- <strong>Creative Business</strong>
- <p>Explore ideas for art, design and content creation.</p>
-</div>
-<div class="card idea">
- <strong>Local Business</strong>
- <p>Discover ways to share local products and services.</p>
-</div>
+<h3 class="section-title">🌟 Community Business Ideas</h3>
+<div id="businessFeed"><p class="empty">Loading ideas...</p></div>
+</section>
 
 <p style="text-align:center;color:#8da5c5;padding:20px">
 RMGV • Connect • Share • Grow
@@ -147,8 +174,10 @@ RMGV • Connect • Share • Grow
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+/* FIREBASE CONFIG */
 const firebaseConfig = {
  apiKey: "AIzaSyBebBwT5qZdlQw3bjOSlNqcI2huGlEB3oU",
  authDomain: "rmgv-17d83.firebaseapp.com",
@@ -163,18 +192,44 @@ firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth();
 const db=firebase.firestore();
 
+/* SUPABASE CONFIG */
+const SUPABASE_URL="https://qggzkveiwrrbgilwxkmx.supabase.co";
+const SUPABASE_KEY="sb_publishable_iJr9o5ZimnumYOD20d5ehQ_yEcHD6Fy";
+
+const supabaseClient=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY,
+ {
+  accessToken: async()=>{
+   const user=auth.currentUser;
+   if(!user)return null;
+   return await user.getIdToken();
+  }
+ }
+);
+
 let unsubscribePosts=null;
 let unsubscribeProfile=null;
+let unsubscribeVideos=null;
+let unsubscribeIdeas=null;
 let childListeners=[];
 let pendingPhoto=null;
 let currentProfile={name:"RMGV Member",bio:"",photo:""};
 
-function el(id){
- return document.getElementById(id);
-}
+function el(id){return document.getElementById(id)}
 
 function showMessage(message){
  el("message").innerText=message;
+}
+
+function showSection(sectionId,button){
+ ["mainFeed","videoSection","businessSection","profileSection"].forEach(id=>{
+  el(id).classList.add("hidden");
+ });
+ el(sectionId).classList.remove("hidden");
+
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
 }
 
 function getDetails(){
@@ -184,6 +239,7 @@ function getDetails(){
  };
 }
 
+/* AUTH */
 function login(){
  const {email,password}=getDetails();
  if(!email||!password){
@@ -214,6 +270,7 @@ function logout(){
  auth.signOut().catch(error=>showMessage(error.message));
 }
 
+/* AVATAR */
 function makeAvatar(photo,name,className="avatar"){
  const avatar=document.createElement("div");
  avatar.className=className;
@@ -236,6 +293,7 @@ function renderProfileAvatar(photo,name){
  old.replaceWith(avatar);
 }
 
+/* PROFILE PHOTO */
 function previewProfilePhoto(event){
  const file=event.target.files[0];
  if(!file)return;
@@ -255,45 +313,26 @@ function previewProfilePhoto(event){
  }
 
  status.innerText="Preparing photo...";
-
  const reader=new FileReader();
 
  reader.onload=function(e){
   const img=new Image();
 
   img.onload=function(){
-   let size=256;
-   let quality=0.60;
-   let result="";
+   const size=256;
+   const canvas=document.createElement("canvas");
+   canvas.width=size;
+   canvas.height=size;
+   const ctx=canvas.getContext("2d");
+   const scale=Math.max(size/img.width,size/img.height);
+   const width=img.width*scale;
+   const height=img.height*scale;
 
-   for(let attempt=0;attempt<8;attempt++){
-    const canvas=document.createElement("canvas");
-    canvas.width=size;
-    canvas.height=size;
+   ctx.drawImage(img,(size-width)/2,(size-height)/2,width,height);
+   const result=canvas.toDataURL("image/jpeg",0.65);
 
-    const ctx=canvas.getContext("2d");
-    const scale=Math.max(size/img.width,size/img.height);
-    const width=img.width*scale;
-    const height=img.height*scale;
-    const x=(size-width)/2;
-    const y=(size-height)/2;
-
-    ctx.drawImage(img,x,y,width,height);
-    result=canvas.toDataURL("image/jpeg",quality);
-
-    if(result.length<=190000)break;
-
-    if(quality>0.35){
-     quality-=0.08;
-    }else{
-     size=Math.max(96,size-32);
-     quality=0.45;
-    }
-   }
-
-   if(!result||result.length>190000){
-    status.innerText="Photo is too large. Please choose another image.";
-    event.target.value="";
+   if(result.length>190000){
+    status.innerText="Photo too large. Choose another image.";
     return;
    }
 
@@ -302,28 +341,13 @@ function previewProfilePhoto(event){
    status.innerText="Photo ready. Press Save Profile.";
   };
 
-  img.onerror=function(){
-   status.innerText="Could not open this image.";
-  };
-
+  img.onerror=()=>status.innerText="Could not open this image.";
   img.src=e.target.result;
  };
-
- reader.onerror=function(){
-  status.innerText="Could not read this image.";
- };
-
  reader.readAsDataURL(file);
 }
 
 el("profilePhoto").addEventListener("change",previewProfilePhoto);
-
-function clearChildListeners(){
- childListeners.forEach(unsubscribe=>{
-  try{unsubscribe();}catch(e){}
- });
- childListeners=[];
-}
 
 function loadProfile(user){
  if(unsubscribeProfile)unsubscribeProfile();
@@ -348,8 +372,7 @@ function loadProfile(user){
    renderProfileAvatar(currentProfile.photo,currentProfile.name);
   }
 
-  el("profileStatus").innerText=doc.exists?
-   "Profile loaded.":"Create your profile.";
+  el("profileStatus").innerText=doc.exists?"Profile loaded.":"Create your profile.";
  },error=>{
   el("profileStatus").innerText="Profile error: "+error.message;
  });
@@ -358,19 +381,12 @@ function loadProfile(user){
 async function saveProfile(){
  const user=auth.currentUser;
  const status=el("profileStatus");
-
- if(!user){
-  status.innerText="Please login first.";
-  return;
- }
+ if(!user){status.innerText="Please login first.";return}
 
  const name=el("profileName").value.trim();
  const bio=el("profileBio").value.trim();
 
- if(!name){
-  status.innerText="Please enter your name.";
-  return;
- }
+ if(!name){status.innerText="Please enter your name.";return}
  if(name.length>40||bio.length>200){
   status.innerText="Name or Bio is too long.";
   return;
@@ -379,20 +395,13 @@ async function saveProfile(){
  status.innerText="Saving profile...";
 
  try{
-  const profileData={
-   name:name,
-   bio:bio,
-   email:user.email||"",
+  const data={
+   name,bio,email:user.email||"",
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   };
+  if(pendingPhoto)data.photo=pendingPhoto;
 
-  if(pendingPhoto){
-   profileData.photo=pendingPhoto;
-  }
-
-  await db.collection("users").doc(user.uid)
-   .set(profileData,{merge:true});
-
+  await db.collection("users").doc(user.uid).set(data,{merge:true});
   pendingPhoto=null;
   el("profilePhoto").value="";
   status.innerText="Profile saved successfully!";
@@ -401,14 +410,47 @@ async function saveProfile(){
  }
 }
 
+/* SHARED HELPERS */
+function clearChildListeners(){
+ childListeners.forEach(unsubscribe=>{
+  try{unsubscribe()}catch(e){}
+ });
+ childListeners=[];
+}
+
+async function getMyProfile(){
+ const user=auth.currentUser;
+ const snap=await db.collection("users").doc(user.uid).get();
+ return snap.exists?snap.data():{};
+}
+
+function addPostHeader(container,data){
+ const header=document.createElement("div");
+ header.className="post-header";
+ header.appendChild(makeAvatar(data.photo,data.name));
+
+ const info=document.createElement("div");
+ info.className="post-user";
+
+ const name=document.createElement("strong");
+ name.innerText=data.name||"RMGV Community Member";
+
+ const time=document.createElement("small");
+ time.innerText=data.createdAt?.toDate?
+  data.createdAt.toDate().toLocaleString():"Recently posted";
+
+ info.appendChild(name);
+ info.appendChild(time);
+ header.appendChild(info);
+ container.appendChild(header);
+}
+
+/* POSTS */
 function loadPosts(){
  const feed=el("feed");
  feed.innerHTML='<p class="empty">Loading posts...</p>';
 
- if(unsubscribePosts){
-  unsubscribePosts();
-  unsubscribePosts=null;
- }
+ if(unsubscribePosts)unsubscribePosts();
  clearChildListeners();
 
  unsubscribePosts=db.collection("posts").onSnapshot(snapshot=>{
@@ -420,11 +462,10 @@ function loadPosts(){
    return;
   }
 
-  const docs=snapshot.docs.slice().sort((a,b)=>{
-   const ta=a.data().createdAt?.toMillis?.()||0;
-   const tb=b.data().createdAt?.toMillis?.()||0;
-   return tb-ta;
-  });
+  const docs=snapshot.docs.slice().sort((a,b)=>
+   (b.data().createdAt?.toMillis?.()||0)-
+   (a.data().createdAt?.toMillis?.()||0)
+  );
 
   docs.forEach(doc=>{
    const data=doc.data();
@@ -433,27 +474,11 @@ function loadPosts(){
    const post=document.createElement("div");
    post.className="post";
 
-   const postHeader=document.createElement("div");
-   postHeader.className="post-header";
-
-   postHeader.appendChild(makeAvatar(data.photo,data.name));
-
-   const userInfo=document.createElement("div");
-   userInfo.className="post-user";
-
-   const title=document.createElement("strong");
-   title.innerText=data.name||"RMGV Community Member";
-
-   const time=document.createElement("small");
-   time.innerText=data.createdAt?
-    data.createdAt.toDate().toLocaleString():"New community post";
-
-   userInfo.appendChild(title);
-   userInfo.appendChild(time);
-   postHeader.appendChild(userInfo);
+   addPostHeader(post,data);
 
    const content=document.createElement("p");
    content.innerText=data.text||"";
+   post.appendChild(content);
 
    const actions=document.createElement("div");
    actions.className="post-actions";
@@ -466,9 +491,8 @@ function loadPosts(){
    likeCount.innerText="Loading likes...";
 
    likeBtn.onclick=()=>toggleLike(postId,likeBtn);
-
-   actions.appendChild(likeBtn);
-   actions.appendChild(likeCount);
+   actions.append(likeBtn,likeCount);
+   post.appendChild(actions);
 
    const commentBox=document.createElement("div");
    commentBox.className="comment-box";
@@ -477,7 +501,7 @@ function loadPosts(){
    commentTitle.innerText="💬 Comments";
 
    const commentsList=document.createElement("div");
-   commentsList.innerHTML="<small>Loading comments...</small>";
+   commentsList.innerText="Loading comments...";
 
    const form=document.createElement("div");
    form.className="comment-form";
@@ -486,44 +510,32 @@ function loadPosts(){
    input.placeholder="Write a comment...";
    input.maxLength=500;
 
-   const commentStatus=document.createElement("p");
-   commentStatus.className="status";
+   const status=document.createElement("p");
+   status.className="status";
 
    const send=document.createElement("button");
    send.innerText="Send";
-   send.onclick=()=>addComment(postId,input,commentStatus);
+   send.onclick=()=>addComment(postId,input,status);
 
    input.addEventListener("keydown",event=>{
     if(event.key==="Enter"){
      event.preventDefault();
-     addComment(postId,input,commentStatus);
+     addComment(postId,input,status);
     }
    });
 
-   form.appendChild(input);
-   form.appendChild(send);
-
-   commentBox.appendChild(commentTitle);
-   commentBox.appendChild(commentsList);
-   commentBox.appendChild(form);
-   commentBox.appendChild(commentStatus);
-
-   post.appendChild(postHeader);
-   post.appendChild(content);
-   post.appendChild(actions);
+   form.append(input,send);
+   commentBox.append(commentTitle,commentsList,form,status);
    post.appendChild(commentBox);
    feed.appendChild(post);
 
-   const likesRef=db.collection("posts").doc(postId)
-    .collection("likes");
+   const likesRef=db.collection("posts").doc(postId).collection("likes");
 
    childListeners.push(likesRef.onSnapshot(likes=>{
     likeCount.innerText="❤️ "+likes.size+" Likes";
     const mine=likes.docs.some(d=>d.id===user.uid);
     likeBtn.classList.toggle("liked",mine);
     likeBtn.innerText=mine?"❤️ Liked":"❤️ Like";
-   },error=>{
-    likeCount.innerText="Likes unavailable";
    }));
 
    const commentsRef=db.collection("posts").doc(postId)
@@ -531,9 +543,8 @@ function loadPosts(){
 
    childListeners.push(commentsRef.onSnapshot(comments=>{
     commentsList.innerHTML="";
-
     if(comments.empty){
-     commentsList.innerHTML="<small>No comments yet.</small>";
+     commentsList.innerText="No comments yet.";
      return;
     }
 
@@ -541,28 +552,13 @@ function loadPosts(){
      const c=commentDoc.data();
      const item=document.createElement("div");
      item.className="comment";
-
-     const commentHeader=document.createElement("div");
-     commentHeader.className="post-header";
-     commentHeader.style.marginBottom="5px";
-
-     commentHeader.appendChild(
-      makeAvatar(c.photo,c.name,"avatar")
-     );
-
-     const name=document.createElement("strong");
-     name.innerText=c.name||"RMGV Member";
-     commentHeader.appendChild(name);
-
+     const heading=document.createElement("strong");
+     heading.innerText=c.name||"RMGV Member";
      const text=document.createElement("p");
      text.innerText=c.text||"";
-
-     item.appendChild(commentHeader);
-     item.appendChild(text);
+     item.append(heading,text);
      commentsList.appendChild(item);
     });
-   },error=>{
-    commentsList.innerText="Comments unavailable: "+error.message;
    }));
   });
  },error=>{
@@ -573,26 +569,21 @@ function loadPosts(){
 async function toggleLike(postId,button){
  const user=auth.currentUser;
  if(!user)return;
-
  button.disabled=true;
- const likeRef=db.collection("posts").doc(postId)
+
+ const ref=db.collection("posts").doc(postId)
   .collection("likes").doc(user.uid);
 
  try{
-  const existing=await likeRef.get();
-
-  if(existing.exists){
-   await likeRef.delete();
-  }else{
-   await likeRef.set({
-    uid:user.uid,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
-  }
+  const existing=await ref.get();
+  if(existing.exists)await ref.delete();
+  else await ref.set({
+   uid:user.uid,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
  }catch(error){
   alert("Like error: "+error.message);
  }
-
  button.disabled=false;
 }
 
@@ -600,33 +591,21 @@ async function addComment(postId,input,status){
  const user=auth.currentUser;
  const text=input.value.trim();
 
- if(!user){
-  status.innerText="Please login first.";
-  return;
- }
- if(!text){
-  status.innerText="Write a comment first.";
-  return;
- }
- if(text.length>500){
-  status.innerText="Comment is too long.";
-  return;
- }
+ if(!user){status.innerText="Please login first.";return}
+ if(!text){status.innerText="Write a comment first.";return}
 
  status.innerText="Sending...";
 
  try{
-  const profileDoc=await db.collection("users").doc(user.uid).get();
-  const profile=profileDoc.exists?profileDoc.data():{};
+  const profile=await getMyProfile();
 
-  await db.collection("posts").doc(postId)
-   .collection("comments").add({
-    uid:user.uid,
-    name:profile.name||"RMGV Member",
-    photo:profile.photo||"",
-    text:text,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
+  await db.collection("posts").doc(postId).collection("comments").add({
+   uid:user.uid,
+   name:profile.name||"RMGV Member",
+   photo:profile.photo||"",
+   text,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
 
   input.value="";
   status.innerText="Comment added!";
@@ -641,31 +620,19 @@ async function addPost(){
  const message=box.value.trim();
  const user=auth.currentUser;
 
- if(!user){
-  status.innerText="Please login first.";
-  return;
- }
- if(!message){
-  status.innerText="Please write something first.";
-  return;
- }
- if(message.length>1000){
-  status.innerText="Post must be under 1000 characters.";
-  return;
- }
+ if(!user){status.innerText="Please login first.";return}
+ if(!message){status.innerText="Please write something first.";return}
 
  status.innerText="Publishing...";
 
  try{
-  const profileDoc=await db.collection("users").doc(user.uid).get();
-  const profile=profileDoc.exists?profileDoc.data():{};
+  const profile=await getMyProfile();
 
   await db.collection("posts").add({
    text:message,
    uid:user.uid,
    name:profile.name||"RMGV Community Member",
    photo:profile.photo||"",
-   email:user.email||"",
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
 
@@ -676,6 +643,356 @@ async function addPost(){
  }
 }
 
+/* VIDEO UPLOAD */
+async function uploadVideo(){
+ const user=auth.currentUser;
+ const status=el("videoStatus");
+ const button=el("uploadVideoBtn");
+ const file=el("videoFile").files[0];
+ const title=el("videoTitle").value.trim();
+ const description=el("videoDescription").value.trim();
+ const type=el("videoType").value;
+
+ if(!user){status.innerText="Please login first.";return}
+ if(!file){status.innerText="Please select a video.";return}
+ if(!file.type.startsWith("video/")){
+  status.innerText="Please select a video file.";
+  return;
+ }
+ if(file.size>50*1024*1024){
+  status.innerText="Video must be 50 MB or smaller.";
+  return;
+ }
+ if(!title){status.innerText="Please enter video title.";return}
+
+ button.disabled=true;
+ status.innerText="Checking video...";
+
+ try{
+  const duration=await getVideoDuration(file);
+
+  if(type==="short"&&duration>60){
+   status.innerText="Short video must be 60 seconds or less. Choose Long Video.";
+   button.disabled=false;
+   return;
+  }
+
+  status.innerText="Uploading video to storage...";
+
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=user.uid+"/"+Date.now()+"_"+safeName;
+
+  const {data:uploadData,error:uploadError}=await supabaseClient
+   .storage.from("Videos")
+   .upload(path,file,{
+    contentType:file.type,
+    upsert:false
+   });
+
+  if(uploadError)throw uploadError;
+
+  const {data:urlData}=supabaseClient.storage
+   .from("Videos").getPublicUrl(uploadData.path);
+
+  const profile=await getMyProfile();
+
+  await db.collection("videos").add({
+   uid:user.uid,
+   name:profile.name||"RMGV Member",
+   title:title,
+   description:description,
+   type:type,
+   url:urlData.publicUrl,
+   path:uploadData.path,
+   duration:duration,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  el("videoTitle").value="";
+  el("videoDescription").value="";
+  el("videoFile").value="";
+  status.innerText="Video uploaded successfully!";
+ }catch(error){
+  status.innerText="Upload error: "+(error.message||String(error));
+ }
+ button.disabled=false;
+}
+
+function getVideoDuration(file){
+ return new Promise((resolve,reject)=>{
+  const video=document.createElement("video");
+  const url=URL.createObjectURL(file);
+
+  video.preload="metadata";
+  video.onloadedmetadata=()=>{
+   const duration=video.duration;
+   URL.revokeObjectURL(url);
+   resolve(duration);
+  };
+  video.onerror=()=>{
+   URL.revokeObjectURL(url);
+   reject(new Error("Could not read video file."));
+  };
+  video.src=url;
+ });
+}
+
+function loadVideos(){
+ if(unsubscribeVideos)unsubscribeVideos();
+
+ unsubscribeVideos=db.collection("videos").onSnapshot(snapshot=>{
+  el("shortVideos").innerHTML="";
+  el("longVideos").innerHTML="";
+
+  if(snapshot.empty){
+   el("shortVideos").innerHTML='<p class="empty">No short videos yet.</p>';
+   el("longVideos").innerHTML='<p class="empty">No long videos yet.</p>';
+   return;
+  }
+
+  const docs=snapshot.docs.slice().sort((a,b)=>
+   (b.data().createdAt?.toMillis?.()||0)-
+   (a.data().createdAt?.toMillis?.()||0)
+  );
+
+  let shortCount=0,longCount=0;
+
+  docs.forEach(doc=>{
+   const data=doc.data();
+   const card=document.createElement("div");
+   card.className="post";
+
+   const title=document.createElement("strong");
+   title.innerText=data.title||"RMGV Video";
+
+   const creator=document.createElement("small");
+   creator.innerText="By "+(data.name||"RMGV Member");
+
+   const video=document.createElement("video");
+   video.src=data.url;
+   video.controls=true;
+   video.preload="metadata";
+   video.playsInline=true;
+
+   const description=document.createElement("p");
+   description.innerText=data.description||"";
+
+   card.append(title,document.createElement("br"),creator,video,description);
+
+   if(data.type==="short"){
+    el("shortVideos").appendChild(card);
+    shortCount++;
+   }else{
+    el("longVideos").appendChild(card);
+    longCount++;
+   }
+  });
+
+  if(!shortCount)el("shortVideos").innerHTML='<p class="empty">No short videos yet.</p>';
+  if(!longCount)el("longVideos").innerHTML='<p class="empty">No long videos yet.</p>';
+ },error=>{
+  el("shortVideos").innerText="Video error: "+error.message;
+ });
+}
+
+/* BUSINESS IDEAS */
+async function addBusinessIdea(){
+ const user=auth.currentUser;
+ const title=el("ideaTitle").value.trim();
+ const description=el("ideaDescription").value.trim();
+ const category=el("ideaCategory").value.trim();
+ const status=el("ideaStatus");
+
+ if(!user){status.innerText="Please login first.";return}
+ if(!title||!description){
+  status.innerText="Enter idea title and description.";
+  return;
+ }
+
+ status.innerText="Publishing idea...";
+
+ try{
+  const profile=await getMyProfile();
+
+  await db.collection("businessIdeas").add({
+   uid:user.uid,
+   name:profile.name||"RMGV Member",
+   photo:profile.photo||"",
+   title,
+   description,
+   category:category||"General",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  el("ideaTitle").value="";
+  el("ideaDescription").value="";
+  el("ideaCategory").value="";
+  status.innerText="Business idea published!";
+ }catch(error){
+  status.innerText="Error: "+error.message;
+ }
+}
+
+function loadBusinessIdeas(){
+ if(unsubscribeIdeas)unsubscribeIdeas();
+
+ unsubscribeIdeas=db.collection("businessIdeas").onSnapshot(snapshot=>{
+  const feed=el("businessFeed");
+  feed.innerHTML="";
+
+  if(snapshot.empty){
+   feed.innerHTML='<p class="empty">No business ideas yet. Share the first idea!</p>';
+   return;
+  }
+
+  const docs=snapshot.docs.slice().sort((a,b)=>
+   (b.data().createdAt?.toMillis?.()||0)-
+   (a.data().createdAt?.toMillis?.()||0)
+  );
+
+  docs.forEach(doc=>{
+   const data=doc.data();
+   const id=doc.id;
+   const card=document.createElement("div");
+   card.className="post idea";
+
+   addPostHeader(card,data);
+
+   const title=document.createElement("h3");
+   title.innerText="💡 "+(data.title||"Business Idea");
+
+   const category=document.createElement("small");
+   category.innerText="Category: "+(data.category||"General");
+
+   const description=document.createElement("p");
+   description.innerText=data.description||"";
+
+   const actions=document.createElement("div");
+   actions.className="post-actions";
+
+   const like=document.createElement("button");
+   like.className="like-btn";
+   like.innerText="❤️ Like";
+
+   const count=document.createElement("span");
+   count.innerText="Loading likes...";
+
+   like.onclick=()=>toggleIdeaLike(id,like);
+
+   actions.append(like,count);
+   card.append(title,category,description,actions);
+
+   const commentArea=document.createElement("div");
+   commentArea.className="comment-box";
+
+   const commentList=document.createElement("div");
+   commentList.innerText="Loading comments...";
+
+   const form=document.createElement("div");
+   form.className="comment-form";
+
+   const input=document.createElement("input");
+   input.placeholder="Comment on this idea...";
+   input.maxLength=500;
+
+   const send=document.createElement("button");
+   send.innerText="Send";
+
+   const commentStatus=document.createElement("p");
+   commentStatus.className="status";
+
+   send.onclick=()=>addIdeaComment(id,input,commentStatus);
+
+   form.append(input,send);
+   commentArea.append(commentList,form,commentStatus);
+   card.appendChild(commentArea);
+   feed.appendChild(card);
+
+   const likesRef=db.collection("businessIdeas").doc(id).collection("likes");
+
+   childListeners.push(likesRef.onSnapshot(likes=>{
+    count.innerText="❤️ "+likes.size+" Likes";
+    const mine=likes.docs.some(d=>d.id===auth.currentUser.uid);
+    like.classList.toggle("liked",mine);
+    like.innerText=mine?"❤️ Liked":"❤️ Like";
+   }));
+
+   const commentsRef=db.collection("businessIdeas").doc(id)
+    .collection("comments").orderBy("createdAt","asc");
+
+   childListeners.push(commentsRef.onSnapshot(comments=>{
+    commentList.innerHTML="";
+    if(comments.empty){
+     commentList.innerText="No comments yet.";
+     return;
+    }
+    comments.forEach(cdoc=>{
+     const c=cdoc.data();
+     const item=document.createElement("div");
+     item.className="comment";
+     const name=document.createElement("strong");
+     name.innerText=c.name||"RMGV Member";
+     const text=document.createElement("p");
+     text.innerText=c.text||"";
+     item.append(name,text);
+     commentList.appendChild(item);
+    });
+   }));
+  });
+ },error=>{
+  el("businessFeed").innerText="Business ideas error: "+error.message;
+ });
+}
+
+async function toggleIdeaLike(id,button){
+ const user=auth.currentUser;
+ if(!user)return;
+ button.disabled=true;
+
+ const ref=db.collection("businessIdeas").doc(id)
+  .collection("likes").doc(user.uid);
+
+ try{
+  const existing=await ref.get();
+  if(existing.exists)await ref.delete();
+  else await ref.set({
+   uid:user.uid,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+ }catch(error){
+  alert("Like error: "+error.message);
+ }
+ button.disabled=false;
+}
+
+async function addIdeaComment(id,input,status){
+ const user=auth.currentUser;
+ const text=input.value.trim();
+
+ if(!user){status.innerText="Please login first.";return}
+ if(!text){status.innerText="Write a comment first.";return}
+
+ status.innerText="Sending...";
+
+ try{
+  const profile=await getMyProfile();
+
+  await db.collection("businessIdeas").doc(id)
+   .collection("comments").add({
+    uid:user.uid,
+    name:profile.name||"RMGV Member",
+    text,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+
+  input.value="";
+  status.innerText="Comment added!";
+ }catch(error){
+  status.innerText="Error: "+error.message;
+ }
+}
+
+/* AUTH STATE */
 auth.onAuthStateChanged(user=>{
  el("login").style.display=user?"none":"block";
  el("home").style.display=user?"block":"none";
@@ -685,26 +1002,27 @@ auth.onAuthStateChanged(user=>{
   showMessage("");
   loadProfile(user);
   loadPosts();
+  loadVideos();
+  loadBusinessIdeas();
  }else{
-  if(unsubscribePosts){
-   unsubscribePosts();
-   unsubscribePosts=null;
-  }
-
-  if(unsubscribeProfile){
-   unsubscribeProfile();
-   unsubscribeProfile=null;
-  }
+  if(unsubscribePosts){unsubscribePosts();unsubscribePosts=null}
+  if(unsubscribeProfile){unsubscribeProfile();unsubscribeProfile=null}
+  if(unsubscribeVideos){unsubscribeVideos();unsubscribeVideos=null}
+  if(unsubscribeIdeas){unsubscribeIdeas();unsubscribeIdeas=null}
 
   clearChildListeners();
   pendingPhoto=null;
   currentProfile={name:"RMGV Member",bio:"",photo:""};
+
   el("feed").innerHTML="";
+  el("shortVideos").innerHTML="";
+  el("longVideos").innerHTML="";
+  el("businessFeed").innerHTML="";
   el("profilePhoto").value="";
   showMessage("");
  }
 });
 </script>
+
 </body>
- </html>
- 
+</html>
