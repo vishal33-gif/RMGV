@@ -10,12 +10,12 @@
 body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
 header{background:#101b30;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263c5c;position:sticky;top:0;z-index:5}
 header h1{margin:0;color:#36a3ff;font-size:25px}
-button{border:0;border-radius:8px;padding:12px;background:#1688ef;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button{border:0;border-radius:8px;padding:11px;background:#1688ef;color:white;font-size:14px;font-weight:bold;cursor:pointer}
 input,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font-size:15px;background:white;color:#111}
 .card{background:#101b30;padding:18px;border-radius:14px;margin:14px 0}
 #login{width:90%;max-width:380px;margin:70px auto;background:#101b30;padding:24px;border-radius:16px;text-align:center}
 #login h1{color:#36a3ff}
-#message{color:#ffd166;font-size:14px}
+#message,#postStatus{color:#ffd166;font-size:14px}
 #home{display:none;max-width:650px;margin:auto;padding:12px}
 .section-title{color:#55b5ff;margin-top:24px}
 .stories{display:flex;gap:12px;overflow-x:auto}
@@ -26,6 +26,15 @@ input,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;f
 .video-box{background:#172a45;height:155px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:42px;margin:10px 0}
 .idea{border-left:3px solid #1688ef;padding-left:12px}
 #postMessage{min-height:75px;resize:vertical}
+.post-actions{display:flex;gap:10px;margin:12px 0;align-items:center;flex-wrap:wrap}
+.like-btn{background:#263e60}
+.like-btn.liked{background:#c83259}
+.comment-box{border-top:1px solid #263c5c;margin-top:12px;padding-top:10px}
+.comment{background:#172a45;padding:9px;border-radius:8px;margin:7px 0}
+.comment-form{display:flex;gap:7px;align-items:center}
+.comment-form input{margin:5px 0;min-width:0}
+.comment-form button{white-space:nowrap}
+.status{font-size:13px;color:#ffd166}
 </style>
 </head>
 <body>
@@ -41,7 +50,7 @@ input,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;f
 <input id="email" type="email" placeholder="Email address">
 <input id="password" type="password" placeholder="Password">
 <button style="width:100%" onclick="login()">Login</button>
-<button style="width:100%;background:#263e60" onclick="signup()">Create Account</button>
+<button style="width:100%;background:#263e60;margin-top:8px" onclick="signup()">Create Account</button>
 <p id="message"></p>
 </div>
 
@@ -65,9 +74,7 @@ input,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;f
 </div>
 
 <h3 class="section-title">📰 Latest Posts</h3>
-<div id="feed">
-<p>Loading posts...</p>
-</div>
+<div id="feed"><p>Loading posts...</p></div>
 
 <h3 class="section-title">🎬 Short Videos</h3>
 <div class="post">
@@ -122,6 +129,7 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 
 let unsubscribePosts = null;
+let childListeners = [];
 
 function getDetails(){
  return {
@@ -164,15 +172,20 @@ function logout(){
  auth.signOut();
 }
 
+function clearChildListeners(){
+ childListeners.forEach(unsub=>unsub());
+ childListeners=[];
+}
+
 function loadPosts(){
  const feed=document.getElementById("feed");
  feed.innerHTML="<p>Loading posts...</p>";
 
- if(unsubscribePosts){
-  unsubscribePosts();
- }
+ if(unsubscribePosts) unsubscribePosts();
+ clearChildListeners();
 
  unsubscribePosts=db.collection("posts").onSnapshot(snapshot=>{
+  clearChildListeners();
   feed.innerHTML="";
 
   if(snapshot.empty){
@@ -188,12 +201,14 @@ function loadPosts(){
 
   docs.forEach(doc=>{
    const data=doc.data();
+   const postId=doc.id;
+   const user=auth.currentUser;
 
    const post=document.createElement("div");
    post.className="post";
 
    const title=document.createElement("strong");
-   title.innerText=data.email || "RMGV Community";
+   title.innerText="RMGV Community Member";
 
    const content=document.createElement("p");
    content.innerText=data.text || "";
@@ -203,15 +218,159 @@ function loadPosts(){
     ? data.createdAt.toDate().toLocaleString()
     : "Community post";
 
+   const actions=document.createElement("div");
+   actions.className="post-actions";
+
+   const likeBtn=document.createElement("button");
+   likeBtn.className="like-btn";
+   likeBtn.innerText="❤️ Like";
+
+   const likeCount=document.createElement("span");
+   likeCount.innerText="Loading likes...";
+
+   likeBtn.onclick=()=>toggleLike(postId,likeBtn);
+
+   const commentBox=document.createElement("div");
+   commentBox.className="comment-box";
+
+   const commentTitle=document.createElement("strong");
+   commentTitle.innerText="💬 Comments";
+
+   const commentsList=document.createElement("div");
+   commentsList.innerHTML="<small>Loading comments...</small>";
+
+   const form=document.createElement("div");
+   form.className="comment-form";
+
+   const input=document.createElement("input");
+   input.placeholder="Write a comment...";
+   input.maxLength=500;
+
+   const send=document.createElement("button");
+   send.innerText="Send";
+   send.onclick=()=>addComment(postId,input,commentStatus);
+
+   const commentStatus=document.createElement("p");
+   commentStatus.className="status";
+
+   form.appendChild(input);
+   form.appendChild(send);
+
+   actions.appendChild(likeBtn);
+   actions.appendChild(likeCount);
+
+   commentBox.appendChild(commentTitle);
+   commentBox.appendChild(commentsList);
+   commentBox.appendChild(form);
+   commentBox.appendChild(commentStatus);
+
    post.appendChild(title);
    post.appendChild(content);
    post.appendChild(time);
+   post.appendChild(actions);
+   post.appendChild(commentBox);
    feed.appendChild(post);
+
+   const likesRef=db.collection("posts").doc(postId).collection("likes");
+
+   childListeners.push(likesRef.onSnapshot(likes=>{
+    likeCount.innerText="❤️ "+likes.size+" Likes";
+    const mine=likes.docs.some(d=>d.id===user.uid);
+    likeBtn.classList.toggle("liked",mine);
+    likeBtn.innerText=mine?"❤️ Liked":"❤️ Like";
+   },error=>{
+    likeCount.innerText="Likes unavailable";
+   }));
+
+   const commentsRef=db.collection("posts").doc(postId)
+    .collection("comments").orderBy("createdAt","asc");
+
+   childListeners.push(commentsRef.onSnapshot(comments=>{
+    commentsList.innerHTML="";
+
+    if(comments.empty){
+     commentsList.innerHTML="<small>No comments yet.</small>";
+     return;
+    }
+
+    comments.forEach(commentDoc=>{
+     const c=commentDoc.data();
+     const item=document.createElement("div");
+     item.className="comment";
+
+     const name=document.createElement("strong");
+     name.innerText="Community Member";
+
+     const text=document.createElement("p");
+     text.innerText=c.text || "";
+
+     item.appendChild(name);
+     item.appendChild(text);
+     commentsList.appendChild(item);
+    });
+   },error=>{
+    commentsList.innerText="Comments unavailable: "+error.message;
+   }));
   });
 
  },error=>{
   feed.innerText="Could not load posts: "+error.message;
  });
+}
+
+async function toggleLike(postId,button){
+ const user=auth.currentUser;
+ if(!user) return;
+
+ button.disabled=true;
+ const likeRef=db.collection("posts").doc(postId)
+  .collection("likes").doc(user.uid);
+
+ try{
+  const existing=await likeRef.get();
+
+  if(existing.exists){
+   await likeRef.delete();
+  }else{
+   await likeRef.set({
+    uid:user.uid,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+  }
+ }catch(error){
+  alert("Like error: "+error.message);
+ }
+ button.disabled=false;
+}
+
+async function addComment(postId,input,status){
+ const user=auth.currentUser;
+ const text=input.value.trim();
+
+ if(!user){
+  status.innerText="Please login first.";
+  return;
+ }
+ if(!text){
+  status.innerText="Write a comment first.";
+  return;
+ }
+
+ status.innerText="Sending...";
+
+ try{
+  await db.collection("posts").doc(postId)
+   .collection("comments").add({
+    uid:user.uid,
+    text:text,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+
+  input.value="";
+  status.innerText="Comment added!";
+ }catch(error){
+  status.innerText="Error: "+error.message;
+ }
 }
 
 async function addPost(){
@@ -224,12 +383,10 @@ async function addPost(){
   status.innerText="Please login first.";
   return;
  }
-
  if(!message){
   status.innerText="Please write something first.";
   return;
  }
-
  if(message.length>1000){
   status.innerText="Post must be under 1000 characters.";
   return;
@@ -265,6 +422,7 @@ auth.onAuthStateChanged(user=>{
    unsubscribePosts();
    unsubscribePosts=null;
   }
+  clearChildListeners();
   document.getElementById("feed").innerHTML="";
   showMessage("");
  }
