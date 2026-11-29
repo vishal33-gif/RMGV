@@ -38,12 +38,13 @@ input,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;f
 .status{font-size:13px;color:#ffd166}
 .profile-card{background:#101b30;padding:18px;border-radius:14px;margin:14px 0}
 .profile-top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
-.profile-avatar{width:70px;height:70px;flex-shrink:0;border-radius:50%;background:#1688ef;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:bold;overflow:hidden}
+.profile-avatar{width:85px;height:85px;flex-shrink:0;border-radius:50%;background:#1688ef;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;overflow:hidden}
 .profile-avatar img{width:100%;height:100%;object-fit:cover}
 .profile-info{min-width:0}
 .profile-info h3{margin:0 0 5px}
 .profile-info small{color:#9eb5d3;overflow-wrap:anywhere}
 .profile-bio{color:#c5d6eb;white-space:pre-wrap}
+#profilePhoto{background:#172a45;color:white}
 </style>
 </head>
 <body>
@@ -76,8 +77,13 @@ input,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;f
    <small id="profileEmail"></small>
   </div>
  </div>
+
+ <label for="profilePhoto">📷 Choose Profile Photo</label>
+ <input id="profilePhoto" type="file" accept="image/*" onchange="previewProfilePhoto(event)">
+
  <input id="profileName" placeholder="Your Name" maxlength="40">
  <textarea id="profileBio" placeholder="Write your Bio..." maxlength="200"></textarea>
+
  <button style="width:100%" onclick="saveProfile()">Save Profile</button>
  <p id="profileStatus" class="status"></p>
 </div>
@@ -155,6 +161,7 @@ const db=firebase.firestore();
 let unsubscribePosts=null;
 let childListeners=[];
 let unsubscribeProfile=null;
+let pendingPhoto=null;
 
 function getDetails(){
  return {
@@ -197,6 +204,77 @@ function logout(){
  auth.signOut();
 }
 
+function renderProfileAvatar(photo,name){
+ const avatar=document.getElementById("profileAvatar");
+ avatar.innerHTML="";
+
+ if(photo){
+  const img=document.createElement("img");
+  img.src=photo;
+  img.alt="Profile photo";
+  avatar.appendChild(img);
+ }else{
+  avatar.textContent=(name||"R").charAt(0).toUpperCase();
+ }
+}
+
+function previewProfilePhoto(event){
+ const file=event.target.files[0];
+ if(!file) return;
+
+ const status=document.getElementById("profileStatus");
+
+ if(!file.type.startsWith("image/")){
+  status.innerText="Please select an image.";
+  event.target.value="";
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  status.innerText="Please choose an image under 5 MB.";
+  event.target.value="";
+  return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=function(e){
+  const img=new Image();
+
+  img.onload=function(){
+   const canvas=document.createElement("canvas");
+   const size=256;
+   canvas.width=size;
+   canvas.height=size;
+
+   const ctx=canvas.getContext("2d");
+   const scale=Math.max(size/img.width,size/img.height);
+   const width=img.width*scale;
+   const height=img.height*scale;
+   const x=(size-width)/2;
+   const y=(size-height)/2;
+
+   ctx.drawImage(img,x,y,width,height);
+
+   pendingPhoto=canvas.toDataURL("image/jpeg",0.65);
+   renderProfileAvatar(pendingPhoto,"RMGV");
+   status.innerText="Photo selected. Press Save Profile.";
+  };
+
+  img.onerror=function(){
+   status.innerText="Could not open this image.";
+  };
+
+  img.src=e.target.result;
+ };
+
+ reader.onerror=function(){
+  status.innerText="Could not read this image.";
+ };
+
+ reader.readAsDataURL(file);
+}
+
 function clearChildListeners(){
  childListeners.forEach(unsub=>unsub());
  childListeners=[];
@@ -213,15 +291,15 @@ function loadProfile(user){
  .onSnapshot(doc=>{
   const data=doc.exists?doc.data():{};
   const name=data.name||"RMGV Member";
-  const bio=data.bio||"";
 
   document.getElementById("profileName").value=data.name||"";
-  document.getElementById("profileBio").value=bio;
+  document.getElementById("profileBio").value=data.bio||"";
   document.getElementById("profileDisplayName").innerText=name;
-  document.getElementById("profileAvatar").innerText=
-   name.charAt(0).toUpperCase()||"R";
-  document.getElementById("profileStatus").innerText=
-   doc.exists?"Profile loaded.":"Create your profile.";
+
+  renderProfileAvatar(data.photo,name);
+
+  status.innerText=doc.exists?
+   "Profile loaded.":"Create your profile.";
 
  },error=>{
   status.innerText="Profile error: "+error.message;
@@ -231,6 +309,7 @@ function loadProfile(user){
 async function saveProfile(){
  const user=auth.currentUser;
  const status=document.getElementById("profileStatus");
+
  if(!user){
   status.innerText="Please login first.";
   return;
@@ -243,25 +322,32 @@ async function saveProfile(){
   status.innerText="Please enter your name.";
   return;
  }
+
  status.innerText="Saving profile...";
 
  try{
-  await db.collection("users").doc(user.uid).set({
+  const profileData={
    name:name,
    bio:bio,
    email:user.email||"",
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  },{merge:true});
+  };
 
+  if(pendingPhoto){
+   profileData.photo=pendingPhoto;
+  }
+
+  await db.collection("users").doc(user.uid).set(
+   profileData,{merge:true}
+  );
+
+  pendingPhoto=null;
+  document.getElementById("profilePhoto").value="";
   status.innerText="Profile saved successfully!";
+
  }catch(error){
   status.innerText="Error: "+error.message;
  }
-}
-
-function clearChildListeners(){
- childListeners.forEach(unsub=>unsub());
- childListeners=[];
 }
 
 function loadPosts(){
@@ -371,6 +457,7 @@ function loadPosts(){
 
    childListeners.push(commentsRef.onSnapshot(comments=>{
     commentsList.innerHTML="";
+
     if(comments.empty){
      commentsList.innerHTML="<small>No comments yet.</small>";
      return;
@@ -380,10 +467,13 @@ function loadPosts(){
      const c=commentDoc.data();
      const item=document.createElement("div");
      item.className="comment";
+
      const name=document.createElement("strong");
      name.innerText="Community Member";
+
      const text=document.createElement("p");
      text.innerText=c.text||"";
+
      item.appendChild(name);
      item.appendChild(text);
      commentsList.appendChild(item);
@@ -407,6 +497,7 @@ async function toggleLike(postId,button){
 
  try{
   const existing=await likeRef.get();
+
   if(existing.exists){
    await likeRef.delete();
   }else{
@@ -418,6 +509,7 @@ async function toggleLike(postId,button){
  }catch(error){
   alert("Like error: "+error.message);
  }
+
  button.disabled=false;
 }
 
@@ -435,6 +527,7 @@ async function addComment(postId,input,status){
  }
 
  status.innerText="Sending...";
+
  try{
   await db.collection("posts").doc(postId)
    .collection("comments").add({
@@ -442,6 +535,7 @@ async function addComment(postId,input,status){
     text:text,
     createdAt:firebase.firestore.FieldValue.serverTimestamp()
    });
+
   input.value="";
   status.innerText="Comment added!";
  }catch(error){
@@ -469,6 +563,7 @@ async function addPost(){
  }
 
  status.innerText="Publishing...";
+
  try{
   const profile=await db.collection("users").doc(user.uid).get();
   const name=profile.exists&&profile.data().name?
@@ -503,10 +598,12 @@ auth.onAuthStateChanged(user=>{
    unsubscribePosts();
    unsubscribePosts=null;
   }
+
   if(unsubscribeProfile){
    unsubscribeProfile();
    unsubscribeProfile=null;
   }
+
   clearChildListeners();
   document.getElementById("feed").innerHTML="";
   showMessage("");
@@ -514,4 +611,5 @@ auth.onAuthStateChanged(user=>{
 });
 </script>
 </body>
-</html>
+                    </html>
+ 
