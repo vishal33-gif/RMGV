@@ -11,6 +11,7 @@ body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
 header{background:#101b30;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263c5c;position:sticky;top:0;z-index:5}
 header h1{margin:0;color:#36a3ff;font-size:25px}
 button{border:0;border-radius:8px;padding:11px;background:#1688ef;color:white;font-size:14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
 input,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font-size:15px;background:white;color:#111}
 .card{background:#101b30;padding:18px;border-radius:14px;margin:14px 0}
 #login{width:90%;max-width:380px;margin:70px auto;background:#101b30;padding:24px;border-radius:16px;text-align:center}
@@ -35,6 +36,14 @@ input,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;f
 .comment-form input{margin:5px 0;min-width:0}
 .comment-form button{white-space:nowrap}
 .status{font-size:13px;color:#ffd166}
+.profile-card{background:#101b30;padding:18px;border-radius:14px;margin:14px 0}
+.profile-top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.profile-avatar{width:70px;height:70px;flex-shrink:0;border-radius:50%;background:#1688ef;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:bold;overflow:hidden}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-info{min-width:0}
+.profile-info h3{margin:0 0 5px}
+.profile-info small{color:#9eb5d3;overflow-wrap:anywhere}
+.profile-bio{color:#c5d6eb;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -57,6 +66,21 @@ input,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;f
 <main id="home">
 <h2>🏠 Home Feed</h2>
 <p>Welcome to RMGV Community!</p>
+
+<h3 class="section-title">👤 My Profile</h3>
+<div class="profile-card">
+ <div class="profile-top">
+  <div class="profile-avatar" id="profileAvatar">R</div>
+  <div class="profile-info">
+   <h3 id="profileDisplayName">Your Name</h3>
+   <small id="profileEmail"></small>
+  </div>
+ </div>
+ <input id="profileName" placeholder="Your Name" maxlength="40">
+ <textarea id="profileBio" placeholder="Write your Bio..." maxlength="200"></textarea>
+ <button style="width:100%" onclick="saveProfile()">Save Profile</button>
+ <p id="profileStatus" class="status"></p>
+</div>
 
 <h3 class="section-title">📸 Stories</h3>
 <div class="stories">
@@ -125,11 +149,12 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
+const auth=firebase.auth();
+const db=firebase.firestore();
 
-let unsubscribePosts = null;
-let childListeners = [];
+let unsubscribePosts=null;
+let childListeners=[];
+let unsubscribeProfile=null;
 
 function getDetails(){
  return {
@@ -144,7 +169,7 @@ function showMessage(message){
 
 function login(){
  const {email,password}=getDetails();
- if(!email || !password){
+ if(!email||!password){
   showMessage("Enter email and password.");
   return;
  }
@@ -155,7 +180,7 @@ function login(){
 
 function signup(){
  const {email,password}=getDetails();
- if(!email || !password){
+ if(!email||!password){
   showMessage("Enter email and password.");
   return;
  }
@@ -170,6 +195,68 @@ function signup(){
 
 function logout(){
  auth.signOut();
+}
+
+function clearChildListeners(){
+ childListeners.forEach(unsub=>unsub());
+ childListeners=[];
+}
+
+function loadProfile(user){
+ const status=document.getElementById("profileStatus");
+ if(unsubscribeProfile) unsubscribeProfile();
+
+ document.getElementById("profileEmail").innerText=user.email||"";
+ status.innerText="Loading profile...";
+
+ unsubscribeProfile=db.collection("users").doc(user.uid)
+ .onSnapshot(doc=>{
+  const data=doc.exists?doc.data():{};
+  const name=data.name||"RMGV Member";
+  const bio=data.bio||"";
+
+  document.getElementById("profileName").value=data.name||"";
+  document.getElementById("profileBio").value=bio;
+  document.getElementById("profileDisplayName").innerText=name;
+  document.getElementById("profileAvatar").innerText=
+   name.charAt(0).toUpperCase()||"R";
+  document.getElementById("profileStatus").innerText=
+   doc.exists?"Profile loaded.":"Create your profile.";
+
+ },error=>{
+  status.innerText="Profile error: "+error.message;
+ });
+}
+
+async function saveProfile(){
+ const user=auth.currentUser;
+ const status=document.getElementById("profileStatus");
+ if(!user){
+  status.innerText="Please login first.";
+  return;
+ }
+
+ const name=document.getElementById("profileName").value.trim();
+ const bio=document.getElementById("profileBio").value.trim();
+
+ if(!name){
+  status.innerText="Please enter your name.";
+  return;
+ }
+ status.innerText="Saving profile...";
+
+ try{
+  await db.collection("users").doc(user.uid).set({
+   name:name,
+   bio:bio,
+   email:user.email||"",
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+
+  status.innerText="Profile saved successfully!";
+ }catch(error){
+  status.innerText="Error: "+error.message;
+ }
 }
 
 function clearChildListeners(){
@@ -194,8 +281,8 @@ function loadPosts(){
   }
 
   const docs=snapshot.docs.slice().sort((a,b)=>{
-   const ta=a.data().createdAt?.toMillis?.() || 0;
-   const tb=b.data().createdAt?.toMillis?.() || 0;
+   const ta=a.data().createdAt?.toMillis?.()||0;
+   const tb=b.data().createdAt?.toMillis?.()||0;
    return tb-ta;
   });
 
@@ -208,15 +295,14 @@ function loadPosts(){
    post.className="post";
 
    const title=document.createElement("strong");
-   title.innerText="RMGV Community Member";
+   title.innerText=data.name||"RMGV Community Member";
 
    const content=document.createElement("p");
-   content.innerText=data.text || "";
+   content.innerText=data.text||"";
 
    const time=document.createElement("small");
-   time.innerText=data.createdAt
-    ? data.createdAt.toDate().toLocaleString()
-    : "Community post";
+   time.innerText=data.createdAt?
+    data.createdAt.toDate().toLocaleString():"Community post";
 
    const actions=document.createElement("div");
    actions.className="post-actions";
@@ -255,10 +341,8 @@ function loadPosts(){
 
    form.appendChild(input);
    form.appendChild(send);
-
    actions.appendChild(likeBtn);
    actions.appendChild(likeCount);
-
    commentBox.appendChild(commentTitle);
    commentBox.appendChild(commentsList);
    commentBox.appendChild(form);
@@ -287,7 +371,6 @@ function loadPosts(){
 
    childListeners.push(commentsRef.onSnapshot(comments=>{
     commentsList.innerHTML="";
-
     if(comments.empty){
      commentsList.innerHTML="<small>No comments yet.</small>";
      return;
@@ -297,13 +380,10 @@ function loadPosts(){
      const c=commentDoc.data();
      const item=document.createElement("div");
      item.className="comment";
-
      const name=document.createElement("strong");
      name.innerText="Community Member";
-
      const text=document.createElement("p");
-     text.innerText=c.text || "";
-
+     text.innerText=c.text||"";
      item.appendChild(name);
      item.appendChild(text);
      commentsList.appendChild(item);
@@ -312,7 +392,6 @@ function loadPosts(){
     commentsList.innerText="Comments unavailable: "+error.message;
    }));
   });
-
  },error=>{
   feed.innerText="Could not load posts: "+error.message;
  });
@@ -328,7 +407,6 @@ async function toggleLike(postId,button){
 
  try{
   const existing=await likeRef.get();
-
   if(existing.exists){
    await likeRef.delete();
   }else{
@@ -357,7 +435,6 @@ async function addComment(postId,input,status){
  }
 
  status.innerText="Sending...";
-
  try{
   await db.collection("posts").doc(postId)
    .collection("comments").add({
@@ -365,7 +442,6 @@ async function addComment(postId,input,status){
     text:text,
     createdAt:firebase.firestore.FieldValue.serverTimestamp()
    });
-
   input.value="";
   status.innerText="Comment added!";
  }catch(error){
@@ -393,12 +469,16 @@ async function addPost(){
  }
 
  status.innerText="Publishing...";
-
  try{
+  const profile=await db.collection("users").doc(user.uid).get();
+  const name=profile.exists&&profile.data().name?
+   profile.data().name:"RMGV Community Member";
+
   await db.collection("posts").add({
    text:message,
    uid:user.uid,
-   email:user.email || "RMGV User",
+   name:name,
+   email:user.email||"",
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
 
@@ -416,11 +496,16 @@ auth.onAuthStateChanged(user=>{
 
  if(user){
   showMessage("");
+  loadProfile(user);
   loadPosts();
  }else{
   if(unsubscribePosts){
    unsubscribePosts();
    unsubscribePosts=null;
+  }
+  if(unsubscribeProfile){
+   unsubscribeProfile();
+   unsubscribeProfile=null;
   }
   clearChildListeners();
   document.getElementById("feed").innerHTML="";
