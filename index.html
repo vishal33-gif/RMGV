@@ -66,7 +66,9 @@
 
  <section id="tab-notifications" class="section"><div class="panel"><div class="row"><h2>Notifications</h2><button class="ghost" onclick="markAllNotificationsRead()">Mark all read</button></div><div id="notificationFeed" class="muted">Loading notifications…</div></div></section>
 
- <section id="tab-profile" class="section"><div class="panel"><h2>My profile</h2><img id="profilePhotoPreview" class="avatar" style="width:76px;height:76px" alt="Profile photo"><input id="profilePhoto" class="file-input" type="file" accept="image/*"><label class="file-plus" for="profilePhoto" title="Choose profile photo">＋</label><input id="profileName" class="field" placeholder="Display name"><textarea id="profileBio" class="field" placeholder="Bio"></textarea><select id="profilePrivacy" class="field"><option value="public">Public account</option><option value="private">Private account</option></select><button onclick="saveProfile()">Save profile</button><p id="profileMsg" class="muted small"></p></div></section>
+ <section id="tab-profile" class="section"><div class="panel"><h2>My profile</h2><img id="profilePhotoPreview" class="avatar" style="width:76px;height:76px" alt="Profile photo"><div class="row" style="margin:10px 0"><button class="ghost" onclick="showFollowList('followers',me.uid,'Your followers')"><strong id="myFollowersCount">0</strong><br><span class="small">Followers</span></button><button class="ghost" onclick="showFollowList('following',me.uid,'You follow')"><strong id="myFollowingCount">0</strong><br><span class="small">Following</span></button></div><button class="ghost" onclick="showFollowRequests()">Follow requests <span id="followRequestBadge" class="pill hidden">0</span></button><div id="followRequestsList" class="muted small"></div><input id="profilePhoto" class="file-input" type="file" accept="image/*"><label class="file-plus" for="profilePhoto" title="Choose profile photo">＋</label><input id="profileName" class="field" placeholder="Display name"><textarea id="profileBio" class="field" placeholder="Bio"></textarea><select id="profilePrivacy" class="field"><option value="public">Public account</option><option value="private">Private account</option></select><button onclick="saveProfile()">Save profile</button><p id="profileMsg" class="muted small"></p></div></section>
+
+ <section id="tab-community" class="section"><div class="panel"><div class="row"><h2 id="communityTitle">Followers</h2><button class="ghost" onclick="showTab('search')">Back to Search</button></div><div id="communityList" class="muted">Loading…</div></div></section>
 
  <section id="tab-settings" class="section"><div class="panel"><h2>Settings & privacy</h2><p class="muted">Manage your account and safety.</p><button id="settingsLogout" class="danger" onclick="logout()">↪ Log out</button><input id="blockEmail" class="field" placeholder="Member phone number to block"><button class="ghost" onclick="blockMember()">Block member</button><input id="reportEmail" class="field" placeholder="Member phone number to report"><input id="reportReason" class="field" placeholder="Reason for report"><button class="danger" onclick="reportMember()">Submit report</button><p id="settingsMsg" class="muted small"></p><div class="notice">Important: a public Supabase bucket makes uploaded media publicly readable by URL. Do not upload private or sensitive media. Private-account visibility must also be enforced with database and storage security rules.</div></div></section>
 </main>
@@ -167,7 +169,87 @@ auth.onAuthStateChanged(async u=>{
  loadCollection("videos","videoFeed");
  loadCollection("businessIdeas","ideaFeed");
 });
-async function loadProfile(){const s=await db.collection("users").doc(me.uid).get();profile=s.exists?s.data():{};$("profileName").value=profile.name||me.displayName||"";$("profileBio").value=profile.bio||"";$("profilePrivacy").value=profile.privacy||"public";$("profilePhotoPreview").src=profile.photo||"";$("miniProfile").innerHTML=`<b>${esc(profile.name||me.displayName||"RMGV Member")}</b><p>${esc(profile.bio||"Add a short bio")}</p><span class="pill">${esc(profile.privacy||"public")}</span>`}
+async function loadProfile(){const s=await db.collection("users").doc(me.uid).get();profile=s.exists?s.data():{};$("profileName").value=profile.name||me.displayName||"";$("profileBio").value=profile.bio||"";$("profilePrivacy").value=profile.privacy||"public";$("profilePhotoPreview").src=profile.photo||"";$("miniProfile").innerHTML=`<b>${esc(profile.name||me.displayName||"RMGV Member")}</b><p>${esc(profile.bio||"Add a short bio")}</p><span class="pill">${esc(profile.privacy||"public")}</span>`;await refreshMyFollowCounts()}
+async function refreshMyFollowCounts(){if(!me)return;try{const base=db.collection("users").doc(me.uid);const [followers,following]=await Promise.all([base.collection("followers").get(),base.collection("following").get()]);$("myFollowersCount").textContent=followers.size;$("myFollowingCount").textContent=following.size}catch(e){console.warn("Follow counts",e.message)}}
+async function followUser(uid){
+ if(!me){openAuth();return}
+ if(!uid||uid===me.uid)return;
+ const target=db.collection("users").doc(uid),mine=db.collection("users").doc(me.uid);
+ try{
+  const targetSnap=await target.get();
+  if(!targetSnap.exists)throw Error("Member not found.");
+  const targetData=targetSnap.data()||{};
+  const followingRef=mine.collection("following").doc(uid);
+  const followerRef=target.collection("followers").doc(me.uid);
+  const requestRef=target.collection("followRequests").doc(me.uid);
+  const [existing,request]=await Promise.all([followingRef.get(),requestRef.get()]);
+  if(existing.exists){
+   const batch=db.batch();batch.delete(followingRef);batch.delete(followerRef);await batch.commit();
+   await refreshMyFollowCounts();
+   if($("searchQuery").value.trim())runSearch();
+   return;
+  }
+  if(request.exists && request.data().status==="pending"){
+   await requestRef.delete();
+   if($("searchQuery").value.trim())runSearch();
+   alert("Follow request cancelled.");
+   return;
+  }
+  if(targetData.privacy==="private"){
+   await requestRef.set({uid:me.uid,name:profile.name||me.displayName||"RMGV Member",photo:profile.photo||"",status:"pending",createdAt:stamp()});
+   createNotification(uid,"follow_request","requested to follow you").catch(e=>console.warn("Follow request notification",e));
+   if($("searchQuery").value.trim())runSearch();
+   alert("Follow request sent.");
+   return;
+  }
+  const batch=db.batch();
+  batch.set(followingRef,{uid,createdAt:stamp()});
+  batch.set(followerRef,{uid:me.uid,createdAt:stamp()});
+  await batch.commit();
+  await refreshMyFollowCounts();
+  createNotification(uid,"follow","started following you").catch(e=>console.warn("Follow notification",e));
+  if($("searchQuery").value.trim())runSearch();
+ }catch(e){alert("Follow action failed: "+e.message)}
+}
+async function showFollowRequests(){
+ if(!me)return;
+ const box=$("followRequestsList");box.textContent="Loading follow requests…";
+ try{
+  const snap=await db.collection("users").doc(me.uid).collection("followRequests").orderBy("createdAt","desc").limit(50).get();
+  const pending=snap.docs.filter(d=>d.data().status==="pending");
+  const badge=$("followRequestBadge");badge.textContent=String(pending.length);badge.classList.toggle("hidden",pending.length===0);
+  box.innerHTML="";
+  if(!pending.length){box.textContent="No pending follow requests.";return}
+  for(const d of pending){
+   const x=d.data();const row=document.createElement("div");row.className="item";
+   const title=document.createElement("strong");title.textContent=x.name||"RMGV Member";
+   const actions=document.createElement("div");actions.className="actions";
+   const accept=document.createElement("button");accept.textContent="Accept";accept.onclick=()=>respondFollowRequest(d.id,true);
+   const decline=document.createElement("button");decline.className="ghost";decline.textContent="Decline";decline.onclick=()=>respondFollowRequest(d.id,false);
+   row.append(title,actions);actions.append(accept,decline);box.append(row);
+  }
+ }catch(e){box.textContent="Could not load requests: "+e.message}
+}
+async function respondFollowRequest(requesterUid,accept){
+ if(!me||!requesterUid)return;
+ const mine=db.collection("users").doc(me.uid);
+ const requestRef=mine.collection("followRequests").doc(requesterUid);
+ try{
+  if(!accept){await requestRef.delete();await showFollowRequests();return}
+  await requestRef.update({status:"accepted",respondedAt:stamp()});
+  const requester=db.collection("users").doc(requesterUid);
+  const batch=db.batch();
+  batch.set(mine.collection("followers").doc(requesterUid),{uid:requesterUid,createdAt:stamp()});
+  batch.set(requester.collection("following").doc(me.uid),{uid:me.uid,createdAt:stamp()});
+  await batch.commit();
+  createNotification(requesterUid,"follow","accepted your follow request").catch(e=>console.warn("Follow accepted notification",e));
+  await refreshMyFollowCounts();
+  await showFollowRequests();
+  alert("Follow request accepted.");
+ }catch(e){alert("Could not update follow request: "+e.message)}
+}
+async function showFollowList(kind,uid,title){if(!me)return;showTab("community");$("communityTitle").textContent=title;const box=$("communityList");box.textContent="Loading…";try{const snap=await db.collection("users").doc(uid).collection(kind).limit(100).get();box.innerHTML="";if(snap.empty){box.textContent="No members yet.";return}for(const f of snap.docs){const person=await db.collection("users").doc(f.id).get();if(person.exists)await renderPersonCard(f.id,person.data(),box)} }catch(e){box.textContent="Could not load list: "+e.message}}
+async function renderPersonCard(uid,data,parent){const card=document.createElement("div");card.className="panel";card.style.margin="8px 0";const head=document.createElement("div");head.className="posthead";const avatar=document.createElement("img");avatar.className="avatar";avatar.src=data.photo||"https://placehold.co/80x80/26395f/ffffff?text=R";const info=document.createElement("div");const name=document.createElement("strong");name.textContent=data.name||"RMGV Member";const bio=document.createElement("div");bio.className="muted small";bio.textContent=data.bio||"RMGV member";info.append(name,bio);head.append(avatar,info);card.append(head);const actions=document.createElement("div");actions.className="actions";if(uid!==me.uid){const btn=document.createElement("button");btn.className="ghost";btn.textContent="Checking…";btn.disabled=true;actions.append(btn);Promise.all([db.collection("users").doc(me.uid).collection("following").doc(uid).get(),db.collection("users").doc(uid).collection("followRequests").doc(me.uid).get()]).then(([s,r])=>{btn.disabled=false;btn.textContent=s.exists?"Following · Unfollow":(r.exists&&r.data().status==="pending"?"Requested · Cancel":"＋ Follow");btn.onclick=()=>followUser(uid)}).catch(e=>{btn.textContent="Follow status unavailable";console.warn(e)})}const followersBtn=document.createElement("button");followersBtn.className="ghost";followersBtn.textContent="Followers";followersBtn.onclick=()=>showFollowList("followers",uid,(data.name||"Member")+" · Followers");const followingBtn=document.createElement("button");followingBtn.className="ghost";followingBtn.textContent="Following";followingBtn.onclick=()=>showFollowList("following",uid,(data.name||"Member")+" · Following");actions.append(followersBtn,followingBtn);card.append(actions);parent.append(card)}
 async function uploadToStorage(file,folder){if(!file)throw Error("Choose a file first.");if(file.size>100*1024*1024)throw Error("File is larger than 100 MB.");const path=`${folder}/${me.uid}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;const {data,error}=await sb.storage.from("Videos").upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;const {data:urlData}=sb.storage.from("Videos").getPublicUrl(data.path);return urlData.publicUrl}
 async function saveProfile(){if(!me){openAuth();return}try{let photo=profile.photo||"";const f=$("profilePhoto").files[0];if(f)photo=await uploadToStorage(f,"profile");const data={uid:me.uid,name:$("profileName").value.trim()||"RMGV Member",bio:$("profileBio").value.trim(),privacy:$("profilePrivacy").value,photo,email:me.email||"",phoneNumber:me.phoneNumber||"",updatedAt:stamp()};await db.collection("users").doc(me.uid).set(data,{merge:true});await me.updateProfile({displayName:data.name,photoURL:photo});profile=data;$("profilePhotoPreview").src=photo;await loadProfile();msg("profileMsg","Profile saved.")}catch(e){msg("profileMsg","Save failed: "+e.message)}}
 async function uploadStory(){const status=$("storyStatus");if(!me){status.textContent="Login first to upload a story.";openAuth();return}try{const f=$("storyFile").files[0];if(!f)throw Error("Choose a photo or video.");if(!f.type.startsWith("image/")&&!f.type.startsWith("video/"))throw Error("Only photo or video files are supported.");status.textContent="Uploading story…";const url=await uploadToStorage(f,"stories");await db.collection("stories").add({uid:me.uid,name:profile.name||me.displayName||"RMGV Member",photo:profile.photo||"",url,mediaType:f.type,caption:$("storyText").value.trim(),createdAt:stamp(),expiresAt:firebase.firestore.Timestamp.fromDate(new Date(Date.now()+86400000))});$("storyFile").value="";$("storyText").value="";status.textContent="Story uploaded.";await loadStories()}catch(e){status.textContent="Upload failed: "+e.message;console.error("Story upload",e)}}
@@ -191,10 +273,10 @@ async function loadSaved(){const s=await db.collection("users").doc(me.uid).coll
 async function loadCollection(col,target){db.collection(col).orderBy("createdAt","desc").limit(40).onSnapshot(s=>{$(target).innerHTML="";s.forEach(d=>$(target).append(postCard(d.id,d.data())));},e=>{$(target).textContent="Load error: "+e.message})}
 async function uploadMedia(col,fileId,captionId){if(!me){openAuth();return}try{const f=$(fileId).files[0];if(!f)throw Error("Choose a video.");const url=await uploadToStorage(f,col);await db.collection(col).add({uid:me.uid,name:profile.name||me.displayName,photo:profile.photo||"",url,mediaType:f.type,text:$(captionId).value.trim(),createdAt:stamp()});$(fileId).value="";$(captionId).value="";alert("Uploaded")}catch(e){alert("Upload failed: "+e.message)}}
 async function createIdea(){if(!me){openAuth();return}const text=$("ideaText").value.trim();if(!text)return;try{await db.collection("businessIdeas").add({uid:me.uid,name:profile.name||me.displayName,text,createdAt:stamp()});$("ideaText").value=""}catch(e){alert(e.message)}}
-async function runSearch(){const q=$("searchQuery").value.trim().toLowerCase();if(!q)return;const out=$("searchResults");out.textContent="Searching…";try{const [users,posts,reels,videos,ideas]=await Promise.all(["users","posts","reels","videos","businessIdeas"].map(c=>db.collection(c).limit(100).get()));out.innerHTML="";[[users,"People"],[posts,"Posts"],[reels,"Reels"],[videos,"Videos"],[ideas,"Business ideas"]].forEach(([snap,label])=>{snap.forEach(d=>{const x=d.data(),str=[x.name,x.email,x.phoneNumber,x.text].join(" ").toLowerCase();if(str.includes(q)){const el=document.createElement("div");el.className="searchresult";el.textContent=label+": "+(x.name||x.email||x.text||d.id);out.append(el)}})});if(!out.children.length)out.textContent="No matching results in the latest 100 records of each section."}catch(e){out.textContent="Search error: "+e.message}}
+async function runSearch(){const q=$("searchQuery").value.trim().toLowerCase();if(!q)return;const out=$("searchResults");out.textContent="Searching…";try{const [users,posts,reels,videos,ideas]=await Promise.all(["users","posts","reels","videos","businessIdeas"].map(c=>db.collection(c).limit(100).get()));out.innerHTML="";const peopleTitle=document.createElement("h3");peopleTitle.textContent="People";out.append(peopleTitle);let peopleFound=0;for(const d of users.docs){const x=d.data(),str=[x.name,x.email,x.phoneNumber].join(" ").toLowerCase();if(d.id!==me.uid&&str.includes(q)){peopleFound++;await renderPersonCard(d.id,x,out)}}if(!peopleFound){const none=document.createElement("p");none.className="muted small";none.textContent="No matching people.";out.append(none)}for(const [snap,label] of [[posts,"Posts"],[reels,"Reels"],[videos,"Videos"],[ideas,"Business ideas"]]){const heading=document.createElement("h3");heading.textContent=label;out.append(heading);let found=0;snap.forEach(d=>{const x=d.data(),str=[x.name,x.text].join(" ").toLowerCase();if(str.includes(q)){found++;const el=document.createElement("div");el.className="searchresult";el.textContent=(x.name||x.text||d.id);out.append(el)}});if(!found){const none=document.createElement("p");none.className="muted small";none.textContent="No matching "+label.toLowerCase()+".";out.append(none)}}}catch(e){out.textContent="Search error: "+e.message}}
 async function findChatUser(){if(!me){openAuth();return}try{const phone=$("chatSearch").value.trim().replace(/[\s()-]/g,"");const s=await db.collection("users").where("phoneNumber","==",phone).limit(1).get();if(s.empty){msg("chatSearchResult","Member not found. Enter the full phone number with country code.");return}const d=s.docs[0],u=d.data();if(d.id===me.uid){msg("chatSearchResult","That is your own account.");return}msg("chatSearchResult","Found: "+(u.name||phone));const ids=[me.uid,d.id].sort(),chatId=ids.join("_");activeChatId=chatId;activeChatUser=d.id;$("chatTitle").textContent=u.name||phone;if(chatUnsub)chatUnsub();chatUnsub=db.collection("chats").doc(chatId).collection("messages").orderBy("createdAt","asc").limit(100).onSnapshot(snap=>{$("chatMessages").innerHTML="";snap.forEach(m=>{const x=m.data(),b=document.createElement("div");b.className="bubble "+(x.uid===me.uid?"mine":"");b.textContent=x.text|| (x.mediaUrl?"Media attachment":"");if(x.mediaUrl){const a=document.createElement("a");a.href=x.mediaUrl;a.target="_blank";a.textContent="Open attachment";b.append(document.createElement("br"),a)}$("chatMessages").append(b)});$("chatMessages").scrollTop=$("chatMessages").scrollHeight})}catch(e){msg("chatSearchResult",e.message)}}
-async function sendMessage(){if(!me){openAuth();return}const text=$("chatText").value.trim();if(!activeChatId||!text)return;try{await db.collection("chats").doc(activeChatId).collection("messages").add({uid:me.uid,to:activeChatUser,text,createdAt:stamp()});$("chatText").value=""}catch(e){alert("Message failed: "+e.message)}}
-async function sendChatMedia(){if(!me){openAuth();return}try{if(!activeChatId)throw Error("Find a member first.");const f=$("chatFile").files[0];if(!f)throw Error("Choose a file.");const url=await uploadToStorage(f,"chat");await db.collection("chats").doc(activeChatId).collection("messages").add({uid:me.uid,to:activeChatUser,mediaUrl:url,createdAt:stamp()});$("chatFile").value=""}catch(e){alert(e.message)}}
+async function sendMessage(){if(!me){openAuth();return}const text=$("chatText").value.trim();if(!activeChatId||!text)return;try{await db.collection("chats").doc(activeChatId).collection("messages").add({uid:me.uid,to:activeChatUser,text,createdAt:stamp()});createNotification(activeChatUser,"message","sent you a message").catch(e=>console.warn("Message notification",e));$("chatText").value=""}catch(e){alert("Message failed: "+e.message)}}
+async function sendChatMedia(){if(!me){openAuth();return}try{if(!activeChatId)throw Error("Find a member first.");const f=$("chatFile").files[0];if(!f)throw Error("Choose a file.");const url=await uploadToStorage(f,"chat");await db.collection("chats").doc(activeChatId).collection("messages").add({uid:me.uid,to:activeChatUser,mediaUrl:url,createdAt:stamp()});createNotification(activeChatUser,"message","sent you a media message").catch(e=>console.warn("Message notification",e));$("chatFile").value=""}catch(e){alert(e.message)}}
 function startCall(kind){$("callStatus").textContent="Calling is not enabled yet. Real "+kind+" calls need a WebRTC signaling backend and TURN/STUN credentials; this button does not place a call."}
 async function blockMember(){const phone=$("blockEmail").value.trim().replace(/[\s()-]/g,"");if(!phone)return;try{const s=await db.collection("users").where("phoneNumber","==",phone).limit(1).get();if(s.empty)throw Error("Member not found");await db.collection("users").doc(me.uid).collection("blocked").doc(s.docs[0].id).set({uid:s.docs[0].id,createdAt:stamp()});msg("settingsMsg","Member blocked in your block list.")}catch(e){msg("settingsMsg",e.message)}}
 async function blockByUid(uid){if(!uid||uid===me.uid)return;if(confirm("Block this member?")){await db.collection("users").doc(me.uid).collection("blocked").doc(uid).set({uid,createdAt:stamp()});alert("Added to your block list.")}}
