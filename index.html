@@ -77,7 +77,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* RMGV CONFIG — browser-safe Firebase web config and Supabase publishable key.
    Phone Auth must be enabled in Firebase Authentication and this site's domain
@@ -93,19 +92,9 @@ const firebaseConfig = {
  appId:"1:552638811378:web:b2bea99a5c054c4b3b946b",
  measurementId:"G-X1F6QE5Z2E"
 };
-const SUPABASE_URL="https://qggzkveiwrrbgilwxkmx.supabase.co";
-const SUPABASE_KEY="sb_publishable_iJr9o5ZimnumYOD20d5ehQ_yEcHD6Fy";
+const UPLOAD_FUNCTION_URL="https://qggzkveiwrrbgilwxkmx.supabase.co/functions/v1/rmgv-upload";
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), db=firebase.firestore();
-// Supabase Storage receives the signed-in Firebase user's ID token.
-// Firebase must be enabled as a Third-Party Auth provider in Supabase.
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
-  accessToken: async()=>{
-    const user=auth.currentUser;
-    if(!user) throw new Error("Please log in before uploading media.");
-    return await user.getIdToken();
-  }
-});
 let me=null, profile={}, activeChatId=null, activeChatUser=null, chatUnsub=null, feedUnsub=null;
 let recaptchaVerifier=null, confirmationResult=null, pendingPhoneNumber="";
 const $=id=>document.getElementById(id);
@@ -175,14 +164,31 @@ async function loadProfile(){const s=await db.collection("users").doc(me.uid).ge
 async function uploadToStorage(file,folder){
   if(!me) throw Error("Please log in first.");
   if(!file) throw Error("Choose a file first.");
-  if(file.size>100*1024*1024) throw Error("File is larger than 100 MB.");
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path=`${folder}/${me.uid}/${Date.now()}_${safeName}`;
-  const {data,error}=await sb.storage.from("Videos").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream",cacheControl:"3600"});
-  if(error) throw error;
-  const {data:urlData}=sb.storage.from("Videos").getPublicUrl(data.path);
-  if(!urlData?.publicUrl) throw Error("Upload succeeded but public URL could not be created.");
-  return urlData.publicUrl;
+  if(file.size===0) throw Error("The selected file is empty.");
+  if(file.size>50*1024*1024) throw Error("File is larger than 50 MB.");
+
+  // Send the signed-in Firebase ID token to the Supabase Edge Function.
+  // Do not set Content-Type manually; the browser adds the multipart boundary.
+  const token=await me.getIdToken();
+  const form=new FormData();
+  form.append("file",file,file.name);
+  form.append("filename",`${folder}_${file.name}`);
+
+  const response=await fetch(UPLOAD_FUNCTION_URL,{
+    method:"POST",
+    headers:{"x-firebase-token":token},
+    body:form
+  });
+
+  let result;
+  try{result=await response.json();}
+  catch(e){throw Error(`Upload server returned an unreadable response (HTTP ${response.status}).`);}
+
+  if(!response.ok||!result.success){
+    throw Error(result.error||`Upload failed (HTTP ${response.status}).`);
+  }
+  if(!result.url) throw Error("Upload completed but the server did not return a media URL.");
+  return result.url;
 }
 async function saveProfile(){try{let photo=profile.photo||"";const f=$("profilePhoto").files[0];if(f)photo=await uploadToStorage(f,"profile");const data={uid:me.uid,name:$("profileName").value.trim()||"RMGV Member",bio:$("profileBio").value.trim(),privacy:$("profilePrivacy").value,photo,email:me.email||"",phoneNumber:me.phoneNumber||"",updatedAt:stamp()};await db.collection("users").doc(me.uid).set(data,{merge:true});await me.updateProfile({displayName:data.name,photoURL:photo});profile=data;$("profilePhotoPreview").src=photo||"https://placehold.co/80x80/26395f/ffffff?text=R";await loadProfile();msg("profileMsg","Profile saved.")}catch(e){msg("profileMsg","Save failed: "+e.message)}}
 async function uploadStory(){if(!me){openAuth();return}try{const f=$("storyFile").files[0];if(!f)throw Error("Choose a photo or video.");const url=await uploadToStorage(f,"stories");await db.collection("stories").add({uid:me.uid,name:profile.name||me.displayName,photo:profile.photo||"",url,mediaType:f.type,caption:$("storyText").value.trim(),createdAt:stamp(),expiresAt:firebase.firestore.Timestamp.fromDate(new Date(Date.now()+86400000))});$("storyFile").value="";$("storyText").value="";loadStories()}catch(e){alert("Story upload failed: "+e.message)}}
