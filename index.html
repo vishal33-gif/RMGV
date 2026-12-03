@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090d1d">
 <title>RMGV — Connect Beyond</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--bg:#080c19;--panel:#111a30;--panel2:#172341;--line:#263657;--text:#f4f6ff;--muted:#9aa8c7;--blue:#5c8dff;--purple:#a36bff;--gold:#f5c96a;--danger:#ff6c83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#18254b 0,#080c19 42%);color:var(--text);font:15px system-ui,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;color:white;background:linear-gradient(120deg,var(--blue),var(--purple));font-weight:650}button:disabled{opacity:.5;cursor:not-allowed}.ghost{background:#202d4b;border:1px solid var(--line)}.danger{background:#57263a}.muted{color:var(--muted)}.small{font-size:12px}.hidden{display:none!important}.wrap{max-width:1100px;margin:auto;padding:14px}.top{position:sticky;top:0;z-index:5;background:#0b1123ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topin{max-width:1100px;margin:auto;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:23px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#fff,var(--gold),#9b8cff);color:transparent;background-clip:text}.nav{display:flex;gap:7px;overflow:auto;padding:10px 0}.nav button{white-space:nowrap;background:#172341;border:1px solid var(--line);font-size:13px}.nav button.active{background:linear-gradient(120deg,#386be0,#7848c9)}.panel{background:linear-gradient(145deg,#121c34,#0e162a);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 12px 35px #0003}.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}.field{width:100%;background:#0a1225;border:1px solid #304267;color:white;border-radius:11px;padding:11px;margin:6px 0}.field:focus{outline:2px solid #557eff}.file-input{display:none}.file-plus{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:13px;background:#202d4b;border:1px solid #536b9d;color:#fff;font-size:27px;line-height:1;vertical-align:middle}.file-plus:active{transform:scale(.96)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#28395e;border:2px solid #6b82ce}.storyrow{display:flex;gap:12px;overflow:auto;padding:8px 0}.story{min-width:72px;text-align:center;font-size:12px}.story img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #a36bff}.media{width:100%;max-height:520px;object-fit:contain;border-radius:13px;background:#050914}.posthead{display:flex;align-items:center;gap:9px}.posthead strong{display:block}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.actions button{background:#202d4b;border:1px solid var(--line);font-size:13px}.actions button.liked{color:#ff8ca4}.icon-actions{justify-content:flex-start;gap:18px;margin-top:12px}.icon-actions .icon-action{background:transparent;border:0;padding:3px 2px;font-size:27px;line-height:1;min-width:30px;color:#f4f6ff}.icon-actions .extra-action{margin-left:auto}.icon-actions .icon-action:active{transform:scale(.92)}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.chatbox{height:280px;overflow:auto;background:#091226;border-radius:12px;padding:10px}.bubble{max-width:82%;padding:9px 12px;margin:7px 0;border-radius:13px;background:#202d4b;overflow-wrap:anywhere}.mine{margin-left:auto;background:#304e91}.section{display:none}.section.active{display:block}.auth{max-width:430px;margin:7vh auto}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#24365d;color:#dce5ff;font-size:12px}.footer{text-align:center;color:var(--muted);padding:25px 25px 100px}.notice{padding:10px;border-radius:10px;background:#342b19;color:#ffe5a2;font-size:13px}.searchresult{padding:9px;border-bottom:1px solid var(--line)} .topin{min-height:66px}.top-action{background:transparent;border:0;color:#fff;padding:5px;font-size:29px;line-height:1}.brand{font-size:27px;letter-spacing:-1px}.nav{position:fixed;z-index:20;bottom:0;left:0;right:0;margin:0;padding:8px max(14px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:#080c19f5;border-top:1px solid #263657;display:flex;justify-content:space-around;gap:4px;overflow:visible;backdrop-filter:blur(16px)}.nav button{background:transparent;border:0;border-radius:12px;color:#e9edff;min-width:48px;min-height:48px;padding:6px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}.nav button.active{background:#263552;color:#fff}.nav svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nav .nav-label{display:none}.nav button.more-nav{font-size:22px}.section{padding-bottom:70px}.storyrow{padding:12px 0}.story img{border:3px solid transparent;outline:3px solid #cf36a4;outline-offset:1px}.story:first-child img{outline-color:#f6b72e}.posthead .avatar{border:2px solid #cf36a4}@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:10px}.topin{padding:10px}.panel{padding:12px}.nav button{min-width:44px}.brand{font-size:26px}}
+</style>
 </head>
 <body>
 <header class="top"><div class="topin"><button class="top-action" title="Create post" onclick="showTab('home');setTimeout(()=>document.getElementById('postText').focus(),50)">＋</button><div class="brand">RMGV</div><div class="row" style="flex:0;align-items:center"><span id="who" class="muted small"></span><button class="top-action" title="Notifications" onclick="showTab('notifications')">♡ <span id="notificationBadge" class="pill hidden">0</span></button><button id="logout" class="ghost hidden" onclick="logout()">Log out</button></div></div></header>
@@ -15,7 +16,7 @@
 <section id="authView" class="wrap auth">
  <div class="panel">
   <h1>Welcome to RMGV</h1><p class="muted">Connect • Create • Discover</p>
-  <input id="authName" maxlength="40" class="field" autocomplete="name" placeholder="Your name (first time only)">
+  <input id="authName" class="field" autocomplete="name" placeholder="Your name (first time only)">
   <label class="muted small" for="authPhone">Phone number</label>
   <input id="authPhone" class="field" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210">
   <div id="recaptcha-container"></div>
@@ -41,9 +42,9 @@
  <section id="tab-home" class="section active"><div class="notice">RMGV community: use your phone number and OTP to sign in. Posts, stories and uploads require the Firebase Firestore rules and Supabase Storage policies to be configured. Voice/video calling is not active in this version.</div>
   <div class="grid"><div>
    <div class="panel"><h3>Stories <span class="pill">24 hours</span></h3><div class="storyrow" id="storyList"></div>
-    <input id="storyFile" class="file-input" type="file" accept="image/*,video/*" onchange="uploadStory()"><label class="file-plus" for="storyFile" title="Add story">＋</label><span id="storyStatus" class="muted small" aria-live="polite"></span><input id="storyText" maxlength="500" class="field" placeholder="Story caption (optional)">
+    <input id="storyFile" class="file-input" type="file" accept="image/*,video/*" onchange="uploadStory()"><label class="file-plus" for="storyFile" title="Add story">＋</label><span id="storyStatus" class="muted small" aria-live="polite"></span><input id="storyText" class="field" placeholder="Story caption (optional)">
    </div>
-   <div class="panel"><h3>Create a post</h3><textarea id="postText" maxlength="1000" class="field" rows="3" placeholder="What's happening?"></textarea><input id="postFile" class="file-input" type="file" accept="image/*,video/*"><label class="file-plus" for="postFile" title="Add post photo or video">＋</label><button onclick="createPost()">Publish post</button></div>
+   <div class="panel"><h3>Create a post</h3><textarea id="postText" class="field" rows="3" placeholder="What's happening?"></textarea><input id="postFile" class="file-input" type="file" accept="image/*,video/*"><label class="file-plus" for="postFile" title="Add post photo or video">＋</label><button onclick="createPost()">Publish post</button></div>
    <div class="panel"><h3>Reels</h3><div id="homeReels"></div></div><div id="feed"></div>
   </div><aside>
    <div class="panel"><h3>Your account</h3><div id="miniProfile" class="muted">Loading profile…</div><button class="ghost" onclick="showTab('profile')">Edit profile</button></div>
@@ -57,19 +58,19 @@
 
  <section id="tab-videos" class="section"><div class="panel"><h2>Videos</h2><p class="muted small">Upload longer videos.</p><input id="videoFile" class="file-input" type="file" accept="video/*"><label class="file-plus" for="videoFile" title="Add video">＋</label><input id="videoCaption" class="field" placeholder="Video title or caption"><button onclick="uploadMedia('videos','videoFile','videoCaption')">Upload video</button></div><div id="videoFeed"></div></section>
 
- <section id="tab-messages" class="section"><div class="panel"><h2>Messages</h2><input id="chatSearch" class="field" placeholder="Find a member by phone number (+919876543210)"><button onclick="findChatUser()">Find member</button><div id="chatSearchResult" class="muted small"></div><h3 id="chatTitle">Choose a conversation</h3><div id="chatMessages" class="chatbox"></div><div class="row"><input id="chatText" maxlength="2000" class="field" placeholder="Write a message"><button onclick="sendMessage()">Send</button></div><input id="chatFile" class="file-input" type="file" accept="image/*,video/*"><label class="file-plus" for="chatFile" title="Attach media">＋</label><button class="ghost" onclick="sendChatMedia()">Send media</button><p id="callStatus" class="muted small">Voice/video calls need a WebRTC signaling service.</p><div class="row"><button class="ghost" onclick="startCall('voice')">Voice call</button><button class="ghost" onclick="startCall('video')">Video call</button></div></div></section>
+ <section id="tab-messages" class="section"><div class="panel"><h2>Messages</h2><input id="chatSearch" class="field" placeholder="Find a member by phone number (+919876543210)"><button onclick="findChatUser()">Find member</button><div id="chatSearchResult" class="muted small"></div><h3 id="chatTitle">Choose a conversation</h3><div id="chatMessages" class="chatbox"></div><div class="row"><input id="chatText" class="field" placeholder="Write a message"><button onclick="sendMessage()">Send</button></div><input id="chatFile" class="file-input" type="file" accept="image/*,video/*"><label class="file-plus" for="chatFile" title="Attach media">＋</label><button class="ghost" onclick="sendChatMedia()">Send media</button><p id="callStatus" class="muted small">Voice/video calls need a WebRTC signaling service.</p><div class="row"><button class="ghost" onclick="startCall('voice')">Voice call</button><button class="ghost" onclick="startCall('video')">Video call</button></div></div></section>
 
- <section id="tab-business" class="section"><div class="panel"><h2>Business ideas</h2><textarea id="ideaText" maxlength="2000" class="field" rows="3" placeholder="Share a useful business idea"></textarea><button onclick="createIdea()">Share idea</button></div><div id="ideaFeed"></div></section>
+ <section id="tab-business" class="section"><div class="panel"><h2>Business ideas</h2><textarea id="ideaText" class="field" rows="3" placeholder="Share a useful business idea"></textarea><button onclick="createIdea()">Share idea</button></div><div id="ideaFeed"></div></section>
 
  <section id="tab-saved" class="section"><div class="panel"><h2>Saved posts</h2><div id="savedFeed"></div></div></section>
 
  <section id="tab-notifications" class="section"><div class="panel"><div class="row"><h2>Notifications</h2><button class="ghost" onclick="markAllNotificationsRead()">Mark all read</button></div><div id="notificationFeed" class="muted">Loading notifications…</div></div></section>
 
- <section id="tab-profile" class="section"><div class="panel"><h2>My profile</h2><img id="profilePhotoPreview" class="avatar" style="width:76px;height:76px" alt="Profile photo"><div class="row" style="margin:10px 0"><button class="ghost" onclick="showFollowList('followers',me.uid,'Your followers')"><strong id="myFollowersCount">0</strong><br><span class="small">Followers</span></button><button class="ghost" onclick="showFollowList('following',me.uid,'You follow')"><strong id="myFollowingCount">0</strong><br><span class="small">Following</span></button></div><button class="ghost" onclick="showFollowRequests()">Follow requests <span id="followRequestBadge" class="pill hidden">0</span></button><div id="followRequestsList" class="muted small"></div><input id="profilePhoto" class="file-input" type="file" accept="image/*"><label class="file-plus" for="profilePhoto" title="Choose profile photo">＋</label><input id="profileName" maxlength="40" class="field" placeholder="Display name"><textarea id="profileBio" maxlength="200" class="field" placeholder="Bio"></textarea><select id="profilePrivacy" class="field"><option value="public">Public account</option><option value="private">Private account</option></select><button onclick="saveProfile()">Save profile</button><p id="profileMsg" class="muted small"></p></div></section>
+ <section id="tab-profile" class="section"><div class="panel"><h2>My profile</h2><img id="profilePhotoPreview" class="avatar" style="width:76px;height:76px" alt="Profile photo"><div class="row" style="margin:10px 0"><button class="ghost" onclick="showFollowList('followers',me.uid,'Your followers')"><strong id="myFollowersCount">0</strong><br><span class="small">Followers</span></button><button class="ghost" onclick="showFollowList('following',me.uid,'You follow')"><strong id="myFollowingCount">0</strong><br><span class="small">Following</span></button></div><button class="ghost" onclick="showFollowRequests()">Follow requests <span id="followRequestBadge" class="pill hidden">0</span></button><div id="followRequestsList" class="muted small"></div><input id="profilePhoto" class="file-input" type="file" accept="image/*"><label class="file-plus" for="profilePhoto" title="Choose profile photo">＋</label><input id="profileName" class="field" placeholder="Display name"><textarea id="profileBio" class="field" placeholder="Bio"></textarea><select id="profilePrivacy" class="field"><option value="public">Public account</option><option value="private">Private account</option></select><button onclick="saveProfile()">Save profile</button><p id="profileMsg" class="muted small"></p></div></section>
 
  <section id="tab-community" class="section"><div class="panel"><div class="row"><h2 id="communityTitle">Followers</h2><button class="ghost" onclick="showTab('search')">Back to Search</button></div><div id="communityList" class="muted">Loading…</div></div></section>
 
- <section id="tab-settings" class="section"><div class="panel"><h2>Settings & privacy</h2><p class="muted">Manage your account and safety.</p><button id="settingsLogout" class="danger" onclick="logout()">↪ Log out</button><input id="blockEmail" class="field" placeholder="Member phone number to block"><button class="ghost" onclick="blockMember()">Block member</button><button class="ghost" onclick="unblockMember()">Unblock member</button><input id="reportEmail" maxlength="30" class="field" placeholder="Member phone number to report"><input id="reportReason" maxlength="500" class="field" placeholder="Reason for report"><button class="danger" onclick="reportMember()">Submit report</button><p id="settingsMsg" class="muted small"></p><button class="danger" onclick="deleteAccount()">Delete my account</button><div class="notice">Media privacy requires the Supabase Videos bucket to be Private and the rmgv-upload Edge Function to be deployed with Firebase Admin credentials. Older public-URL media must be re-uploaded.</div></div></section>
+ <section id="tab-settings" class="section"><div class="panel"><h2>Settings & privacy</h2><p class="muted">Manage your account and safety.</p><button id="settingsLogout" class="danger" onclick="logout()">↪ Log out</button><input id="blockEmail" class="field" placeholder="Member phone number to block"><button class="ghost" onclick="blockMember()">Block member</button><input id="reportEmail" class="field" placeholder="Member phone number to report"><input id="reportReason" class="field" placeholder="Reason for report"><button class="danger" onclick="reportMember()">Submit report</button><p id="settingsMsg" class="muted small"></p><div class="notice">Media privacy requires the Supabase Videos bucket to be Private and the rmgv-upload Edge Function to be deployed with Firebase Admin credentials. Older public-URL media must be re-uploaded.</div></div></section>
 </main>
 <div id="moreMenu" class="panel hidden" style="position:fixed;z-index:30;bottom:75px;right:12px;width:min(260px,85vw);box-shadow:0 12px 40px #0009">
  <button class="ghost" style="width:100%;margin:3px" onclick="showTab('videos');hideMoreMenu()">▣ Videos</button>
@@ -79,15 +80,270 @@
  <button class="ghost" style="width:100%;margin:3px" onclick="showTab('settings');hideMoreMenu()">⚙ Settings & privacy</button>
  <button id="menuLogin" class="ghost" style="width:100%;margin:3px" onclick="openAuth()">Login / Create account</button>
 </div>
-<div class="footer">RMGV · Connect Beyond<br><a href="privacy.html" style="color:#9aa8c7">Privacy Policy</a></div>
+<div class="footer">RMGV · Connect Beyond</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="app1.js"></script>
-<script src="app2.js"></script>
-<script src="app3.js"></script>
-<script src="app4.js"></script>
-<script>startAuthListener();</script>
+<script>
+/* RMGV CONFIG — browser-safe Firebase web config and Supabase publishable key */
+const firebaseConfig = {
+ apiKey:"AIzaSyBebBwT5qZdlQw3bjOSlNqcI2huGlEB3oU",
+ authDomain:"rmgv-17d83.firebaseapp.com",
+ projectId:"rmgv-17d83",
+ storageBucket:"rmgv-17d83.firebasestorage.app",
+ messagingSenderId:"552638811378",
+ appId:"1:552638811378:web:b2bea99a5c054c4b3b946b",
+ measurementId:"G-X1F6QE5Z2E"
+};
+const UPLOAD_FUNCTION_URL="https://qggzkveiwrrbgilwxkmx.supabase.co/functions/v1/rmgv-upload";
+const privateMediaUrlCache=new Map();
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore();
+let me=null, profile={}, activeChatId=null, activeChatUser=null, chatUnsub=null, feedUnsub=null, confirmationResult=null, recaptchaVerifier=null, notificationUnsub=null;
+const collectionUnsubs={};
+function stopCollectionListeners(){Object.values(collectionUnsubs).forEach(unsub=>{try{unsub()}catch(e){console.warn("Listener cleanup",e)}});Object.keys(collectionUnsubs).forEach(key=>delete collectionUnsubs[key])}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stamp=()=>firebase.firestore.FieldValue.serverTimestamp();
+function msg(id,t){$(id).textContent=t}
+async function createNotification(toUid,type,text,extra={}){
+ if(!me||!toUid||toUid===me.uid)return;
+ await db.collection("users").doc(toUid).collection("notifications").add({
+  toUid,fromUid:me.uid,fromName:profile.name||me.displayName||me.phoneNumber||"RMGV Member",
+  fromPhoto:profile.photo||"",type,text,read:false,createdAt:stamp(),...extra
+ });
+}
+function listenNotifications(){
+ if(notificationUnsub){notificationUnsub();notificationUnsub=null}
+ if(!me){$("notificationFeed").textContent="Log in to see notifications.";$("notificationBadge").classList.add("hidden");return}
+ notificationUnsub=db.collection("users").doc(me.uid).collection("notifications").orderBy("createdAt","desc").limit(60).onSnapshot(snap=>{
+  const box=$("notificationFeed");box.innerHTML="";let unread=0;
+  if(snap.empty){box.textContent="No notifications yet."}
+  snap.forEach(d=>{const x=d.data();if(!x.read)unread++;const item=document.createElement("div");item.className="item";item.style.background=x.read?"transparent":"#1a2948";item.style.borderRadius="10px";item.style.padding="12px";
+   const when=x.createdAt?.toDate?x.createdAt.toDate().toLocaleString():"";
+   item.innerHTML=`<div class="posthead"><img class="avatar" src="https://placehold.co/80x80/26395f/ffffff?text=R" alt=""><div><strong>${esc(x.fromName||"RMGV Member")}</strong><div>${esc(x.text||"New activity")}</div><span class="muted small">${esc(when)}</span></div>${x.read?'':'<span class="pill">New</span>'}</div>`;
+   setPrivateAvatar(item.querySelector(".avatar"),x.fromPhoto);
+   item.onclick=async()=>{if(!x.read)await d.ref.update({read:true});if(x.type==="message")showTab("messages");else if(x.postId)showTab("home")};box.append(item);
+  });
+  const badge=$("notificationBadge");badge.textContent=unread>99?"99+":String(unread);badge.classList.toggle("hidden",unread===0);
+ },err=>{$("notificationFeed").textContent="Notifications error: "+err.message});
+}
+async function markAllNotificationsRead(){if(!me)return;try{const ref=db.collection("users").doc(me.uid).collection("notifications");const snap=await ref.where("read","==",false).limit(400).get();const batch=db.batch();snap.forEach(d=>batch.update(d.ref,{read:true}));await batch.commit()}catch(e){alert("Could not mark notifications read: "+e.message)}}
+function showMoreMenu(){$("moreMenu").classList.toggle("hidden")}function hideMoreMenu(){$("moreMenu").classList.add("hidden")}function openAuth(){hideMoreMenu();$("authView").classList.remove("hidden");$("appView").classList.add("hidden")}
+function showTab(tab){hideMoreMenu();const target=$("tab-"+tab);if(!target){console.warn("Unknown tab",tab);return}document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));target.classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="saved"&&me)loadSaved().catch(e=>msg("savedFeed","Saved posts error: "+e.message))}
+function normalizedPhone(){let p=$("authPhone").value.trim().replace(/[\s()-]/g,"");if(/^\d{10}$/.test(p))p="+91"+p;if(!/^\+[1-9]\d{7,14}$/.test(p))throw new Error("Enter a valid phone number with country code, e.g. +919876543210.");return p}
+function resetRecaptcha(){try{if(recaptchaVerifier){recaptchaVerifier.clear();recaptchaVerifier=null}}catch(e){console.warn("reCAPTCHA reset",e)}$("recaptcha-container").innerHTML="";recaptchaVerifier=new firebase.auth.RecaptchaVerifier("recaptcha-container",{size:"normal",callback:()=>msg("authMsg","reCAPTCHA verified. You can request the OTP."),"expired-callback":()=>msg("authMsg","reCAPTCHA expired. Please verify it again.")});return recaptchaVerifier.render()}
+async function sendOTP(){const btn=$("sendOtpBtn");btn.disabled=true;try{const phone=normalizedPhone();if(!recaptchaVerifier)await resetRecaptcha();confirmationResult=await auth.signInWithPhoneNumber(phone,recaptchaVerifier);$("otpArea").classList.remove("hidden");msg("authMsg","OTP sent to "+phone+". Enter the 6-digit code.");$("authOtp").focus()}catch(e){msg("authMsg","OTP send failed: "+(e.code||e.message));try{if(recaptchaVerifier){recaptchaVerifier.clear();recaptchaVerifier=null}await resetRecaptcha()}catch(x){console.warn(x)}}finally{btn.disabled=false}}
+async function verifyOTP(){const code=$("authOtp").value.trim();if(!confirmationResult){msg("authMsg","First tap Send OTP.");return}if(!/^\d{6}$/.test(code)){msg("authMsg","Enter the 6-digit OTP.");return}const btn=$("verifyOtpBtn");btn.disabled=true;try{const result=await confirmationResult.confirm(code);const user=result.user;const ref=db.collection("users").doc(user.uid);const snap=await ref.get();const enteredName=$("authName").value.trim();const name=(snap.exists&&snap.data().name)||enteredName||user.displayName||"RMGV Member";if(!user.displayName)await user.updateProfile({displayName:name});await db.collection("privateUsers").doc(user.uid).set({phoneNumber:user.phoneNumber||normalizedPhone(),email:user.email||"",updatedAt:stamp()},{merge:true});await ref.set({uid:user.uid,name,bio:snap.exists?(snap.data().bio||""):"",photo:snap.exists?(snap.data().photo||""):"",privacy:snap.exists?(snap.data().privacy||"public"):"public",createdAt:snap.exists?(snap.data().createdAt||stamp()):stamp(),lastLoginAt:stamp(),phoneNumber:firebase.firestore.FieldValue.delete(),email:firebase.firestore.FieldValue.delete()},{merge:true});confirmationResult=null;msg("authMsg","Phone verified. Welcome to RMGV!")}catch(e){msg("authMsg","OTP verification failed: "+(e.code||e.message))}finally{btn.disabled=false}}
+async function signup(){msg("authMsg","Enter your name and phone number, then tap Send OTP.")}
+async function login(){msg("authMsg","Enter your phone number, then tap Send OTP.")}
+async function logout(){privateMediaUrlCache.clear();if(chatUnsub){chatUnsub();chatUnsub=null}if(feedUnsub){feedUnsub();feedUnsub=null}stopCollectionListeners();if(notificationUnsub){notificationUnsub();notificationUnsub=null}activeChatId=null;activeChatUser=null;await auth.signOut()}
+auth.onAuthStateChanged(async u=>{
+ me=u;
+ $("logout").classList.toggle("hidden",!u);
+ $("settingsLogout").classList.toggle("hidden",!u);
+ $("menuLogin").classList.toggle("hidden",!!u);
+ $("who").textContent=u?(u.displayName||u.phoneNumber||"RMGV Member"):"";
+ $("authView").classList.toggle("hidden",!!u);
+ $("appView").classList.toggle("hidden",!u);
+ if(!u){
+  if(notificationUnsub){notificationUnsub();notificationUnsub=null}
+  $("notificationFeed").textContent="Log in to see notifications.";$("notificationBadge").classList.add("hidden");
+  profile={};
+  if(chatUnsub){chatUnsub();chatUnsub=null}
+  if(feedUnsub){feedUnsub();feedUnsub=null}
+  stopCollectionListeners();activeChatId=null;activeChatUser=null;
+  return;
+ }
+ try{await loadProfile()}catch(e){profile={};$("miniProfile").textContent="Profile error: "+e.message}
+ listenNotifications();
+ loadStories().catch(e=>{$("storyList").textContent="Stories unavailable: "+e.message});
+ loadPosts();
+ loadCollection("reels","reelFeed");
+ loadCollection("reels","homeReels");
+ loadCollection("videos","videoFeed");
+ loadCollection("businessIdeas","ideaFeed");
+});
+async function loadProfile(){const s=await db.collection("users").doc(me.uid).get();profile=s.exists?s.data():{};if(profile.phoneNumber||profile.email){await db.collection("privateUsers").doc(me.uid).set({phoneNumber:profile.phoneNumber||me.phoneNumber||"",email:profile.email||me.email||"",updatedAt:stamp()},{merge:true});await db.collection("users").doc(me.uid).update({phoneNumber:firebase.firestore.FieldValue.delete(),email:firebase.firestore.FieldValue.delete()});delete profile.phoneNumber;delete profile.email;}$("profileName").value=profile.name||me.displayName||"";$("profileBio").value=profile.bio||"";$("profilePrivacy").value=profile.privacy||"public";setPrivateAvatar($("profilePhotoPreview"),profile.photo);$("miniProfile").innerHTML=`<b>${esc(profile.name||me.displayName||"RMGV Member")}</b><p>${esc(profile.bio||"Add a short bio")}</p><span class="pill">${esc(profile.privacy||"public")}</span>`;await refreshMyFollowCounts()}
+async function refreshMyFollowCounts(){if(!me)return;try{const base=db.collection("users").doc(me.uid);const [followers,following]=await Promise.all([base.collection("followers").get(),base.collection("following").get()]);$("myFollowersCount").textContent=followers.size;$("myFollowingCount").textContent=following.size}catch(e){console.warn("Follow counts",e.message)}}
+async function followUser(uid){
+ if(!me){openAuth();return}
+ if(!uid||uid===me.uid)return;
+ const target=db.collection("users").doc(uid),mine=db.collection("users").doc(me.uid);
+ try{
+  const targetSnap=await target.get();
+  if(!targetSnap.exists)throw Error("Member not found.");
+  const targetData=targetSnap.data()||{};
+  const followingRef=mine.collection("following").doc(uid);
+  const followerRef=target.collection("followers").doc(me.uid);
+  const requestRef=target.collection("followRequests").doc(me.uid);
+  const [existing,request]=await Promise.all([followingRef.get(),requestRef.get()]);
+  if(existing.exists){
+   const batch=db.batch();batch.delete(followingRef);batch.delete(followerRef);await batch.commit();
+   await refreshMyFollowCounts();
+   if($("searchQuery").value.trim())runSearch();
+   return;
+  }
+  if(request.exists && request.data().status==="pending"){
+   await requestRef.delete();
+   if($("searchQuery").value.trim())runSearch();
+   alert("Follow request cancelled.");
+   return;
+  }
+  if(targetData.privacy==="private"){
+   await requestRef.set({uid:me.uid,name:profile.name||me.displayName||"RMGV Member",photo:profile.photo||"",status:"pending",createdAt:stamp()});
+   createNotification(uid,"follow_request","requested to follow you").catch(e=>console.warn("Follow request notification",e));
+   if($("searchQuery").value.trim())runSearch();
+   alert("Follow request sent.");
+   return;
+  }
+  const batch=db.batch();
+  batch.set(followingRef,{uid,createdAt:stamp()});
+  batch.set(followerRef,{uid:me.uid,createdAt:stamp()});
+  await batch.commit();
+  await refreshMyFollowCounts();
+  createNotification(uid,"follow","started following you").catch(e=>console.warn("Follow notification",e));
+  if($("searchQuery").value.trim())runSearch();
+ }catch(e){alert("Follow action failed: "+e.message)}
+}
+async function showFollowRequests(){
+ if(!me)return;
+ const box=$("followRequestsList");box.textContent="Loading follow requests…";
+ try{
+  const snap=await db.collection("users").doc(me.uid).collection("followRequests").orderBy("createdAt","desc").limit(50).get();
+  const pending=snap.docs.filter(d=>d.data().status==="pending");
+  const badge=$("followRequestBadge");badge.textContent=String(pending.length);badge.classList.toggle("hidden",pending.length===0);
+  box.innerHTML="";
+  if(!pending.length){box.textContent="No pending follow requests.";return}
+  for(const d of pending){
+   const x=d.data();const row=document.createElement("div");row.className="item";
+   const title=document.createElement("strong");title.textContent=x.name||"RMGV Member";
+   const actions=document.createElement("div");actions.className="actions";
+   const accept=document.createElement("button");accept.textContent="Accept";accept.onclick=()=>respondFollowRequest(d.id,true);
+   const decline=document.createElement("button");decline.className="ghost";decline.textContent="Decline";decline.onclick=()=>respondFollowRequest(d.id,false);
+   row.append(title,actions);actions.append(accept,decline);box.append(row);
+  }
+ }catch(e){box.textContent="Could not load requests: "+e.message}
+}
+async function respondFollowRequest(requesterUid,accept){
+ if(!me||!requesterUid)return;
+ const mine=db.collection("users").doc(me.uid);
+ const requestRef=mine.collection("followRequests").doc(requesterUid);
+ try{
+  if(!accept){await requestRef.delete();await showFollowRequests();return}
+  const requester=db.collection("users").doc(requesterUid);
+  const batch=db.batch();
+  batch.update(requestRef,{status:"accepted",respondedAt:stamp()});
+  batch.set(mine.collection("followers").doc(requesterUid),{uid:requesterUid,createdAt:stamp()});
+  batch.set(requester.collection("following").doc(me.uid),{uid:me.uid,createdAt:stamp()});
+  await batch.commit();
+  createNotification(requesterUid,"follow","accepted your follow request").catch(e=>console.warn("Follow accepted notification",e));
+  await refreshMyFollowCounts();
+  await showFollowRequests();
+  alert("Follow request accepted.");
+ }catch(e){alert("Could not update follow request: "+e.message)}
+}
+async function showFollowList(kind,uid,title){if(!me)return;showTab("community");$("communityTitle").textContent=title;const box=$("communityList");box.textContent="Loading…";try{const snap=await db.collection("users").doc(uid).collection(kind).limit(100).get();box.innerHTML="";if(snap.empty){box.textContent="No members yet.";return}for(const f of snap.docs){const person=await db.collection("users").doc(f.id).get();if(person.exists)await renderPersonCard(f.id,person.data(),box)} }catch(e){box.textContent="Could not load list: "+e.message}}
+async function renderPersonCard(uid,data,parent){const card=document.createElement("div");card.className="panel";card.style.margin="8px 0";const head=document.createElement("div");head.className="posthead";const avatar=document.createElement("img");avatar.className="avatar";avatar.src="https://placehold.co/80x80/26395f/ffffff?text=R";setPrivateAvatar(avatar,data.photo);const info=document.createElement("div");const name=document.createElement("strong");name.textContent=data.name||"RMGV Member";const bio=document.createElement("div");bio.className="muted small";bio.textContent=data.bio||"RMGV member";info.append(name,bio);head.append(avatar,info);card.append(head);const actions=document.createElement("div");actions.className="actions";if(uid!==me.uid){const btn=document.createElement("button");btn.className="ghost";btn.textContent="Checking…";btn.disabled=true;actions.append(btn);Promise.all([db.collection("users").doc(me.uid).collection("following").doc(uid).get(),db.collection("users").doc(uid).collection("followRequests").doc(me.uid).get()]).then(([s,r])=>{btn.disabled=false;btn.textContent=s.exists?"Following · Unfollow":(r.exists&&r.data().status==="pending"?"Requested · Cancel":"＋ Follow");btn.onclick=()=>followUser(uid)}).catch(e=>{btn.textContent="Follow status unavailable";console.warn(e)})}const followersBtn=document.createElement("button");followersBtn.className="ghost";followersBtn.textContent="Followers";followersBtn.onclick=()=>showFollowList("followers",uid,(data.name||"Member")+" · Followers");const followingBtn=document.createElement("button");followingBtn.className="ghost";followingBtn.textContent="Following";followingBtn.onclick=()=>showFollowList("following",uid,(data.name||"Member")+" · Following");actions.append(followersBtn,followingBtn);card.append(actions);parent.append(card)}
+async function uploadToStorage(file,folder){
+ if(!me||!auth.currentUser)throw Error("Please log in before uploading.");
+ if(!file)throw Error("Choose a file first.");
+ if(file.size===0)throw Error("The selected file is empty.");
+ if(file.size>50*1024*1024)throw Error("File is larger than 50 MB.");
+ const token=await auth.currentUser.getIdToken();
+ const form=new FormData();form.append("file",file,file.name);form.append("filename",`${folder}_${file.name}`);
+ const response=await fetch(UPLOAD_FUNCTION_URL,{method:"POST",headers:{"x-firebase-token":token},body:form});
+ let result;try{result=await response.json()}catch(e){throw Error(`Upload server returned an unreadable response (HTTP ${response.status}).`)}
+ if(!response.ok||!result.success)throw Error(result.error||`Upload failed (HTTP ${response.status}).`);
+ if(!result.path)throw Error("Upload completed but the server did not return a private media path.");
+ return result.path;
+}
+async function getPrivateMediaUrl(path,chatId=""){
+ if(!path||!auth.currentUser)throw Error("Sign in to view this media.");
+ const cacheKey=path+"|"+chatId,cached=privateMediaUrlCache.get(cacheKey);
+ if(cached&&cached.expiresAt>Date.now())return cached.url;
+ const token=await auth.currentUser.getIdToken();
+ const response=await fetch(UPLOAD_FUNCTION_URL,{method:"POST",headers:{"content-type":"application/json","x-firebase-token":token},body:JSON.stringify({action:"sign",path,...(chatId?{chatId}:{})})});
+ let result;try{result=await response.json()}catch(e){throw Error("Media server returned an unreadable response.")}
+ if(!response.ok||!result.success||!result.url)throw Error(result.error||"You do not have permission to view this media.");
+ privateMediaUrlCache.set(cacheKey,{url:result.url,expiresAt:Date.now()+120000});
+ return result.url;
+}
+function setPrivateAvatar(img,path){
+ if(!img)return;
+ const fallback="https://placehold.co/80x80/26395f/ffffff?text=R";
+ img.src=fallback;
+ if(!path)return;
+ if(/^https?:\/\//i.test(path)){img.src=path;return;}
+ getPrivateMediaUrl(path).then(url=>{if(img.isConnected)img.src=url;}).catch(()=>{});
+}
+async function lookupMemberByPhone(phone){
+ if(!auth.currentUser)throw Error("Sign in first.");
+ const token=await auth.currentUser.getIdToken();
+ const response=await fetch(UPLOAD_FUNCTION_URL,{method:"POST",headers:{"content-type":"application/json","x-firebase-token":token},body:JSON.stringify({action:"lookup_phone",phoneNumber:phone})});
+ let result;try{result=await response.json()}catch(e){throw Error("Member lookup server returned an unreadable response.")}
+ if(!response.ok||!result.success||!result.member)throw Error(result.error||"Member not found.");
+ return result.member;
+}
+async function saveProfile(){if(!me){openAuth();return}try{let photo=profile.photo||"";const f=$("profilePhoto").files[0];if(f)photo=await uploadToStorage(f,"profile");const data={uid:me.uid,name:$("profileName").value.trim()||"RMGV Member",bio:$("profileBio").value.trim(),privacy:$("profilePrivacy").value==="private"?"private":"public",photo,updatedAt:stamp()};await db.collection("privateUsers").doc(me.uid).set({email:me.email||"",phoneNumber:me.phoneNumber||"",updatedAt:stamp()},{merge:true});await db.collection("users").doc(me.uid).set(data,{merge:true});await me.updateProfile({displayName:data.name});profile=data;setPrivateAvatar($("profilePhotoPreview"),photo);await loadProfile();msg("profileMsg","Profile saved.")}catch(e){msg("profileMsg","Save failed: "+e.message)}}
+async function uploadStory(){const status=$("storyStatus");if(!me){status.textContent="Login first to upload a story.";openAuth();return}try{const f=$("storyFile").files[0];if(!f)throw Error("Choose a photo or video.");if(!f.type.startsWith("image/")&&!f.type.startsWith("video/"))throw Error("Only photo or video files are supported.");status.textContent="Uploading story…";const mediaPath=await uploadToStorage(f,"stories");await db.collection("stories").add({uid:me.uid,name:profile.name||me.displayName||"RMGV Member",photo:profile.photo||"",mediaPath,mediaType:f.type,caption:$("storyText").value.trim(),createdAt:stamp(),expiresAt:firebase.firestore.Timestamp.fromDate(new Date(Date.now()+86400000))});$("storyFile").value="";$("storyText").value="";status.textContent="Story uploaded.";await loadStories()}catch(e){status.textContent="Upload failed: "+e.message;console.error("Story upload",e)}}
+async function getVisibleOwnerIds(){
+ if(!me) return [];
+ const [publicUsers,following,blocked]=await Promise.all([
+  db.collection("users").where("privacy","==","public").limit(250).get(),
+  db.collection("users").doc(me.uid).collection("following").limit(250).get(),
+  db.collection("users").doc(me.uid).collection("blocked").limit(250).get()
+ ]);
+ const blockedIds=new Set(blocked.docs.map(d=>d.id));
+ const ids=new Set([me.uid]);
+ publicUsers.forEach(d=>{if(!blockedIds.has(d.id))ids.add(d.id)});
+ following.forEach(d=>{if(!blockedIds.has(d.id))ids.add(d.id)});
+ return [...ids].slice(0,300);
+}
+async function getVisibleContent(col,limitPerOwner=40){
+ const ownerIds=await getVisibleOwnerIds();
+ const snaps=await Promise.all(ownerIds.map(uid=>db.collection(col).where("uid","==",uid).limit(limitPerOwner).get().catch(e=>{console.warn("Skipped inaccessible owner content",uid,e.code||e.message);return null})));
+ const docs=snaps.filter(Boolean).flatMap(s=>s.docs);
+ docs.sort((a,b)=>{const av=a.data().createdAt?.toMillis?.()||0,bv=b.data().createdAt?.toMillis?.()||0;return bv-av});
+ return docs;
+}
+async function loadStories(){const docs=await getVisibleContent("stories",30);const now=Date.now();$("storyList").innerHTML="";for(const d of docs){const x=d.data();if(x.expiresAt&&x.expiresAt.toDate().getTime()<now)continue;const el=document.createElement("div");el.className="story";el.innerHTML=`<img src="https://placehold.co/80x80/26395f/ffffff?text=R" alt=""><div>${esc(x.name||"Member")}</div>`;setPrivateAvatar(el.querySelector("img"),x.photo);el.onclick=()=>openStory(x);$("storyList").append(el)}}
+async function openStory(x){const w=window.open("","_blank");if(!w)return;try{const url=x.mediaPath?await getPrivateMediaUrl(x.mediaPath):"";if(!url)throw Error("This story has no private media path. Older public-URL stories must be re-uploaded.");const media=x.mediaType?.startsWith("video")?`<video src="${esc(url)}" controls autoplay style="max-width:95vw;max-height:75vh"></video>`:`<img src="${esc(url)}" style="max-width:95vw;max-height:75vh">`;w.document.write(`<title>RMGV Story</title><body style="background:#080c19;color:white;text-align:center;font:16px Arial">${media}<p>${esc(x.caption)}</p></body>`)}catch(e){w.close();alert("Could not open story: "+e.message)}}
+async function createPost(){if(!me){alert("Please log in to publish.");openAuth();return}try{const text=$("postText").value.trim(),f=$("postFile").files[0];if(!text&&!f)throw Error("Write something or choose media.");let mediaPath="",mediaType="";if(f){if(!f.type.startsWith("image/")&&!f.type.startsWith("video/"))throw Error("Only photo or video files are supported.");mediaPath=await uploadToStorage(f,"posts");mediaType=f.type}await db.collection("posts").add({uid:me.uid,name:profile.name||me.displayName,photo:profile.photo||"",text,mediaPath,mediaType,createdAt:stamp()});$("postText").value="";$("postFile").value="";loadPosts()}catch(e){alert("Post failed: "+e.message)}}
+function mediaHtml(x){const path=x.mediaPath||"";if(!path&&x.url)return '<div class="media media-loading">Older media link is not private. Please re-upload it.</div>';if(!path)return"";return `<div class="media media-loading" data-private-media="${esc(path)}" data-media-type="${esc(x.mediaType||"")}">Loading secure media…</div>`}
+async function hydratePrivateMedia(root){for(const el of root.querySelectorAll("[data-private-media]")){try{const url=await getPrivateMediaUrl(el.dataset.privateMedia);if(el.dataset.mediaType.startsWith("video")){const v=document.createElement("video");v.className="media";v.controls=true;v.playsInline=true;v.src=url;el.replaceWith(v)}else{const img=document.createElement("img");img.className="media";img.alt="Post media";img.src=url;el.replaceWith(img)}}catch(e){el.textContent="This media is private or unavailable."}}}
+function postCard(id,x){const d=document.createElement("article");d.className="panel";d.innerHTML=`<div class="posthead"><img class="avatar" src="https://placehold.co/80x80/26395f/ffffff?text=R"><div><strong>${esc(x.name||"RMGV Member")}</strong><span class="muted small">${x.createdAt?.toDate?x.createdAt.toDate().toLocaleString():""}</span></div></div>${x.text?`<p class="post-text">${esc(x.text).replace(/\n/g,"<br>")}</p>`:""}${mediaHtml(x)}<div class="actions icon-actions">
+<button class="icon-action" title="Like" aria-label="Like" onclick="toggleLike('${id}')">♡</button>
+<button class="icon-action" title="Comment" aria-label="Comment" onclick="commentOn('${id}')">▢</button>
+<button class="icon-action" title="Share" aria-label="Share" onclick="shareItem('${id}')">➤</button>
+<button class="icon-action" title="Save" aria-label="Save" onclick="saveItem('${id}')">♧</button>
+<button class="icon-action extra-action" title="Report" aria-label="Report" onclick="reportPost('${id}')">⋯</button>
+</div><div id="comments-${id}"></div>`;setPrivateAvatar(d.querySelector(".posthead .avatar"),x.photo);hydratePrivateMedia(d);return d}
+async function subscribeVisibleContent(col,target){
+ const owners=await getVisibleOwnerIds(),byOwner=new Map(),unsubs=[];let stopped=false;
+ const render=()=>{if(stopped)return;const docs=[...byOwner.values()].flat().sort((a,b)=>{const av=a.data().createdAt?.toMillis?.()||0,bv=b.data().createdAt?.toMillis?.()||0;return bv-av});$(target).innerHTML="";for(const d of docs.slice(0,60))$(target).append(postCard(d.id,d.data()));if(!docs.length)$(target).textContent="Nothing to show yet."};
+ for(const uid of owners){const unsub=db.collection(col).where("uid","==",uid).limit(40).onSnapshot(s=>{byOwner.set(uid,s.docs);render()},e=>{console.warn("Skipped inaccessible owner listener",uid,e.code||e.message)});unsubs.push(unsub)}
+ return ()=>{stopped=true;unsubs.forEach(u=>{try{u()}catch(e){console.warn(e)}})};
+}
+async function loadPosts(){if(feedUnsub){feedUnsub();feedUnsub=null}$("feed").textContent="Loading feed…";try{feedUnsub=await subscribeVisibleContent("posts","feed")}catch(e){$("feed").textContent="Feed error: "+e.message}}
+async function toggleLike(id){if(!me){openAuth();return}try{const r=db.collection("posts").doc(id).collection("likes").doc(me.uid);const s=await r.get();if(s.exists)await r.delete();else{await r.set({uid:me.uid,createdAt:stamp()});const post=await db.collection("posts").doc(id).get();if(post.exists)createNotification(post.data().uid,"like","liked your post",{postId:id}).catch(console.error);}}catch(e){alert("Like failed: "+e.message)}}
+async function commentOn(id){if(!me){openAuth();return}const t=prompt("Write your comment");if(!t?.trim())return;try{await db.collection("posts").doc(id).collection("comments").add({uid:me.uid,name:profile.name||me.displayName,text:t.trim(),createdAt:stamp()});const post=await db.collection("posts").doc(id).get();if(post.exists)createNotification(post.data().uid,"comment","commented on your post",{postId:id}).catch(console.error);const box=$("comments-"+id);if(box)box.textContent="Comment added."}catch(e){alert("Comment failed: "+e.message)}}
+async function saveItem(id){if(!me){openAuth();return}try{await db.collection("users").doc(me.uid).collection("saved").doc(id).set({postId:id,createdAt:stamp()});alert("Saved")}catch(e){alert("Save failed: "+e.message)}}
+async function shareItem(id){const url=location.href.split("#")[0]+"#post-"+id;if(navigator.share){try{await navigator.share({title:"RMGV post",url})}catch(e){if(e.name!=="AbortError")alert("Share failed: "+e.message)}}else{try{await navigator.clipboard.writeText(url);alert("Link copied")}catch(e){prompt("Copy this link",url)}}}
+async function loadSaved(){const s=await db.collection("users").doc(me.uid).collection("saved").get();$("savedFeed").innerHTML="";for(const d of s.docs){const p=await db.collection("posts").doc(d.id).get();if(p.exists)$("savedFeed").append(postCard(p.id,p.data()))}}
+async function loadCollection(col,target){const key=target;if(collectionUnsubs[key]){collectionUnsubs[key]();delete collectionUnsubs[key]}$(target).textContent="Loading…";try{collectionUnsubs[key]=await subscribeVisibleContent(col,target)}catch(e){$(target).textContent="Load error: "+e.message}}
+async function uploadMedia(col,fileId,captionId){if(!me){openAuth();return}try{const f=$(fileId).files[0];if(!f)throw Error("Choose a video.");if(!f.type.startsWith("video/"))throw Error("Choose a video file.");const mediaPath=await uploadToStorage(f,col);await db.collection(col).add({uid:me.uid,name:profile.name||me.displayName,photo:profile.photo||"",mediaPath,mediaType:f.type,text:$(captionId).value.trim(),createdAt:stamp()});$(fileId).value="";$(captionId).value="";alert("Uploaded")}catch(e){alert("Upload failed: "+e.message)}}
+async function createIdea(){if(!me){openAuth();return}const text=$("ideaText").value.trim();if(!text)return;try{await db.collection("businessIdeas").add({uid:me.uid,name:profile.name||me.displayName,text,createdAt:stamp()});$("ideaText").value=""}catch(e){alert(e.message)}}
+async function runSearch(){const q=$("searchQuery").value.trim().toLowerCase();if(!q)return;const out=$("searchResults");out.textContent="Searching…";try{const [users,ownerIds]=await Promise.all([db.collection("users").where("privacy","==","public").limit(250).get(),getVisibleOwnerIds()]);out.innerHTML="";const peopleTitle=document.createElement("h3");peopleTitle.textContent="People";out.append(peopleTitle);let peopleFound=0;const seen=new Set();for(const d of users.docs){const x=d.data(),str=[x.name,x.bio].join(" ").toLowerCase();if(d.id!==me.uid&&str.includes(q)){peopleFound++;seen.add(d.id);await renderPersonCard(d.id,x,out)}}if(!peopleFound){const none=document.createElement("p");none.className="muted small";none.textContent="No matching public people.";out.append(none)}for(const [col,label] of [["posts","Posts"],["reels","Reels"],["videos","Videos"],["businessIdeas","Business ideas"]]){const heading=document.createElement("h3");heading.textContent=label;out.append(heading);let found=0;const snaps=await Promise.all(ownerIds.map(uid=>db.collection(col).where("uid","==",uid).limit(40).get()));for(const snap of snaps)snap.forEach(d=>{const x=d.data(),str=[x.name,x.text].join(" ").toLowerCase();if(str.includes(q)){found++;const el=document.createElement("div");el.className="searchresult";el.textContent=(x.name||x.text||d.id);out.append(el)}});if(!found){const none=document.createElement("p");none.className="muted small";none.textContent="No matching "+label.toLowerCase()+".";out.append(none)}}}catch(e){out.textContent="Search error: "+e.message}}
+async function findChatUser(){if(!me){openAuth();return}try{const phone=$("chatSearch").value.trim().replace(/[\s()-]/g,"");const u=await lookupMemberByPhone(phone);const targetUid=u.uid;if(targetUid===me.uid)throw Error("That is your own account.");msg("chatSearchResult","Found: "+(u.name||"RMGV Member"));const ids=[me.uid,targetUid].sort(),chatId=ids.join("_");activeChatId=chatId;activeChatUser=targetUid;$("chatTitle").textContent=u.name||"RMGV Member";if(chatUnsub)chatUnsub();chatUnsub=db.collection("chats").doc(chatId).collection("messages").orderBy("createdAt","asc").limit(100).onSnapshot(snap=>{$("chatMessages").innerHTML="";snap.forEach(m=>{const x=m.data(),b=document.createElement("div");b.className="bubble "+(x.uid===me.uid?"mine":"");b.textContent=x.text|| (x.mediaPath?"Media attachment":"");if(x.mediaPath){const a=document.createElement("a");a.href="#";a.textContent="Open attachment";a.onclick=async ev=>{ev.preventDefault();try{const url=await getPrivateMediaUrl(x.mediaPath,chatId);window.open(url,"_blank","noopener")}catch(e){alert(e.message)}};b.append(document.createElement("br"),a)}$("chatMessages").append(b)});$("chatMessages").scrollTop=$("chatMessages").scrollHeight})}catch(e){msg("chatSearchResult",e.message)}}
+async function sendMessage(){if(!me){openAuth();return}const text=$("chatText").value.trim();if(!activeChatId||!text)return;try{await db.collection("chats").doc(activeChatId).collection("messages").add({uid:me.uid,to:activeChatUser,text,createdAt:stamp()});createNotification(activeChatUser,"message","sent you a message").catch(e=>console.warn("Message notification",e));$("chatText").value=""}catch(e){alert("Message failed: "+e.message)}}
+async function sendChatMedia(){if(!me){openAuth();return}try{if(!activeChatId)throw Error("Find a member first.");const f=$("chatFile").files[0];if(!f)throw Error("Choose a file.");const mediaPath=await uploadToStorage(f,"chat");await db.collection("chats").doc(activeChatId).collection("messages").add({uid:me.uid,to:activeChatUser,mediaPath,createdAt:stamp()});createNotification(activeChatUser,"message","sent you a media message").catch(e=>console.warn("Message notification",e));$("chatFile").value=""}catch(e){alert(e.message)}}
+function startCall(kind){$("callStatus").textContent="Calling is not enabled yet. Real "+kind+" calls need a WebRTC signaling backend and TURN/STUN credentials; this button does not place a call."}
+async function blockMember(){if(!me){openAuth();msg("settingsMsg","Log in before blocking a member.");return}const phone=$("blockEmail").value.trim().replace(/[\s()-]/g,"");if(!phone){msg("settingsMsg","Enter the member phone number first.");return}try{const member=await lookupMemberByPhone(phone);if(member.uid===me.uid)throw Error("You cannot block your own account.");await db.collection("users").doc(me.uid).collection("blocked").doc(member.uid).set({uid:member.uid,createdAt:stamp()});msg("settingsMsg","Member blocked in your block list.")}catch(e){msg("settingsMsg",e.message)}}
+async function blockByUid(uid){if(!me){openAuth();return}if(!uid||uid===me.uid)return;if(confirm("Block this member?")){try{await db.collection("users").doc(me.uid).collection("blocked").doc(uid).set({uid,createdAt:stamp()});alert("Added to your block list.")}catch(e){alert("Could not block member: "+e.message)}}}
+async function reportMember(){if(!me){openAuth();msg("settingsMsg","Log in before reporting a member.");return}const reportedPhone=$("reportEmail").value.trim(),reason=$("reportReason").value.trim();if(!reportedPhone&&!reason){msg("settingsMsg","Enter a member phone number or a reason.");return}try{await db.collection("reports").add({reporterUid:me.uid,reportedPhone,reason,createdAt:stamp(),status:"new"});msg("settingsMsg","Report submitted.")}catch(e){msg("settingsMsg",e.message)}}
+async function reportPost(id){if(!me){openAuth();return}if(!id)return;const reason=prompt("Why are you reporting this post?");if(!reason?.trim())return;try{await db.collection("reports").add({reporterUid:me.uid,postId:id,reason:reason.trim(),createdAt:stamp(),status:"new"});alert("Report submitted.")}catch(e){alert("Report failed: "+e.message)}}
+</script>
 </body>
 </html>
