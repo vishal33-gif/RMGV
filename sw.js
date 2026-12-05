@@ -1,4 +1,4 @@
-const CACHE_NAME = "rmgv-v1";
+const CACHE_NAME = "rmgv-v2";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",

@@ -144,8 +144,78 @@ function normalizedPhone(){let p=$("authPhone").value.trim().replace(/[\s()-]/g,
 function resetRecaptcha(){try{if(recaptchaVerifier){recaptchaVerifier.clear();recaptchaVerifier=null}}catch(e){console.warn("reCAPTCHA reset",e)}$("recaptcha-container").innerHTML="";recaptchaVerifier=new firebase.auth.RecaptchaVerifier("recaptcha-container",{size:"normal",callback:()=>msg("authMsg","reCAPTCHA verified. You can request the OTP."),"expired-callback":()=>msg("authMsg","reCAPTCHA expired. Please verify it again.")});return recaptchaVerifier.render()}
 async function sendOTP(){const btn=$("sendOtpBtn");btn.disabled=true;try{const phone=normalizedPhone();if(!recaptchaVerifier)await resetRecaptcha();confirmationResult=await auth.signInWithPhoneNumber(phone,recaptchaVerifier);$("otpArea").classList.remove("hidden");msg("authMsg","OTP sent to "+phone+". Enter the 6-digit code.");$("authOtp").focus()}catch(e){msg("authMsg","OTP send failed: "+(e.code||e.message));try{if(recaptchaVerifier){recaptchaVerifier.clear();recaptchaVerifier=null}await resetRecaptcha()}catch(x){console.warn(x)}}finally{btn.disabled=false}}
 async function verifyOTP(){const code=$("authOtp").value.trim();if(!confirmationResult){msg("authMsg","First tap Send OTP.");return}if(!/^\d{6}$/.test(code)){msg("authMsg","Enter the 6-digit OTP.");return}const btn=$("verifyOtpBtn");btn.disabled=true;try{const result=await confirmationResult.confirm(code);const user=result.user;const ref=db.collection("users").doc(user.uid);const snap=await ref.get();const enteredName=$("authName").value.trim();const name=(snap.exists&&snap.data().name)||enteredName||user.displayName||"RMGV Member";if(!user.displayName)await user.updateProfile({displayName:name});await db.collection("privateUsers").doc(user.uid).set({phoneNumber:user.phoneNumber||normalizedPhone(),email:user.email||"",updatedAt:stamp()},{merge:true});await ref.set({uid:user.uid,name,bio:snap.exists?(snap.data().bio||""):"",photo:snap.exists?(snap.data().photo||""):"",privacy:snap.exists?(snap.data().privacy||"public"):"public",createdAt:snap.exists?(snap.data().createdAt||stamp()):stamp(),lastLoginAt:stamp(),phoneNumber:firebase.firestore.FieldValue.delete(),email:firebase.firestore.FieldValue.delete()},{merge:true});confirmationResult=null;msg("authMsg","Phone verified. Welcome to RMGV!")}catch(e){msg("authMsg","OTP verification failed: "+(e.code||e.message))}finally{btn.disabled=false}}
-async function signup(){msg("authMsg","Enter your name and phone number, then tap Send OTP.")}
-async function login(){msg("authMsg","Enter your phone number, then tap Send OTP.")}
+function emailAuthError(e){
+ const code=e&&e.code||"";
+ const messages={
+  "auth/email-already-in-use":"This email already has an account. Use Login with email.",
+  "auth/invalid-email":"Enter a valid email address.",
+  "auth/weak-password":"Password must be at least 6 characters.",
+  "auth/user-not-found":"No account found with this email. Create an account first.",
+  "auth/wrong-password":"Incorrect email or password.",
+  "auth/invalid-credential":"Incorrect email or password.",
+  "auth/invalid-login-credentials":"Incorrect email or password.",
+  "auth/user-disabled":"This account has been disabled.",
+  "auth/too-many-requests":"Too many attempts. Please wait and try again.",
+  "auth/network-request-failed":"Network problem. Check your internet and try again.",
+  "auth/operation-not-allowed":"Email/Password sign-in is not enabled in Firebase. Enable the Email/Password provider in Firebase Authentication settings."
+ };
+ return messages[code]||("Email login failed: "+(e&&e.message||"Please try again."));
+}
+async function saveEmailUserProfile(user,nameForNew=""){
+ const userRef=db.collection("users").doc(user.uid);
+ const snap=await userRef.get();
+ const old=snap.exists?(snap.data()||{}):{};
+ const name=old.name||nameForNew||user.displayName||"RMGV Member";
+ if(!user.displayName)await user.updateProfile({displayName:name});
+ await db.collection("privateUsers").doc(user.uid).set({
+  email:user.email||"",phoneNumber:user.phoneNumber||"",updatedAt:stamp()
+ },{merge:true});
+ await userRef.set({
+  uid:user.uid,name,bio:old.bio||"",photo:old.photo||"",
+  privacy:old.privacy==="private"?"private":"public",
+  createdAt:old.createdAt||stamp(),lastLoginAt:stamp(),
+  email:firebase.firestore.FieldValue.delete(),
+  phoneNumber:firebase.firestore.FieldValue.delete()
+ },{merge:true});
+}
+async function signup(){
+ const btn=$("emailSignupBtn");
+ const name=$("authName").value.trim();
+ const email=$("authEmail").value.trim().toLowerCase();
+ const password=$("authPassword").value;
+ if(!name){msg("authMsg","Enter your name to create an account.");$("authName").focus();return}
+ if(!email){msg("authMsg","Enter your email address.");$("authEmail").focus();return}
+ if(password.length<6){msg("authMsg","Password must be at least 6 characters.");$("authPassword").focus();return}
+ btn.disabled=true;const loginBtn=$("emailLoginBtn");loginBtn.disabled=true;
+ msg("authMsg","Creating your account…");
+ try{
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+  await result.user.updateProfile({displayName:name});
+  await saveEmailUserProfile(result.user,name);
+  msg("authMsg","Account created successfully. Welcome to RMGV!");
+ }catch(e){
+  msg("authMsg",emailAuthError(e));
+ }finally{btn.disabled=false;loginBtn.disabled=false}
+}
+async function login(){
+ const btn=$("emailLoginBtn");
+ const email=$("authEmail").value.trim().toLowerCase();
+ const password=$("authPassword").value;
+ if(!email){msg("authMsg","Enter your email address.");$("authEmail").focus();return}
+ if(!password){msg("authMsg","Enter your password.");$("authPassword").focus();return}
+ btn.disabled=true;$("emailSignupBtn").disabled=true;
+ msg("authMsg","Signing in…");
+ try{
+  const result=await auth.signInWithEmailAndPassword(email,password);
+  try{await saveEmailUserProfile(result.user)}catch(profileError){
+   console.error("Profile sync after email login",profileError);
+   msg("authMsg","Login successful, but profile sync needs attention: "+profileError.message);
+   return;
+  }
+  msg("authMsg","Login successful. Welcome back!");
+ }catch(e){msg("authMsg",emailAuthError(e))}
+ finally{btn.disabled=false;$("emailSignupBtn").disabled=false}
+}
 async function logout(){if(chatUnsub){chatUnsub();chatUnsub=null}if(feedUnsub){feedUnsub();feedUnsub=null}stopCollectionListeners();if(notificationUnsub){notificationUnsub();notificationUnsub=null}activeChatId=null;activeChatUser=null;await auth.signOut()}
 function startAuthListener(){auth.onAuthStateChanged(async u=>{
  me=u;ownersCache.p=null;contentCache.clear();itemStats.clear();
