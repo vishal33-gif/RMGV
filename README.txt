@@ -1,19 +1,18 @@
-RMGV Email/Password Login Fix
+RMGV — Updated UI package
 
-Files:
-- index.html: Email/Password account creation and login implemented.
-- style.css: Original uploaded stylesheet, unchanged.
-- sw.js: Cache version updated so the browser can fetch the new app files.
+Main deployed app:
+- index.html (single-file app; Firebase logic remains inline)
+- manifest.json
 
-Publish:
-1. Open the RMGV GitHub repository.
-2. Replace the existing index.html with this package's index.html.
-3. Replace sw.js too, so the old cached page is refreshed.
-4. Keep style.css in the repository as it was; this package preserves your uploaded copy.
-5. Commit the changes and wait for GitHub Pages to publish.
+The app1.js–app4.js files are included unchanged as the supplied project source/reference files.
+The current index.html does not load these split files, style.css, or sw.js; it contains its own styles and scripts.
 
-Notes:
-- Phone OTP remains available as an alternative.
-- Firebase Authentication must have the Email/Password provider enabled.
-- No Firebase billing upgrade is needed for Email/Password authentication.
-- Never share Firebase service-account JSON or Supabase service-role keys.
+Changes:
+- White + very light lavender theme.
+- Bottom navigation: Home, Reels, Chats, Profile.
+- Search moved to the More menu.
+- Caption inputs removed from the visible upload UI while their hidden fields remain for compatibility with the existing upload functions.
+- Added Message shortcut on member cards, using the existing chat collection structure.
+
+No Firebase or Supabase credentials/secrets were changed.
+Keep the existing style.css and sw.js in the GitHub repository; this package does not replace them.
