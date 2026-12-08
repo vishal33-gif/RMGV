@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d1126">
 <meta name="description" content="RMGV — Connect Beyond. Share, discover and connect.">
 <link rel="manifest" href="manifest.json">
@@ -124,6 +124,98 @@ button{background:linear-gradient(120deg,#6552d9,#327fe5)!important;color:#fff!i
 .nav{background:rgba(12,16,36,.98)!important;border-top:1px solid #354071!important;backdrop-filter:blur(18px);padding:7px max(10px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));justify-content:space-around}.nav button{color:#929bc4!important;min-width:54px;flex:1}.nav button.active{color:#c5b3ff!important;background:#302b61!important}.nav-label{font-size:10px;color:inherit}.nav svg{stroke:currentColor}.chat-shell{background:linear-gradient(145deg,#1b2245,#151b36)!important;border:1px solid #384574!important;border-radius:20px!important}.chat-page-title{border-color:#394777}.chat-eyebrow{color:#ad99ff}.chat-page-title h2{color:#fff}.chat-sidebar,.chat-main{background:#151c38!important;border-color:#384574!important;border-radius:16px!important}.chat-tabs{background:#101831}.chat-tabs button{color:#a9a4cb!important}.chat-tabs .active{background:#343064!important;color:#e3d9ff!important}.chat-search-wrap,.chat-compose{background:#101831!important;border-color:#3a4777!important}.chat-search-wrap .field,.chat-compose .field{background:transparent!important}.chat-empty-list{background:#101831;border-color:#494b84}.chatbox{background:radial-gradient(circle at top,#20294e,#10162e 75%)!important;border-color:#373f70!important}.bubble{background:#292f5a!important;color:#f1edff!important}.bubble.mine{background:linear-gradient(135deg,#4b3c91,#315b9a)!important;color:#fff!important}.chat-head-actions button{background:#292f5a!important;color:#d8ccff!important;border-color:#474c7e!important}
 #moreMenu{background:#1b2245!important;border:1px solid #464d83!important;border-radius:18px!important;box-shadow:0 15px 45px #050615bb!important}#moreMenu button{margin:4px!important}.footer{color:#7f89b5;padding:24px}
 @media(max-width:760px){.wrap{padding:8px 9px 96px}.topin{min-height:56px}.brand{font-size:27px}.home-heading h1,.discover-heading h1{font-size:25px}.story-panel,.composer-panel{border-radius:17px!important}.composer-panel{grid-template-columns:1fr auto}.composer-panel button{min-width:96px;padding:10px}.nav button{min-width:0;min-height:47px}.nav-label{font-size:9px}.chat-shell{border-radius:15px!important}.chat-sidebar{order:2}.chat-main{order:1;min-height:470px}.chatbox{height:44vh;min-height:250px}#tab-profile .profile-hero{padding:20px 10px!important}#myProfilePosts{gap:3px}}
+
+/* RMGV MOBILE FIT FIX v3 — compact header, prevent overflow, fit common phone screens */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-height:100dvh}
+.top{width:100%;}
+.topin{width:100%;max-width:760px;min-height:52px;padding:5px 10px;gap:7px}
+.topin>.top-action{font-size:21px;line-height:1;min-width:30px;padding:3px!important}
+.topin .brand{font-size:23px;line-height:1;letter-spacing:-.8px}
+.topin .row{gap:4px!important;min-width:0}
+#who{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+#notificationBadge{font-size:9px;padding:2px 5px}
+#appView{width:100%;max-width:100%;}
+.wrap{width:100%;max-width:760px;margin:0 auto;min-width:0}
+.section,.section.active{width:100%;max-width:100%;min-width:0}
+.panel{min-width:0;max-width:100%}
+img,video,iframe{max-width:100%}
+.nav{min-height:56px;padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+.nav button{min-height:42px;padding:3px 2px;gap:1px}
+.nav svg{width:21px;height:21px}
+@media(max-width:600px){
+ .topin{min-height:46px;padding:4px 8px}
+ .topin .brand{font-size:21px}
+ .topin>.top-action{font-size:19px;min-width:27px}
+ .topin #logout{font-size:11px;padding:6px 8px!important}
+ .wrap{padding:5px 8px calc(76px + env(safe-area-inset-bottom))}
+ .home-heading,.discover-heading{padding:4px 2px 8px}
+ .home-heading h1,.discover-heading h1{font-size:21px;margin:0}
+ .home-kicker{font-size:8px;letter-spacing:1.3px}
+ .home-search{width:34px;height:34px;font-size:21px!important}
+ .story-panel{padding:10px 9px!important;margin:7px 0!important}
+ .storyrow{gap:11px;padding:7px 2px 3px}
+ .story{min-width:58px;font-size:10px}
+ .story img{width:54px;height:54px}
+ .story-panel .file-plus{width:31px;height:31px}
+ .composer-panel{padding:10px!important;gap:6px;margin:8px 0!important}
+ .composer-heading{gap:7px}
+ .composer-avatar{width:29px;height:29px}
+ .composer-heading strong{font-size:12px}
+ .composer-panel #postText{min-height:42px;padding:9px;font-size:13px}
+ .composer-panel .file-plus{width:34px;height:34px}
+ .composer-panel button{min-width:82px;padding:8px 9px;font-size:12px}
+ #feed>.panel{padding:10px!important;margin:8px 0!important;border-radius:14px!important}
+ #feed .posthead{padding-bottom:8px}
+ #feed .posthead .avatar{width:34px;height:34px}
+ #feed .media{max-height:62dvh;object-fit:contain}
+ #feed .icon-actions{gap:14px;margin-top:7px}
+ #feed .icon-actions .icon-action{font-size:22px!important}
+ #homeReels>.panel,#homeReels>.reel-card{flex-basis:108px;max-width:108px}
+ #homeReels .media{height:140px;max-height:140px}
+ .nav{gap:0;padding-left:5px;padding-right:5px}
+ .nav button{min-width:0;flex:1;min-height:40px}
+ .nav svg{width:20px;height:20px}
+ .nav-label{font-size:8px}
+ #tab-reels>.panel:first-child{padding:9px 10px;gap:7px}
+ #reelFeed{margin:7px auto}
+ #reelFeed .media,.reel-card .media{height:min(68dvh,560px);max-height:560px;object-fit:contain}
+ #tab-profile .profile-hero{padding:13px 9px!important}
+ #tab-profile .profile-hero .avatar{width:78px;height:78px}
+ #tab-profile .profile-stats{gap:clamp(18px,7vw,36px);margin:11px 0}
+ #tab-profile .profile-stats strong{font-size:18px}
+ #tab-profile>.panel:not(.profile-hero){padding:11px!important}
+ .chat-shell{padding:8px!important}
+ .chat-page-title{padding:2px 1px 9px;margin-bottom:9px}
+ .chat-page-title h2{font-size:19px;margin:2px 0}
+ .chat-page-title p{display:none}
+ .chat-eyebrow{font-size:8px;letter-spacing:1px}
+ .chat-new-btn{font-size:11px;padding:7px 9px}
+ .chat-layout{gap:8px}
+ .chat-main{min-height:0!important;padding:9px!important}
+ .chat-conversation-head{padding-bottom:8px}
+ .chat-conversation-head .avatar{width:36px;height:36px}
+ .chat-head-actions button{min-width:31px;padding:6px}
+ .chatbox{height:calc(100dvh - 290px)!important;min-height:190px!important;max-height:440px;margin:8px 0;padding:9px}
+ .chat-welcome{padding:28px 7px 18px}
+ .chat-welcome-icon{width:43px;height:43px;font-size:22px}
+ .chat-compose{gap:5px;padding:5px}
+ .chat-compose .field{font-size:13px;padding:8px 4px}
+ .chat-compose .file-plus,.chat-send-btn{width:33px;height:33px;flex-basis:33px}
+ .chat-attachment-btn{font-size:10px;padding:5px 8px;margin-top:5px}
+ .chat-call-note{font-size:9px;margin-top:5px}
+ #tab-search>.panel,#tab-settings>.panel,#tab-business>.panel{padding:12px!important}
+ .field{padding:10px;font-size:14px}
+}
+@media(max-width:380px){
+ .topin .brand{font-size:19px}
+ #who{display:none}
+ .topin .row{gap:2px!important}
+ .nav-label{font-size:7px}
+ .story{min-width:54px}
+ .story img{width:50px;height:50px}
+ .profile-stats{gap:16px!important}
+}
 
 </style>
 </head>
