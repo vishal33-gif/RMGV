@@ -1,0 +1,486 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function validText(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    function validMediaPath(data) {
+      return !('mediaPath' in data)
+        || data.mediaPath == ''
+        || (
+          data.mediaPath is string
+          && data.mediaPath.size() <= 500
+          && data.mediaPath.matches('^[A-Za-z0-9_./ -]+$')
+        );
+    }
+
+    function notBlocked(uid) {
+      return signedIn()
+        && !exists(/databases/$(database)/documents/users/$(uid)/blocked/$(request.auth.uid))
+        && !exists(/databases/$(database)/documents/users/$(request.auth.uid)/blocked/$(uid));
+    }
+
+    function usersNotBlocked(uidA, uidB) {
+      return !exists(/databases/$(database)/documents/users/$(uidA)/blocked/$(uidB))
+        && !exists(/databases/$(database)/documents/users/$(uidB)/blocked/$(uidA));
+    }
+
+    function canViewUser(uid) {
+      return signedIn() && (
+        request.auth.uid == uid
+        || (notBlocked(uid) && (
+          get(/databases/$(database)/documents/users/$(uid)).data.privacy != 'private'
+          || exists(/databases/$(database)/documents/users/$(uid)/followers/$(request.auth.uid))
+        ))
+      );
+    }
+
+    function chatDoc(chatId) {
+      return get(/databases/$(database)/documents/chats/$(chatId));
+    }
+
+    function chatMembers(chatId) {
+      return chatDoc(chatId).data.participants;
+    }
+
+    function canUseChat(chatId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/chats/$(chatId))
+        && chatMembers(chatId) is list
+        && chatMembers(chatId).size() == 2
+        && request.auth.uid in chatMembers(chatId)
+        && !exists(/databases/$(database)/documents/users/$(chatMembers(chatId)[0])/blocked/$(chatMembers(chatId)[1]))
+        && !exists(/databases/$(database)/documents/users/$(chatMembers(chatId)[1])/blocked/$(chatMembers(chatId)[0]));
+    }
+
+    function canViewPost(postId) {
+      return exists(/databases/$(database)/documents/posts/$(postId))
+        && canViewUser(
+          get(/databases/$(database)/documents/posts/$(postId)).data.uid
+        );
+    }
+
+    function canViewItem(collectionName, itemId) {
+      return exists(/databases/$(database)/documents/$(collectionName)/$(itemId))
+        && canViewUser(
+          get(/databases/$(database)/documents/$(collectionName)/$(itemId)).data.uid
+        );
+    }
+
+    function validPostCreate() {
+      return request.resource.data.uid == request.auth.uid
+        && validText(request.resource.data.name, 40)
+        && validText(request.resource.data.photo, 200000)
+        && validText(request.resource.data.text, 1000)
+        && validMediaPath(request.resource.data)
+        && (
+          !('mediaType' in request.resource.data)
+          || validText(request.resource.data.mediaType, 100)
+        );
+    }
+
+    // PUBLIC PROFILE FIELDS ONLY. Private contact details belong in privateUsers.
+    match /users/{userId} {
+      // Public profile documents may be listed only by a query constrained to public profiles.
+      // Individual profile reads still enforce private-account and block rules.
+      allow get: if canViewUser(userId);
+      allow list: if signedIn() && resource.data.privacy == 'public';
+
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && validText(request.resource.data.bio, 200)
+        && validText(request.resource.data.photo, 200000)
+        && request.resource.data.privacy in ['public', 'private']
+        && !('phoneNumber' in request.resource.data)
+        && !('email' in request.resource.data);
+
+      allow update: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && validText(request.resource.data.bio, 200)
+        && validText(request.resource.data.photo, 200000)
+        && request.resource.data.privacy in ['public', 'private']
+        && !('phoneNumber' in request.resource.data)
+        && !('email' in request.resource.data);
+
+      allow delete: if false;
+
+      match /followRequests/{requesterUid} {
+        allow read: if isOwner(userId) || isOwner(requesterUid);
+
+        allow create: if isOwner(requesterUid)
+          && requesterUid != userId
+          && get(/databases/$(database)/documents/users/$(userId)).data.privacy == 'private'
+          && notBlocked(userId)
+          && request.resource.data.uid == requesterUid
+          && request.resource.data.status == 'pending'
+          && validText(request.resource.data.name, 40)
+          && validText(request.resource.data.photo, 200000);
+
+        allow update: if isOwner(userId)
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'respondedAt'])
+          && request.resource.data.status in ['accepted', 'rejected'];
+
+        allow delete: if isOwner(userId) || isOwner(requesterUid);
+      }
+
+      match /followers/{followerUid} {
+        allow read: if isOwner(userId) || canViewUser(userId);
+
+        allow create: if signedIn()
+          && followerUid != userId
+          && request.resource.data.uid == followerUid
+          && notBlocked(userId)
+          && (
+            (
+              isOwner(followerUid)
+              && get(/databases/$(database)/documents/users/$(userId)).data.privacy != 'private'
+            )
+            ||
+            (
+              isOwner(userId)
+              && getAfter(/databases/$(database)/documents/users/$(userId)/followRequests/$(followerUid)).data.status == 'accepted'
+            )
+          );
+
+        allow delete: if isOwner(followerUid) || isOwner(userId);
+        allow update: if false;
+      }
+
+      match /following/{followingUid} {
+        allow read: if isOwner(userId) || canViewUser(userId);
+
+        allow create: if signedIn()
+          && followingUid != userId
+          && request.resource.data.uid == followingUid
+          && notBlocked(followingUid)
+          && (
+            (
+              isOwner(userId)
+              && get(/databases/$(database)/documents/users/$(followingUid)).data.privacy != 'private'
+            )
+            ||
+            (
+              isOwner(followingUid)
+              && getAfter(/databases/$(database)/documents/users/$(followingUid)/followRequests/$(userId)).data.status == 'accepted'
+            )
+          );
+
+        allow delete: if isOwner(userId) || isOwner(followingUid);
+        allow update: if false;
+      }
+
+      match /saved/{postId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && request.resource.data.postId == postId
+          && (
+            !('col' in request.resource.data)
+              ? canViewPost(postId)
+              : request.resource.data.col in ['posts', 'reels', 'videos', 'businessIdeas']
+                && canViewItem(request.resource.data.col, postId)
+          );
+        allow delete: if isOwner(userId);
+        allow update: if false;
+      }
+
+      match /blocked/{blockedUid} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && request.resource.data.uid == blockedUid
+          && blockedUid != userId;
+        allow delete: if isOwner(userId);
+        allow update: if false;
+      }
+
+      // Per-user inbox index. Either chat participant may maintain both index rows;
+      // only the owner of this user document can read their own inbox.
+      match /chats/{chatId} {
+        allow read: if isOwner(userId);
+        allow create, update: if signedIn()
+          && exists(/databases/$(database)/documents/chats/$(chatId))
+          && chatMembers(chatId) is list
+          && chatMembers(chatId).size() == 2
+          && request.auth.uid in chatMembers(chatId)
+          && userId in chatMembers(chatId)
+          && usersNotBlocked(chatMembers(chatId)[0], chatMembers(chatId)[1])
+          && request.resource.data.chatId == chatId
+          && request.resource.data.otherUid in chatMembers(chatId)
+          && request.resource.data.otherUid != userId
+          && request.resource.data.keys().hasOnly(['chatId', 'otherUid', 'otherName', 'otherPhoto', 'lastMessage', 'lastAt', 'updatedAt'])
+          && validText(request.resource.data.otherName, 40)
+          && validText(request.resource.data.otherPhoto, 200000)
+          && validText(request.resource.data.lastMessage, 100)
+          && request.resource.data.lastAt is timestamp
+          && request.resource.data.updatedAt is timestamp;
+        allow delete: if isOwner(userId);
+      }
+
+      match /notifications/{notificationId} {
+        allow read: if isOwner(userId);
+
+        allow create: if signedIn()
+          && request.auth.uid != userId
+          && request.resource.data.toUid == userId
+          && request.resource.data.fromUid == request.auth.uid
+          && validText(request.resource.data.fromName, 40)
+          && request.resource.data.type in [
+            'like', 'comment', 'message', 'follow', 'follow_request'
+          ]
+          && validText(request.resource.data.text, 300)
+          && request.resource.data.read == false;
+
+        allow update: if isOwner(userId)
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['read'])
+          && request.resource.data.read is bool;
+
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // Minimal member directory: no phone, email, bio, or last-login fields.
+    // Private-account posts and follower lists remain protected by canViewUser.
+    match /publicProfiles/{userId} {
+      allow get, list: if signedIn();
+      allow create, update: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'photo', 'privacy', 'updatedAt'])
+        && validText(request.resource.data.name, 40)
+        && validText(request.resource.data.photo, 200000)
+        && request.resource.data.privacy in ['public', 'private']
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if isOwner(userId);
+    }
+
+    // Private contact details are never readable by other users.
+    match /privateUsers/{userId} {
+      allow read, create, update: if isOwner(userId);
+      allow delete: if false;
+    }
+
+    // POSTS
+    match /posts/{postId} {
+      allow read: if canViewUser(resource.data.uid);
+
+      allow create: if signedIn() && validPostCreate();
+
+      allow update: if false;
+      allow delete: if isOwner(resource.data.uid);
+
+      match /likes/{userId} {
+        allow read: if canViewItem('posts', postId);
+        allow create: if isOwner(userId)
+          && request.resource.data.uid == request.auth.uid
+          && canViewItem('posts', postId);
+        allow delete: if isOwner(userId) && canViewItem('posts', postId);
+        allow update: if false;
+      }
+
+      match /comments/{commentId} {
+        allow read: if canViewItem('posts', postId);
+
+        allow create: if signedIn()
+          && canViewItem('posts', postId)
+          && request.resource.data.uid == request.auth.uid
+          && validText(request.resource.data.name, 40)
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500;
+
+        allow update, delete: if false;
+      }
+    }
+
+    // STORIES
+    match /stories/{storyId} {
+      allow read: if canViewUser(resource.data.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && validText(request.resource.data.name, 40)
+        && validText(request.resource.data.photo, 200000)
+        && validMediaPath(request.resource.data)
+        && validText(request.resource.data.mediaType, 100)
+        && validText(request.resource.data.caption, 500);
+
+      allow update: if false;
+      allow delete: if isOwner(resource.data.uid);
+    }
+
+    // REELS AND VIDEOS
+    match /reels/{itemId} {
+      allow read: if canViewUser(resource.data.uid);
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && validText(request.resource.data.name, 40)
+        && validText(request.resource.data.photo, 200000)
+        && validMediaPath(request.resource.data)
+        && validText(request.resource.data.mediaType, 100)
+        && validText(request.resource.data.text, 1000);
+      allow update: if false;
+      allow delete: if isOwner(resource.data.uid);
+
+      match /likes/{userId} {
+        allow read: if canViewItem('reels', itemId);
+        allow create: if isOwner(userId)
+          && request.resource.data.uid == request.auth.uid
+          && canViewItem('reels', itemId);
+        allow delete: if isOwner(userId) && canViewItem('reels', itemId);
+        allow update: if false;
+      }
+      match /comments/{commentId} {
+        allow read: if canViewItem('reels', itemId);
+        allow create: if signedIn()
+          && canViewItem('reels', itemId)
+          && request.resource.data.uid == request.auth.uid
+          && validText(request.resource.data.name, 40)
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500;
+        allow update, delete: if false;
+      }
+    }
+
+    match /videos/{itemId} {
+      allow read: if canViewUser(resource.data.uid);
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && validText(request.resource.data.name, 40)
+        && validText(request.resource.data.photo, 200000)
+        && validMediaPath(request.resource.data)
+        && validText(request.resource.data.mediaType, 100)
+        && validText(request.resource.data.text, 1000);
+      allow update: if false;
+      allow delete: if isOwner(resource.data.uid);
+
+      match /likes/{userId} {
+        allow read: if canViewItem('videos', itemId);
+        allow create: if isOwner(userId)
+          && request.resource.data.uid == request.auth.uid
+          && canViewItem('videos', itemId);
+        allow delete: if isOwner(userId) && canViewItem('videos', itemId);
+        allow update: if false;
+      }
+      match /comments/{commentId} {
+        allow read: if canViewItem('videos', itemId);
+        allow create: if signedIn()
+          && canViewItem('videos', itemId)
+          && request.resource.data.uid == request.auth.uid
+          && validText(request.resource.data.name, 40)
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500;
+        allow update, delete: if false;
+      }
+    }
+
+    // BUSINESS IDEAS
+    match /businessIdeas/{ideaId} {
+      allow read: if canViewUser(resource.data.uid);
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && validText(request.resource.data.name, 40)
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000;
+      allow update: if false;
+      allow delete: if isOwner(resource.data.uid);
+
+      match /likes/{userId} {
+        allow read: if canViewItem('businessIdeas', ideaId);
+        allow create: if isOwner(userId)
+          && request.resource.data.uid == request.auth.uid
+          && canViewItem('businessIdeas', ideaId);
+        allow delete: if isOwner(userId) && canViewItem('businessIdeas', ideaId);
+        allow update: if false;
+      }
+      match /comments/{commentId} {
+        allow read: if canViewItem('businessIdeas', ideaId);
+        allow create: if signedIn()
+          && canViewItem('businessIdeas', ideaId)
+          && request.resource.data.uid == request.auth.uid
+          && validText(request.resource.data.name, 40)
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500;
+        allow update, delete: if false;
+      }
+    }
+
+    // CHATS: participants are stored in the parent document; the ID is opaque.
+    // This avoids delimiter collisions when a Firebase UID contains underscores.
+    match /chats/{chatId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['participants', 'createdAt'])
+        && request.resource.data.participants is list
+        && request.resource.data.participants.size() == 2
+        && request.auth.uid in request.resource.data.participants
+        && request.resource.data.participants[0] < request.resource.data.participants[1]
+        && usersNotBlocked(request.resource.data.participants[0], request.resource.data.participants[1])
+        && request.resource.data.createdAt is timestamp;
+      // A signed-in user may GET a missing chat document so the client can
+      // distinguish "not created yet" from "not a participant" before create.
+      // Existing chat documents remain readable only by their two participants.
+      allow get: if signedIn() && (resource == null || canUseChat(chatId));
+      allow list: if canUseChat(chatId);
+      allow update, delete: if false;
+
+      match /messages/{messageId} {
+        allow read: if canUseChat(chatId);
+
+        allow create: if canUseChat(chatId)
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.to == (request.auth.uid == chatMembers(chatId)[0] ? chatMembers(chatId)[1] : chatMembers(chatId)[0])
+          && request.resource.data.keys().hasOnly(['uid', 'to', 'text', 'mediaPath', 'createdAt'])
+          && request.resource.data.createdAt is timestamp
+          && (
+            (('text' in request.resource.data) && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 2000)
+            ||
+            (('mediaPath' in request.resource.data) && validMediaPath(request.resource.data) && request.resource.data.mediaPath.size() > 0)
+          );
+
+        allow update, delete: if false;
+      }
+    }
+
+    // REPORTS
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.reporterUid == request.auth.uid
+        && (
+          !('reportedPhone' in request.resource.data)
+          || validText(request.resource.data.reportedPhone, 30)
+        )
+        && validText(request.resource.data.reason, 500)
+        && (
+          !('postId' in request.resource.data)
+          || validText(request.resource.data.postId, 150)
+        );
+
+      allow read, update, delete: if false;
+    }
+
+    // DEFAULT DENY
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
