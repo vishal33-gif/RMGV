@@ -245,13 +245,58 @@ input::placeholder,textarea::placeholder,.field::placeholder{color:#555!importan
 #feed>.panel,#feed .posthead,#feed .post-text,#feed .icon-actions,#feed .like-count,#feed .comments-box{background:#fff!important;color:#000!important;border-color:#e5e5e5!important}
 #feed .media,#myProfilePosts .media,#reelFeed .media,.reel-card .media{background:#fff!important;background-color:#fff!important;object-fit:contain!important}
 @media(max-width:760px){.topin{min-height:46px!important}.topin .brand{font-size:21px!important}.wrap{background:#fff!important}}
-/* Reels for you: remove dark strip and keep cards in the light theme */
-.home-reels-panel{background:#fff!important;background-image:none!important;border:1px solid #e8e1f4!important;box-shadow:none!important;color:#111!important}
-.home-reels-panel h3,.home-reels-panel .section-heading{color:#111!important}
-#homeReels>.panel,#homeReels>.reel-card{background:#f7f3ff!important;background-image:none!important;border:1px solid #e8e1f4!important;box-shadow:none!important;color:#111!important}
-#homeReels .posthead,#homeReels .posthead strong{background:transparent!important;color:#111!important}
-#homeReels .media{background:#fff!important;background-color:#fff!important}
-.home-reels-panel .text-link{color:#7657bd!important}
+
+
+/* RMGV HOME + FULLSCREEN MEDIA UPDATE v9 */
+:root{color-scheme:light!important;--bg:#fbfaff;--panel:#fff;--panel2:#f5f1ff;--line:#ebe5f6;--text:#28223a;--muted:#837b94;--purple:#8b68df;--purple2:#bda8f3;--shadow:0 7px 24px rgba(80,59,130,.08)}
+html,body{background:#fbfaff!important;color:#28223a!important}
+body{background:#fbfaff!important}
+.top{background:#ffffffed!important;border-bottom:1px solid #ebe5f6!important}
+.brand{color:#7354bd!important;text-shadow:none!important}
+.top-action{color:#7259ac!important}
+.panel,.chat-shell,.chat-sidebar,.chat-main{background:#fff!important;color:#28223a!important;border:1px solid #ebe5f6!important;box-shadow:0 7px 24px rgba(80,59,130,.08)!important}
+.panel h2,.panel h3,.panel strong,.chat-page-title h2{color:#28223a!important}
+.muted{color:#837b94!important}
+.field{background:#fbfaff!important;color:#28223a!important;border-color:#e8e1f4!important}
+.nav{background:#fffffffa!important;border-top:1px solid #ebe5f6!important}
+.nav button{color:#8c83a0!important}.nav button.active{color:#754fc6!important;background:#f0eaff!important}
+#moreMenu{background:#fff!important;border:1px solid #e7def7!important;box-shadow:0 12px 40px #49336c20!important}
+#moreMenu button{background:#f3effc!important;color:#65558c!important;border:1px solid #e9e1f7!important;box-shadow:none!important}
+.home-heading{display:flex;align-items:center;justify-content:space-between;padding:7px 3px 12px}
+.home-heading h1{margin:0;color:#7354bd;font-size:25px}
+.home-kicker{display:none!important}
+.home-settings-menu{width:40px!important;height:40px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px!important;background:#f2edfc!important;border:1px solid #e7def7!important;border-radius:12px!important;box-shadow:none!important}
+.home-settings-menu span{display:block;width:19px;height:2px;border-radius:2px;background:#7254b7}
+#tab-home>.grid{display:block!important;max-width:100%!important;margin:0!important}
+#tab-home>.grid>aside{display:none!important}
+#tab-home .story-panel{background:#fff!important;border:0!important;box-shadow:none!important;padding:9px 5px!important;margin:5px 0 12px!important}
+#tab-home .story-panel .section-heading{display:none!important}
+#tab-home .storyrow{gap:15px!important;padding:8px 5px 12px!important;scrollbar-width:none}
+#tab-home .story{min-width:68px!important;color:#403650!important;font-size:11px!important}
+#tab-home .story img{width:66px!important;height:66px!important;border-radius:50%!important;border:3px solid #b86be8!important;outline:2px solid #f2d9ff!important;outline-offset:2px!important;padding:2px!important;background:#fff!important}
+#tab-home .story:first-child img{border-color:#9b72e8!important}
+#tab-home .story-panel>.file-plus{border-radius:50%!important;width:66px!important;height:66px!important;display:inline-flex!important;align-items:center;justify-content:center}
+/* Remove the mini reels strip from Home; open Reels tab for the full-screen player. */
+#tab-home .home-reels-panel,#tab-home .feed-heading{display:none!important}
+#tab-home .composer-panel{margin:7px 0 12px!important;border-radius:16px!important;background:#fff!important;border:1px solid #ebe5f6!important;box-shadow:0 5px 18px #503b8210!important}
+#feed{max-width:none!important;width:100%!important;margin:0!important}
+#feed>.panel{width:100%!important;max-width:none!important;margin:10px 0 18px!important;padding:12px 0!important;border:0!important;border-bottom:1px solid #ebe5f6!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;color:#28223a!important}
+#feed .posthead{padding:0 12px 10px!important}
+#feed .post-text{padding:0 12px!important;color:#28223a!important}
+#feed .media{display:block!important;width:100vw!important;max-width:100vw!important;height:min(82dvh,900px)!important;max-height:none!important;margin-left:calc(50% - 50vw)!important;object-fit:cover!important;border-radius:0!important;background:#f4effb!important}
+#feed .like-count,#feed .icon-actions{padding-left:12px!important;padding-right:12px!important;color:#66558a!important}
+#feed .icon-actions .icon-action{color:#7657bd!important}
+#tab-reels{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
+#tab-reels>.panel:first-child{position:sticky;top:46px;z-index:5;background:#fff!important;border-radius:0!important;margin:0!important;padding:8px 12px!important;border:0!important;border-bottom:1px solid #ebe5f6!important;box-shadow:none!important}
+#tab-reels>.panel:first-child h2{color:#7354bd!important}
+#reelFeed{max-width:none!important;width:100%!important;margin:0!important}
+#reelFeed>.panel,#reelFeed>.reel-card,.reel-card{width:100%!important;max-width:none!important;min-height:calc(100dvh - 105px)!important;margin:0!important;padding:0 0 10px!important;border:0!important;border-radius:0!important;background:#fff!important;color:#28223a!important;box-shadow:none!important;overflow:hidden!important}
+#reelFeed .media,.reel-card .media{display:block!important;width:100%!important;height:calc(100dvh - 175px)!important;max-height:none!important;min-height:65vh!important;object-fit:cover!important;border-radius:0!important;background:#f2edfc!important}
+#reelFeed .posthead{padding:10px 12px!important;color:#28223a!important}
+#reelFeed .post-text,#reelFeed .like-count,#reelFeed .actions{padding-left:12px!important;padding-right:12px!important;color:#514663!important}
+#reelFeed .actions button{background:#f3effb!important;color:#6d5b98!important;border-color:#e8e1f4!important}
+@media(max-width:600px){.home-heading{padding:4px 2px 8px!important}.home-heading h1{font-size:22px!important}.home-settings-menu{width:36px!important;height:36px!important}#tab-home .story img{width:62px!important;height:62px!important}#tab-home .story-panel>.file-plus{width:62px!important;height:62px!important}#feed .media{height:82dvh!important}#reelFeed .media,.reel-card .media{height:calc(100dvh - 165px)!important;min-height:68vh!important}#tab-reels>.panel:first-child{top:44px}}
+
 </style>
 <style>
 /* Instagram-style direct messages: inbox list first, then focused conversation */
@@ -341,7 +386,7 @@ input::placeholder,textarea::placeholder,.field::placeholder{color:#555!importan
   <button data-tab="profile" title="Profile" onclick="showTab('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="nav-label">Profile</span></button>
  </nav>
 
- <section id="tab-home" class="section active"><div class="home-heading"><div><span class="home-kicker">YOUR COMMUNITY</span><h1>Home</h1></div><button class="home-search" onclick="showTab('search')" aria-label="Search">⌕</button></div>
+ <section id="tab-home" class="section active"><div class="home-heading"><div><span class="home-kicker">YOUR COMMUNITY</span><h1>Home</h1></div><button class="home-search home-settings-menu" onclick="showMoreMenu()" aria-label="Settings menu" title="Settings"><span></span><span></span><span></span></button></div>
   <div class="grid"><div>
    <div class="panel story-panel"><div class="section-heading"><h3>Stories</h3><span class="story-live">24 HOURS</span></div><div class="storyrow" id="storyList"></div>
     <input id="storyFile" class="file-input" type="file" accept="image/*,video/*" onchange="uploadStory()"><label class="file-plus" for="storyFile" title="Add story">＋</label><span id="storyStatus" class="muted small" aria-live="polite"></span><input id="storyText" class="field hidden" aria-hidden="true" tabindex="-1" value="">
@@ -360,7 +405,7 @@ input::placeholder,textarea::placeholder,.field::placeholder{color:#555!importan
 
  <section id="tab-videos" class="section"><div class="panel"><h2>Videos</h2><p class="muted small">Upload longer videos.</p><input id="videoFile" class="file-input" type="file" accept="video/*"><label class="file-plus" for="videoFile" title="Add video">＋</label><input id="videoCaption" class="field hidden" aria-hidden="true" tabindex="-1" value=""><button onclick="uploadMedia('videos','videoFile','videoCaption')">Upload video</button></div><div id="videoFeed"></div></section>
 
- <section id="tab-messages" class="section"><div class="panel chat-shell"><div class="chat-page-title"><div><span class="chat-eyebrow">RMGV CONNECT</span><h2>Messages</h2><p class="muted small">Your conversations, all in one place</p></div><button class="chat-new-btn" onclick="$('chatSearch').focus()">＋ New chat</button></div><div class="chat-layout"><aside class="chat-sidebar"><div class="chat-sidebar-title"><strong>Inbox</strong><span class="pill">Private</span></div><div class="chat-tabs"><button class="active" type="button">Chats</button><button type="button" onclick="showTab('profile');showFollowRequests()">Requests</button><button type="button" onclick="showTab('community')">Groups</button></div><div class="chat-search-wrap"><span>⌕</span><input id="chatSearch" class="field" placeholder="Search your chats by name" oninput="filterChatInbox()"></div><div id="chatSearchResult" class="muted small chat-search-result"></div><div id="chatInbox" class="chat-inbox"><div class="chat-empty-list"><div class="chat-empty-icon">✉</div><strong>Your inbox is empty</strong><p>Search your RMGV chats by name, or find members in Search.</p></div></div></aside><div class="chat-main"><div class="chat-conversation-head"><div class="chat-conversation-person"><button type="button" class="chat-back-btn" onclick="closeChatScreen()" aria-label="Back to messages">‹</button><div class="posthead"><img id="chatHeaderAvatar" class="avatar" alt=""><div><strong id="chatTitle">Choose a conversation</strong><div class="chat-online-note">RMGV messages</div></div></div></div><div class="chat-head-actions"><button class="ghost" title="Voice call" onclick="startCall('voice')">☎</button><button class="ghost" title="Video call" onclick="startCall('video')">▣</button></div></div><div id="chatMessages" class="chatbox"><div class="chat-welcome"><div class="chat-welcome-icon">♡</div><strong>Your messages belong here</strong><p class="muted small">Select a member or start a new chat to say hello.</p></div></div><div class="chat-compose"><input id="chatFile" class="file-input" type="file" accept="image/*,video/*"><label class="file-plus" for="chatFile" title="Attach media">＋</label><input id="chatText" class="field" placeholder="Write a message..."><button class="chat-send-btn" onclick="sendMessage()" aria-label="Send message">➤</button></div><button class="chat-attachment-btn" onclick="sendChatMedia()">＋ Attach photo or video</button><p id="callStatus" class="muted small chat-call-note">Voice/video calling is not enabled yet.</p></div></div></div></section>
+ <section id="tab-messages" class="section"><div class="panel chat-shell"><div class="chat-page-title"><div><span class="chat-eyebrow">RMGV CONNECT</span><h2>Messages</h2><p class="muted small">Your conversations, all in one place</p></div><button class="chat-new-btn" onclick="$('chatSearch').focus()">＋ New chat</button></div><div class="chat-layout"><aside class="chat-sidebar"><div class="chat-sidebar-title"><strong>Inbox</strong><span class="pill">Private</span></div><div class="chat-tabs"><button class="active" type="button">Chats</button><button type="button" onclick="showTab('profile');showFollowRequests()">Requests</button><button type="button" onclick="showTab('community')">Groups</button></div><div class="chat-search-wrap"><span>⌕</span><input id="chatSearch" class="field" placeholder="Find member by phone number"></div><button class="chat-find-btn" onclick="findChatUser()">Find member</button><div id="chatSearchResult" class="muted small chat-search-result"></div><div id="chatInbox" class="chat-inbox"><div class="chat-empty-list"><div class="chat-empty-icon">✉</div><strong>Your inbox is empty</strong><p>Find a RMGV member to start a conversation.</p></div></div></aside><div class="chat-main"><div class="chat-conversation-head"><div class="chat-conversation-person"><button type="button" class="chat-back-btn" onclick="closeChatScreen()" aria-label="Back to messages">‹</button><div class="posthead"><img id="chatHeaderAvatar" class="avatar" alt=""><div><strong id="chatTitle">Choose a conversation</strong><div class="chat-online-note">RMGV messages</div></div></div></div><div class="chat-head-actions"><button class="ghost" title="Voice call" onclick="startCall('voice')">☎</button><button class="ghost" title="Video call" onclick="startCall('video')">▣</button></div></div><div id="chatMessages" class="chatbox"><div class="chat-welcome"><div class="chat-welcome-icon">♡</div><strong>Your messages belong here</strong><p class="muted small">Select a member or start a new chat to say hello.</p></div></div><div class="chat-compose"><input id="chatFile" class="file-input" type="file" accept="image/*,video/*"><label class="file-plus" for="chatFile" title="Attach media">＋</label><input id="chatText" class="field" placeholder="Write a message..."><button class="chat-send-btn" onclick="sendMessage()" aria-label="Send message">➤</button></div><button class="chat-attachment-btn" onclick="sendChatMedia()">＋ Attach photo or video</button><p id="callStatus" class="muted small chat-call-note">Voice/video calling is not enabled yet.</p></div></div></div></section>
 
  <section id="tab-business" class="section"><div class="panel"><h2>Business ideas</h2><textarea id="ideaText" class="field" rows="3" placeholder="Share a useful business idea"></textarea><button onclick="createIdea()">Share idea</button></div><div id="ideaFeed"></div></section>
 
@@ -692,23 +737,10 @@ function listenChatInbox(){
    if(renderSeq!==inboxRenderSeq||!box.isConnected)return;
    box.replaceChildren();
    const visible=rows.filter(Boolean);
-   if(!visible.length){const empty=document.createElement("div");empty.className="chat-empty-list";empty.innerHTML='<div class="chat-empty-icon">✉</div><strong>Your inbox is empty</strong><p>Search your RMGV chats by name, or find members in Search.</p>';box.append(empty);return}
-   visible.forEach(({doc,data:x})=>{const btn=document.createElement("button");btn.type="button";btn.className="chat-inbox-row"+(activeChatId===doc.id?" active":"");const avatar=document.createElement("img");avatar.className="avatar";setAvatar(avatar,x.otherPhoto||"");const copy=document.createElement("div");copy.className="chat-inbox-copy";const name=document.createElement("strong");name.textContent=x.otherName||"RMGV Member";const preview=document.createElement("span");preview.textContent=x.lastMessage||"No messages yet";const when=document.createElement("span");when.className="chat-inbox-time";when.textContent=chatTime(x.lastAt);copy.append(name,preview);btn.append(avatar,copy,when);btn.onclick=()=>openChatFromInbox(doc.id,x);box.append(btn)});filterChatInbox()
+   if(!visible.length){const empty=document.createElement("div");empty.className="chat-empty-list";empty.innerHTML='<div class="chat-empty-icon">✉</div><strong>Your inbox is empty</strong><p>Find a RMGV member to start a conversation.</p>';box.append(empty);return}
+   visible.forEach(({doc,data:x})=>{const btn=document.createElement("button");btn.type="button";btn.className="chat-inbox-row"+(activeChatId===doc.id?" active":"");const avatar=document.createElement("img");avatar.className="avatar";setAvatar(avatar,x.otherPhoto||"");const copy=document.createElement("div");copy.className="chat-inbox-copy";const name=document.createElement("strong");name.textContent=x.otherName||"RMGV Member";const preview=document.createElement("span");preview.textContent=x.lastMessage||"No messages yet";const when=document.createElement("span");when.className="chat-inbox-time";when.textContent=chatTime(x.lastAt);copy.append(name,preview);btn.append(avatar,copy,when);btn.onclick=()=>openChatFromInbox(doc.id,x);box.append(btn)})
   }).catch(err=>{if(renderSeq===inboxRenderSeq)box.textContent="Inbox error: "+err.message});
  },err=>{box.textContent="Inbox error: "+err.message});
-}
-function filterChatInbox(){
- const q=String($("chatSearch")?.value||"").trim().toLocaleLowerCase();
- const box=$("chatInbox");if(!box)return;
- let shown=0;
- box.querySelectorAll(".chat-inbox-row").forEach(row=>{
-  const name=row.querySelector(".chat-inbox-copy strong")?.textContent||"";
-  const match=!q||name.toLocaleLowerCase().includes(q);
-  row.hidden=!match;if(match)shown++;
- });
- let empty=box.querySelector(".chat-search-empty");
- if(q&&shown===0){if(!empty){empty=document.createElement("div");empty.className="chat-empty-list chat-search-empty";empty.textContent="No matching chats. Only people you have messaged appear here.";box.append(empty)}}
- else if(empty)empty.remove();
 }
 async function removeOwnInboxRow(otherUid){
  if(!me||!otherUid)return;
@@ -754,7 +786,7 @@ async function openChatConversation(chatId,targetUid,targetName,targetPhoto){
 }
 function closeChatScreen(){const shell=$("tab-messages")?.querySelector(".chat-shell");if(shell)shell.classList.remove("chat-open");}
 async function openChatFromInbox(chatId,data){try{showTab("messages");await openChatConversation(chatId,data.otherUid,data.otherName,data.otherPhoto)}catch(e){msg("chatSearchResult","Could not open chat: "+e.message)}}
-async function findChatUser(){filterChatInbox()}
+async function findChatUser(){if(!me){openAuth();return}try{const phone=$("chatSearch").value.trim().replace(/[\s()-]/g,"");const u=await lookupMemberByPhone(phone);const targetUid=u.uid;if(targetUid===me.uid)throw Error("That is your own account.");if(blockedUids.has(targetUid))throw Error("You blocked this member. Unblock first in Settings.");msg("chatSearchResult","Found: "+(u.name||"RMGV Member"));const chatId=makeChatId(me.uid,targetUid);await openChatConversation(chatId,targetUid,u.name||"RMGV Member",u.photo||"")}catch(e){msg("chatSearchResult",e.message)}}
 async function sendMessage(){if(!me){openAuth();return}const text=$("chatText").value.trim();if(!activeChatId||!text)return;try{const chatRef=db.collection("chats").doc(activeChatId).collection("messages").doc();const batch=db.batch();const ts=stamp();batch.set(chatRef,{uid:me.uid,to:activeChatUser,text,createdAt:ts});const mine=db.collection("users").doc(me.uid).collection("chats").doc(activeChatId);const theirs=db.collection("users").doc(activeChatUser).collection("chats").doc(activeChatId);batch.set(mine,{chatId:activeChatId,otherUid:activeChatUser,otherName:activeChatName,otherPhoto:activeChatPhoto,lastMessage:chatPreviewText(text,""),lastAt:ts,updatedAt:ts},{merge:true});batch.set(theirs,{chatId:activeChatId,otherUid:me.uid,otherName:profile.name||me.displayName||"RMGV Member",otherPhoto:profile.photo||"",lastMessage:chatPreviewText(text,""),lastAt:ts,updatedAt:ts},{merge:true});await batch.commit();createNotification(activeChatUser,"message","sent you a message").catch(e=>console.warn("Message notification",e));$("chatText").value=""}catch(e){alert("Message failed: "+e.message)}}
 async function sendChatMedia(){if(!me){openAuth();return}try{if(!activeChatId)throw Error("Find a member first.");const f=$("chatFile").files[0];if(!f)throw Error("Choose a file.");const mediaPath=await uploadToStorage(f,"chat");const chatRef=db.collection("chats").doc(activeChatId).collection("messages").doc();const batch=db.batch();const ts=stamp();batch.set(chatRef,{uid:me.uid,to:activeChatUser,mediaPath,createdAt:ts});const preview="Photo or video";batch.set(db.collection("users").doc(me.uid).collection("chats").doc(activeChatId),{chatId:activeChatId,otherUid:activeChatUser,otherName:activeChatName,otherPhoto:activeChatPhoto,lastMessage:preview,lastAt:ts,updatedAt:ts},{merge:true});batch.set(db.collection("users").doc(activeChatUser).collection("chats").doc(activeChatId),{chatId:activeChatId,otherUid:me.uid,otherName:profile.name||me.displayName||"RMGV Member",otherPhoto:profile.photo||"",lastMessage:preview,lastAt:ts,updatedAt:ts},{merge:true});await batch.commit();createNotification(activeChatUser,"message","sent you a media message").catch(e=>console.warn("Message notification",e));$("chatFile").value=""}catch(e){alert(e.message)}}
 function startCall(kind){$("callStatus").textContent="Calling is not enabled yet. Real "+kind+" calls need a WebRTC signaling backend and TURN/STUN credentials; this button does not place a call."}
