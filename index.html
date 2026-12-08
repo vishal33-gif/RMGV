@@ -246,6 +246,56 @@ input::placeholder,textarea::placeholder,.field::placeholder{color:#555!importan
 #feed .media,#myProfilePosts .media,#reelFeed .media,.reel-card .media{background:#fff!important;background-color:#fff!important;object-fit:contain!important}
 @media(max-width:760px){.topin{min-height:46px!important}.topin .brand{font-size:21px!important}.wrap{background:#fff!important}}
 </style>
+<style>
+/* Instagram-style direct messages: inbox list first, then focused conversation */
+#tab-messages{max-width:760px!important;margin:0 auto!important}
+#tab-messages .chat-shell{padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+#tab-messages .chat-page-title{padding:14px 4px 12px!important;margin:0 0 8px!important;border:0!important}
+#tab-messages .chat-page-title h2{font-size:24px!important;font-weight:800!important;color:#111!important}
+#tab-messages .chat-eyebrow,#tab-messages .chat-page-title p{display:none!important}
+#tab-messages .chat-new-btn{width:42px;height:42px;padding:0!important;border-radius:50%!important;font-size:0!important;background:#f3f3f3!important;color:#111!important;box-shadow:none!important}
+#tab-messages .chat-new-btn:after{content:"✎";font-size:22px}
+#tab-messages .chat-layout{display:block!important}
+#tab-messages .chat-sidebar{display:block!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+#tab-messages .chat-sidebar-title{display:none!important}
+#tab-messages .chat-tabs{display:none!important}
+#tab-messages .chat-search-wrap{border:1px solid #ededed!important;background:#f5f5f5!important;border-radius:12px!important;padding:0 12px!important}
+#tab-messages .chat-search-wrap .field{background:transparent!important;color:#111!important}
+#tab-messages .chat-find-btn{display:none!important}
+#tab-messages .chat-search-result{padding:2px 4px}
+#tab-messages .chat-inbox{margin-top:8px!important}
+#tab-messages .chat-inbox-row{padding:12px 5px!important;gap:12px!important;border-bottom:0!important;border-radius:0!important;background:#fff!important;color:#111!important}
+#tab-messages .chat-inbox-row:active,#tab-messages .chat-inbox-row.active{background:#fafafa!important}
+#tab-messages .chat-inbox-row .avatar{width:56px!important;height:56px!important;flex-basis:56px!important;border:1px solid #eee!important;padding:2px!important}
+#tab-messages .chat-inbox-copy strong{font-size:14px!important;font-weight:650!important;color:#111!important}
+#tab-messages .chat-inbox-copy span{font-size:12px!important;color:#777!important;margin-top:4px!important}
+#tab-messages .chat-inbox-time{font-size:11px!important;color:#888!important}
+#tab-messages .chat-empty-list{background:#fff!important;border:0!important;color:#111!important}
+#tab-messages .chat-main{display:none!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+#tab-messages .chat-conversation-person{display:flex;align-items:center;gap:10px;min-width:0}
+#tab-messages .chat-back-btn{width:34px;height:40px;flex:0 0 34px;padding:0!important;background:transparent!important;color:#111!important;border:0!important;box-shadow:none!important;font-size:32px!important;font-weight:300!important}
+#tab-messages .chat-conversation-head{min-height:58px;padding:5px 0 10px!important;border-bottom:1px solid #eee!important}
+#tab-messages .chat-conversation-head .avatar{width:38px!important;height:38px!important;border:1px solid #eee!important}
+#tab-messages #chatTitle{color:#111!important;font-size:14px!important}
+#tab-messages .chat-online-note{color:#777!important}
+#tab-messages .chat-head-actions button{width:38px;min-width:38px;height:38px;padding:6px!important;background:transparent!important;color:#111!important;border:0!important;box-shadow:none!important;font-size:19px!important}
+#tab-messages .chatbox{height:calc(100dvh - 230px)!important;min-height:220px!important;max-height:none!important;margin:0!important;padding:14px 8px!important;border:0!important;border-radius:0!important;background:#fff!important}
+#tab-messages .bubble{max-width:78%!important;background:#f1f1f1!important;color:#111!important;border:0!important;border-radius:20px!important;box-shadow:none!important;padding:10px 14px!important}
+#tab-messages .bubble.mine{background:#e9ddff!important;color:#17111f!important;border-radius:20px!important}
+#tab-messages .chat-compose{margin:8px 0 0!important;padding:5px 8px!important;border:1px solid #ddd!important;border-radius:24px!important;background:#fff!important}
+#tab-messages .chat-compose .field{background:transparent!important;color:#111!important}
+#tab-messages .chat-compose .file-plus{background:#f2f2f2!important;color:#111!important;border:0!important;border-radius:50%!important}
+#tab-messages .chat-send-btn{background:#111!important;color:#fff!important;border-radius:50%!important}
+#tab-messages .chat-attachment-btn,#tab-messages .chat-call-note{display:none!important}
+#tab-messages .chat-shell.chat-open .chat-page-title,
+#tab-messages .chat-shell.chat-open .chat-sidebar{display:none!important}
+#tab-messages .chat-shell.chat-open .chat-main{display:flex!important}
+@media(max-width:760px){
+ #tab-messages .chat-shell{min-height:calc(100dvh - 150px)!important}
+ #tab-messages .chat-main{min-height:calc(100dvh - 155px)!important}
+ #tab-messages .chatbox{height:calc(100dvh - 245px)!important;min-height:200px!important}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="topin"><button class="top-action" title="Home" onclick="showTab('home')">◈</button><div class="brand">RMGV</div><div class="row" style="flex:0;align-items:center"><span id="who" class="muted small"></span><button class="top-action" title="Notifications" onclick="showTab('notifications')">♡ <span id="notificationBadge" class="pill hidden">0</span></button><button class="top-action" title="More features" onclick="showMoreMenu()">⋯</button><button id="logout" class="ghost hidden" onclick="logout()">Log out</button></div></div></header>
@@ -303,7 +353,7 @@ input::placeholder,textarea::placeholder,.field::placeholder{color:#555!importan
 
  <section id="tab-videos" class="section"><div class="panel"><h2>Videos</h2><p class="muted small">Upload longer videos.</p><input id="videoFile" class="file-input" type="file" accept="video/*"><label class="file-plus" for="videoFile" title="Add video">＋</label><input id="videoCaption" class="field hidden" aria-hidden="true" tabindex="-1" value=""><button onclick="uploadMedia('videos','videoFile','videoCaption')">Upload video</button></div><div id="videoFeed"></div></section>
 
- <section id="tab-messages" class="section"><div class="panel chat-shell"><div class="chat-page-title"><div><span class="chat-eyebrow">RMGV CONNECT</span><h2>Messages</h2><p class="muted small">Your conversations, all in one place</p></div><button class="chat-new-btn" onclick="$('chatSearch').focus()">＋ New chat</button></div><div class="chat-layout"><aside class="chat-sidebar"><div class="chat-sidebar-title"><strong>Inbox</strong><span class="pill">Private</span></div><div class="chat-tabs"><button class="active" type="button">Chats</button><button type="button" onclick="showTab('profile');showFollowRequests()">Requests</button><button type="button" onclick="showTab('community')">Groups</button></div><div class="chat-search-wrap"><span>⌕</span><input id="chatSearch" class="field" placeholder="Find member by phone number"></div><button class="chat-find-btn" onclick="findChatUser()">Find member</button><div id="chatSearchResult" class="muted small chat-search-result"></div><div id="chatInbox" class="chat-inbox"><div class="chat-empty-list"><div class="chat-empty-icon">✉</div><strong>Your inbox is empty</strong><p>Find a RMGV member to start a conversation.</p></div></div></aside><div class="chat-main"><div class="chat-conversation-head"><div class="posthead"><img id="chatHeaderAvatar" class="avatar" alt=""><div><strong id="chatTitle">Choose a conversation</strong><div class="chat-online-note"><span class="chat-dot"></span> RMGV messages</div></div></div><div class="chat-head-actions"><button class="ghost" title="Voice call" onclick="startCall('voice')">☎</button><button class="ghost" title="Video call" onclick="startCall('video')">▣</button></div></div><div id="chatMessages" class="chatbox"><div class="chat-welcome"><div class="chat-welcome-icon">♡</div><strong>Your messages belong here</strong><p class="muted small">Select a member or start a new chat to say hello.</p></div></div><div class="chat-compose"><input id="chatFile" class="file-input" type="file" accept="image/*,video/*"><label class="file-plus" for="chatFile" title="Attach media">＋</label><input id="chatText" class="field" placeholder="Write a message..."><button class="chat-send-btn" onclick="sendMessage()" aria-label="Send message">➤</button></div><button class="chat-attachment-btn" onclick="sendChatMedia()">＋ Attach photo or video</button><p id="callStatus" class="muted small chat-call-note">Voice/video calling is not enabled yet.</p></div></div></div></section>
+ <section id="tab-messages" class="section"><div class="panel chat-shell"><div class="chat-page-title"><div><span class="chat-eyebrow">RMGV CONNECT</span><h2>Messages</h2><p class="muted small">Your conversations, all in one place</p></div><button class="chat-new-btn" onclick="$('chatSearch').focus()">＋ New chat</button></div><div class="chat-layout"><aside class="chat-sidebar"><div class="chat-sidebar-title"><strong>Inbox</strong><span class="pill">Private</span></div><div class="chat-tabs"><button class="active" type="button">Chats</button><button type="button" onclick="showTab('profile');showFollowRequests()">Requests</button><button type="button" onclick="showTab('community')">Groups</button></div><div class="chat-search-wrap"><span>⌕</span><input id="chatSearch" class="field" placeholder="Find member by phone number"></div><button class="chat-find-btn" onclick="findChatUser()">Find member</button><div id="chatSearchResult" class="muted small chat-search-result"></div><div id="chatInbox" class="chat-inbox"><div class="chat-empty-list"><div class="chat-empty-icon">✉</div><strong>Your inbox is empty</strong><p>Find a RMGV member to start a conversation.</p></div></div></aside><div class="chat-main"><div class="chat-conversation-head"><div class="chat-conversation-person"><button type="button" class="chat-back-btn" onclick="closeChatScreen()" aria-label="Back to messages">‹</button><div class="posthead"><img id="chatHeaderAvatar" class="avatar" alt=""><div><strong id="chatTitle">Choose a conversation</strong><div class="chat-online-note">RMGV messages</div></div></div></div><div class="chat-head-actions"><button class="ghost" title="Voice call" onclick="startCall('voice')">☎</button><button class="ghost" title="Video call" onclick="startCall('video')">▣</button></div></div><div id="chatMessages" class="chatbox"><div class="chat-welcome"><div class="chat-welcome-icon">♡</div><strong>Your messages belong here</strong><p class="muted small">Select a member or start a new chat to say hello.</p></div></div><div class="chat-compose"><input id="chatFile" class="file-input" type="file" accept="image/*,video/*"><label class="file-plus" for="chatFile" title="Attach media">＋</label><input id="chatText" class="field" placeholder="Write a message..."><button class="chat-send-btn" onclick="sendMessage()" aria-label="Send message">➤</button></div><button class="chat-attachment-btn" onclick="sendChatMedia()">＋ Attach photo or video</button><p id="callStatus" class="muted small chat-call-note">Voice/video calling is not enabled yet.</p></div></div></div></section>
 
  <section id="tab-business" class="section"><div class="panel"><h2>Business ideas</h2><textarea id="ideaText" class="field" rows="3" placeholder="Share a useful business idea"></textarea><button onclick="createIdea()">Share idea</button></div><div id="ideaFeed"></div></section>
 
@@ -375,7 +425,7 @@ function listenNotifications(){
 }
 async function markAllNotificationsRead(){if(!me)return;try{const ref=db.collection("users").doc(me.uid).collection("notifications");const snap=await ref.where("read","==",false).limit(400).get();const batch=db.batch();snap.forEach(d=>batch.update(d.ref,{read:true}));await batch.commit()}catch(e){alert("Could not mark notifications read: "+e.message)}}
 function showMoreMenu(){$("moreMenu").classList.toggle("hidden")}function hideMoreMenu(){$("moreMenu").classList.add("hidden")}function openAuth(){hideMoreMenu();$("authView").classList.remove("hidden");$("appView").classList.add("hidden")}
-function showTab(tab){hideMoreMenu();if(me&&["home","reels","videos","business"].includes(tab)&&Date.now()-lastFeedLoad>30000)refreshFeeds();const target=$("tab-"+tab);if(!target){console.warn("Unknown tab",tab);return}document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));target.classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="saved"&&me)loadSaved().catch(e=>msg("savedFeed","Saved posts error: "+e.message))}
+function showTab(tab){hideMoreMenu();if(tab==="messages")$("tab-messages")?.querySelector(".chat-shell")?.classList.remove("chat-open");if(me&&["home","reels","videos","business"].includes(tab)&&Date.now()-lastFeedLoad>30000)refreshFeeds();const target=$("tab-"+tab);if(!target){console.warn("Unknown tab",tab);return}document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));target.classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="saved"&&me)loadSaved().catch(e=>msg("savedFeed","Saved posts error: "+e.message))}
 function normalizedPhone(){let p=$("authPhone").value.trim().replace(/[\s()-]/g,"");if(/^\d{10}$/.test(p))p="+91"+p;if(!/^\+[1-9]\d{7,14}$/.test(p))throw new Error("Enter a valid phone number with country code, e.g. +919876543210.");return p}
 function resetRecaptcha(){try{if(recaptchaVerifier){recaptchaVerifier.clear();recaptchaVerifier=null}}catch(e){console.warn("reCAPTCHA reset",e)}$("recaptcha-container").innerHTML="";recaptchaVerifier=new firebase.auth.RecaptchaVerifier("recaptcha-container",{size:"normal",callback:()=>msg("authMsg","reCAPTCHA verified. You can request the OTP."),"expired-callback":()=>msg("authMsg","reCAPTCHA expired. Please verify it again.")});return recaptchaVerifier.render()}
 async function sendOTP(){const btn=$("sendOtpBtn");btn.disabled=true;try{const phone=normalizedPhone();if(!recaptchaVerifier)await resetRecaptcha();confirmationResult=await auth.signInWithPhoneNumber(phone,recaptchaVerifier);$("otpArea").classList.remove("hidden");msg("authMsg","OTP sent to "+phone+". Enter the 6-digit code.");$("authOtp").focus()}catch(e){msg("authMsg","OTP send failed: "+(e.code||e.message));try{if(recaptchaVerifier){recaptchaVerifier.clear();recaptchaVerifier=null}await resetRecaptcha()}catch(x){console.warn(x)}}finally{btn.disabled=false}}
@@ -669,7 +719,7 @@ async function writeChatIndex(chatId,otherUid,otherName,otherPhoto){
 }
 async function openChatConversation(chatId,targetUid,targetName,targetPhoto){
  if(!me||!chatId||!targetUid)return;
- activeChatId=chatId;activeChatUser=targetUid;activeChatName=targetName||"RMGV Member";activeChatPhoto=targetPhoto||"";
+ activeChatId=chatId;activeChatUser=targetUid;activeChatName=targetName||"RMGV Member";activeChatPhoto=targetPhoto||"";$("tab-messages")?.querySelector(".chat-shell")?.classList.add("chat-open");
  $("chatTitle").textContent=activeChatName;setAvatar($("chatHeaderAvatar"),activeChatPhoto);
  $("chatMessages").innerHTML='<div class="chat-welcome"><div class="chat-welcome-icon">♡</div><strong>Loading conversation…</strong></div>';
  if(chatUnsub){chatUnsub();chatUnsub=null}
@@ -682,6 +732,7 @@ async function openChatConversation(chatId,targetUid,targetName,targetPhoto){
  },err=>msg("chatSearchResult","Chat unavailable: "+err.message));
  listenChatInbox();
 }
+function closeChatScreen(){const shell=$("tab-messages")?.querySelector(".chat-shell");if(shell)shell.classList.remove("chat-open");}
 async function openChatFromInbox(chatId,data){try{showTab("messages");await openChatConversation(chatId,data.otherUid,data.otherName,data.otherPhoto)}catch(e){msg("chatSearchResult","Could not open chat: "+e.message)}}
 async function findChatUser(){if(!me){openAuth();return}try{const phone=$("chatSearch").value.trim().replace(/[\s()-]/g,"");const u=await lookupMemberByPhone(phone);const targetUid=u.uid;if(targetUid===me.uid)throw Error("That is your own account.");if(blockedUids.has(targetUid))throw Error("You blocked this member. Unblock first in Settings.");msg("chatSearchResult","Found: "+(u.name||"RMGV Member"));const chatId=makeChatId(me.uid,targetUid);await openChatConversation(chatId,targetUid,u.name||"RMGV Member",u.photo||"")}catch(e){msg("chatSearchResult",e.message)}}
 async function sendMessage(){if(!me){openAuth();return}const text=$("chatText").value.trim();if(!activeChatId||!text)return;try{const chatRef=db.collection("chats").doc(activeChatId).collection("messages").doc();const batch=db.batch();const ts=stamp();batch.set(chatRef,{uid:me.uid,to:activeChatUser,text,createdAt:ts});const mine=db.collection("users").doc(me.uid).collection("chats").doc(activeChatId);const theirs=db.collection("users").doc(activeChatUser).collection("chats").doc(activeChatId);batch.set(mine,{chatId:activeChatId,otherUid:activeChatUser,otherName:activeChatName,otherPhoto:activeChatPhoto,lastMessage:chatPreviewText(text,""),lastAt:ts,updatedAt:ts},{merge:true});batch.set(theirs,{chatId:activeChatId,otherUid:me.uid,otherName:profile.name||me.displayName||"RMGV Member",otherPhoto:profile.photo||"",lastMessage:chatPreviewText(text,""),lastAt:ts,updatedAt:ts},{merge:true});await batch.commit();createNotification(activeChatUser,"message","sent you a message").catch(e=>console.warn("Message notification",e));$("chatText").value=""}catch(e){alert("Message failed: "+e.message)}}
