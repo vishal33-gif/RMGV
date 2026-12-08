@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f5ff">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="RMGV — Connect Beyond. Share, discover and connect.">
 <link rel="manifest" href="manifest.json">
 <title>RMGV — Connect Beyond</title>
@@ -26,6 +26,69 @@
 
 
 .chat-inbox{margin-top:10px}.chat-inbox-row{width:100%;display:flex;align-items:center;gap:10px;padding:11px 7px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--text);box-shadow:none;text-align:left}.chat-inbox-row:active,.chat-inbox-row.active{background:#f5f0fd}.chat-inbox-row .avatar{flex:0 0 42px}.chat-inbox-copy{min-width:0;flex:1}.chat-inbox-copy strong,.chat-inbox-copy span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat-inbox-copy span{font-size:12px;color:var(--muted);margin-top:3px}.chat-inbox-time{font-size:10px;color:var(--muted);white-space:nowrap}
+/* RMGV Instagram-inspired light interface refresh */
+:root{--bg:#faf9fc;--panel:#fff;--panel2:#f5f0fc;--line:#eeeaf3;--text:#262331;--muted:#827d8d;--purple:#7952c6;--purple2:#c9b7ed;--shadow:0 2px 12px rgba(35,24,55,.045)}
+body{background:#faf9fc;color:#262331;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.top{background:rgba(255,255,255,.96);border-bottom:1px solid #eeeaf3}
+.topin{max-width:760px;min-height:58px;padding:8px 14px}
+.brand{font-family:system-ui,sans-serif;font-size:28px;font-weight:850;letter-spacing:-1.4px;color:#302b3b}
+.top-action{color:#302b3b;font-size:25px}
+.wrap{max-width:760px;padding:10px 12px 100px}
+#tab-home .notice{display:none}
+#tab-home>.grid{display:block;max-width:620px;margin:auto}
+#tab-home>.grid>aside{display:none}
+#tab-home .panel{border-radius:4px;box-shadow:none;border:0;border-bottom:1px solid #eeeaf3;margin:0;padding:15px 4px;background:transparent}
+#tab-home .panel h3{font-size:15px;font-weight:750;margin:0 0 12px;color:#302b3b}
+#tab-home .storyrow{gap:15px;padding:12px 3px 17px}
+#tab-home .story{min-width:68px;color:#4b4655;font-size:11px}
+#tab-home .story img{width:64px;height:64px;border:2px solid #b98be8;outline:2px solid #f1e8fa;outline-offset:2px;padding:2px}
+#tab-home .file-plus{width:36px;height:36px;border-radius:50%;background:#f1eafa;border:1px solid #e6daf5}
+#tab-home #feed{max-width:620px;margin:auto}
+#feed>.panel{padding:13px 0 16px;margin:0;border:0;border-bottom:1px solid #eae6ef;border-radius:0;box-shadow:none;background:transparent}
+#feed .posthead{padding:0 4px 10px}
+#feed .posthead .avatar{width:38px;height:38px;border:2px solid #d9c6f1}
+#feed .post-text{padding:0 4px;line-height:1.5;margin:7px 0 11px}
+#feed .media{display:block;width:100%;max-height:680px;object-fit:cover;border-radius:3px;background:#f2eff6}
+#feed .icon-actions{padding:0 4px;gap:18px;margin-top:10px}
+#feed .icon-actions .icon-action{font-size:25px;color:#393443}
+#feed .icon-actions .extra-action{margin-left:auto}
+#feed .like-count{padding:0 4px;margin-top:4px;color:#403b49;font-weight:650}
+#tab-reels,#tab-videos,#tab-business,#tab-search,#tab-saved,#tab-notifications,#tab-settings,#tab-community,#tab-profile{max-width:620px;margin:0 auto}
+#tab-reels>.panel,#tab-videos>.panel,#tab-business>.panel,#tab-search>.panel,#tab-saved>.panel,#tab-notifications>.panel,#tab-settings>.panel,#tab-community>.panel{border-radius:14px;box-shadow:none;border:1px solid #eeeaf3}
+.reel-card{max-width:500px}
+.reel-card .media{border-radius:10px;max-height:76vh}
+.profile-hero{border:0!important;box-shadow:none!important;background:transparent!important;padding:20px 8px!important}
+.profile-hero .avatar{width:94px;height:94px;border:3px solid #d8c4f0}
+.profile-stats{gap:38px}
+.profile-stats strong{font-size:19px}
+#tab-profile>.panel:not(.profile-hero){border-radius:14px;box-shadow:none;border:1px solid #eeeaf3}
+.nav{background:rgba(255,255,255,.98);border-top:1px solid #eeeaf3;justify-content:space-around;padding-top:5px}
+.nav button{color:#777180;min-width:54px}
+.nav button.active{background:transparent;color:#292432}
+.nav button.active svg{stroke-width:2.5}
+.nav-label{font-size:9px}
+.panel{box-shadow:none}
+.field{background:#faf9fc;border-color:#e9e5ee;border-radius:11px;color:#292432}
+button{border-radius:11px}
+.ghost,.actions button{background:#f5f1fa;border-color:#ebe5f2;color:#66527f;box-shadow:none}
+#moreMenu{border-radius:16px!important;padding:12px!important}
+.chat-shell{background:#fff;border:1px solid #eeeaf3;border-radius:16px;box-shadow:none}
+.chat-sidebar,.chat-main{border-color:#eeeaf3;box-shadow:none}
+.chatbox{background:#fcfbfe;border-color:#eeeaf3}
+.bubble{background:#f2edf9;color:#332d3c}
+.bubble.mine{background:#e7dcf5;color:#30283c}
+@media(max-width:760px){
+ .wrap{padding:8px 10px 92px}
+ .topin{min-height:54px}
+ #tab-home>.grid{margin:0}
+ #tab-home .panel{padding:13px 2px}
+ #feed>.panel{padding-top:12px;padding-bottom:14px}
+ #feed .media{max-height:68vh;object-fit:cover}
+ .nav button{min-width:48px;min-height:46px}
+ .nav-label{font-size:9px}
+ .chat-shell{border-radius:12px}
+}
+
 </style>
 </head>
 <body>
@@ -84,7 +147,7 @@
 
  <section id="tab-videos" class="section"><div class="panel"><h2>Videos</h2><p class="muted small">Upload longer videos.</p><input id="videoFile" class="file-input" type="file" accept="video/*"><label class="file-plus" for="videoFile" title="Add video">＋</label><input id="videoCaption" class="field hidden" aria-hidden="true" tabindex="-1" value=""><button onclick="uploadMedia('videos','videoFile','videoCaption')">Upload video</button></div><div id="videoFeed"></div></section>
 
- <section id="tab-messages" class="section"><div class="panel chat-shell"><div class="chat-page-title"><div><span class="chat-eyebrow">RMGV CONNECT</span><h2>Messages</h2><p class="muted small">Your conversations, all in one place</p></div><button class="chat-new-btn" onclick="$('chatSearch').focus()">＋ New chat</button></div><div class="chat-layout"><aside class="chat-sidebar"><div class="chat-sidebar-title"><strong>Inbox</strong><span class="pill">Private</span></div><div class="chat-tabs"><button class="active" type="button">Chats</button><button type="button" onclick="showTab('profile');showFollowRequests()">Requests</button><button type="button" onclick="showTab('community')">Groups</button></div><div class="chat-search-wrap"><span>⌕</span><input id="chatSearch" class="field" placeholder="Find member by phone number"></div><button class="chat-find-btn" onclick="findChatUser()">Find member</button><div id="chatSearchResult" class="muted small chat-search-result"></div><div id="chatInbox" class="chat-inbox"><div class="chat-empty-list"><div class="chat-empty-icon">✉</div><strong>Your inbox is empty</strong><p>Find a RMGV member to start a conversation.</p></div></div></aside><div class="chat-main"><div class="chat-conversation-head"><div class="posthead"><img id="chatHeaderAvatar" class="avatar" alt=""><div><strong id="chatTitle">Choose a conversation</strong><div class="chat-online-note"><span class="chat-dot"></span> RMGV messages</div></div></div><div class="chat-head-actions"><button class="ghost" title="Voice call" onclick="startCall('voice')">☎</button><button class="ghost" title="Video call" onclick="startCall('video')">▣</button></div></div><div id="chatMessages" class="chatbox"><div class="chat-welcome"><div class="chat-welcome-icon">♡</div><strong>Your messages belong here</strong><p class="muted small">Select a member or start a new chat to say hello.</p></div></div><div class="chat-compose"><input id="chatFile" class="file-input" type="file" accept="image/*,video/*"><label class="file-plus" for="chatFile" title="Attach media">＋</label><input id="chatText" class="field" placeholder="Write a message..."><button class="chat-send-btn" onclick="sendMessage()" aria-label="Send message">➤</button></div><button class="chat-attachment-btn" onclick="sendChatMedia()">＋ Attach photo or video</button><p id="callStatus" class="muted small chat-call-note">Voice/video calls need microphone/camera permission and an active internet connection.</p></div></div></div></section>
+ <section id="tab-messages" class="section"><div class="panel chat-shell"><div class="chat-page-title"><div><span class="chat-eyebrow">RMGV CONNECT</span><h2>Messages</h2><p class="muted small">Your conversations, all in one place</p></div><button class="chat-new-btn" onclick="$('chatSearch').focus()">＋ New chat</button></div><div class="chat-layout"><aside class="chat-sidebar"><div class="chat-sidebar-title"><strong>Inbox</strong><span class="pill">Private</span></div><div class="chat-tabs"><button class="active" type="button">Chats</button><button type="button" onclick="showTab('profile');showFollowRequests()">Requests</button><button type="button" onclick="showTab('community')">Groups</button></div><div class="chat-search-wrap"><span>⌕</span><input id="chatSearch" class="field" placeholder="Find member by phone number"></div><button class="chat-find-btn" onclick="findChatUser()">Find member</button><div id="chatSearchResult" class="muted small chat-search-result"></div><div id="chatInbox" class="chat-inbox"><div class="chat-empty-list"><div class="chat-empty-icon">✉</div><strong>Your inbox is empty</strong><p>Find a RMGV member to start a conversation.</p></div></div></aside><div class="chat-main"><div class="chat-conversation-head"><div class="posthead"><img id="chatHeaderAvatar" class="avatar" alt=""><div><strong id="chatTitle">Choose a conversation</strong><div class="chat-online-note"><span class="chat-dot"></span> RMGV messages</div></div></div><div class="chat-head-actions"><button class="ghost" title="Voice call" onclick="startCall('voice')">☎</button><button class="ghost" title="Video call" onclick="startCall('video')">▣</button></div></div><div id="chatMessages" class="chatbox"><div class="chat-welcome"><div class="chat-welcome-icon">♡</div><strong>Your messages belong here</strong><p class="muted small">Select a member or start a new chat to say hello.</p></div></div><div class="chat-compose"><input id="chatFile" class="file-input" type="file" accept="image/*,video/*"><label class="file-plus" for="chatFile" title="Attach media">＋</label><input id="chatText" class="field" placeholder="Write a message..."><button class="chat-send-btn" onclick="sendMessage()" aria-label="Send message">➤</button></div><button class="chat-attachment-btn" onclick="sendChatMedia()">＋ Attach photo or video</button><p id="callStatus" class="muted small chat-call-note">Voice/video calling is not enabled yet.</p></div></div></div></section>
 
  <section id="tab-business" class="section"><div class="panel"><h2>Business ideas</h2><textarea id="ideaText" class="field" rows="3" placeholder="Share a useful business idea"></textarea><button onclick="createIdea()">Share idea</button></div><div id="ideaFeed"></div></section>
 
@@ -123,7 +186,7 @@ const firebaseConfig = {
  appId:"1:552638811378:web:b2bea99a5c054c4b3b946b",
  measurementId:"G-X1F6QE5Z2E"
 };
-const UPLOAD_FUNCTION_URL="https://qggzkveiwrrbgilwxkmx.supabase.co/functions/v1/rmgv-upload";
+const UPLOAD_FUNCTION_URL="https://qggzkveiwrrbgilwxm.supabase.co/functions/v1/rmgv-upload";
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), db=firebase.firestore();
 let me=null, profile={}, activeChatId=null, activeChatUser=null, activeChatName="", activeChatPhoto="", chatUnsub=null, inboxUnsub=null, feedUnsub=null, confirmationResult=null, recaptchaVerifier=null, notificationUnsub=null;
@@ -250,8 +313,6 @@ function startAuthListener(){auth.onAuthStateChanged(async u=>{
  $("authView").classList.toggle("hidden",!!u);
  $("appView").classList.toggle("hidden",!u);
  if(!u){
-  if(rmgvIncomingUnsub){rmgvIncomingUnsub();rmgvIncomingUnsub=null}
-  if(rmgvCall)finishCall(false);
   if(notificationUnsub){notificationUnsub();notificationUnsub=null}
   $("notificationFeed").textContent="Log in to see notifications.";$("notificationBadge").classList.add("hidden");
   profile={};
@@ -263,7 +324,6 @@ function startAuthListener(){auth.onAuthStateChanged(async u=>{
  }
  try{await loadProfile()}catch(e){profile={};$("miniProfile").textContent="Profile error: "+e.message}
  listenNotifications();
- listenIncomingCalls();
  listenChatInbox();
  await loadBlocked();touchLastLogin();refreshFeeds();
 });}
@@ -470,7 +530,7 @@ async function openChatFromInbox(chatId,data){try{showTab("messages");await open
 async function findChatUser(){if(!me){openAuth();return}try{const phone=$("chatSearch").value.trim().replace(/[\s()-]/g,"");const u=await lookupMemberByPhone(phone);const targetUid=u.uid;if(targetUid===me.uid)throw Error("That is your own account.");if(blockedUids.has(targetUid))throw Error("You blocked this member. Unblock first in Settings.");msg("chatSearchResult","Found: "+(u.name||"RMGV Member"));const chatId=makeChatId(me.uid,targetUid);await openChatConversation(chatId,targetUid,u.name||"RMGV Member",u.photo||"")}catch(e){msg("chatSearchResult",e.message)}}
 async function sendMessage(){if(!me){openAuth();return}const text=$("chatText").value.trim();if(!activeChatId||!text)return;try{const chatRef=db.collection("chats").doc(activeChatId).collection("messages").doc();const batch=db.batch();const ts=stamp();batch.set(chatRef,{uid:me.uid,to:activeChatUser,text,createdAt:ts});const mine=db.collection("users").doc(me.uid).collection("chats").doc(activeChatId);const theirs=db.collection("users").doc(activeChatUser).collection("chats").doc(activeChatId);batch.set(mine,{chatId:activeChatId,otherUid:activeChatUser,otherName:activeChatName,otherPhoto:activeChatPhoto,lastMessage:chatPreviewText(text,""),lastAt:ts,updatedAt:ts},{merge:true});batch.set(theirs,{chatId:activeChatId,otherUid:me.uid,otherName:profile.name||me.displayName||"RMGV Member",otherPhoto:profile.photo||"",lastMessage:chatPreviewText(text,""),lastAt:ts,updatedAt:ts},{merge:true});await batch.commit();createNotification(activeChatUser,"message","sent you a message").catch(e=>console.warn("Message notification",e));$("chatText").value=""}catch(e){alert("Message failed: "+e.message)}}
 async function sendChatMedia(){if(!me){openAuth();return}try{if(!activeChatId)throw Error("Find a member first.");const f=$("chatFile").files[0];if(!f)throw Error("Choose a file.");const mediaPath=await uploadToStorage(f,"chat");const chatRef=db.collection("chats").doc(activeChatId).collection("messages").doc();const batch=db.batch();const ts=stamp();batch.set(chatRef,{uid:me.uid,to:activeChatUser,mediaPath,createdAt:ts});const preview="Photo or video";batch.set(db.collection("users").doc(me.uid).collection("chats").doc(activeChatId),{chatId:activeChatId,otherUid:activeChatUser,otherName:activeChatName,otherPhoto:activeChatPhoto,lastMessage:preview,lastAt:ts,updatedAt:ts},{merge:true});batch.set(db.collection("users").doc(activeChatUser).collection("chats").doc(activeChatId),{chatId:activeChatId,otherUid:me.uid,otherName:profile.name||me.displayName||"RMGV Member",otherPhoto:profile.photo||"",lastMessage:preview,lastAt:ts,updatedAt:ts},{merge:true});await batch.commit();createNotification(activeChatUser,"message","sent you a media message").catch(e=>console.warn("Message notification",e));$("chatFile").value=""}catch(e){alert(e.message)}}
-// startCall is implemented by the WebRTC signaling module below.
+function startCall(kind){$("callStatus").textContent="Calling is not enabled yet. Real "+kind+" calls need a WebRTC signaling backend and TURN/STUN credentials; this button does not place a call."}
 async function blockMember(){if(!me){openAuth();msg("settingsMsg","Log in before blocking a member.");return}const phone=$("blockEmail").value.trim().replace(/[\s()-]/g,"");if(!phone){msg("settingsMsg","Enter the member phone number first.");return}try{const member=await lookupMemberByPhone(phone);if(member.uid===me.uid)throw Error("You cannot block your own account.");await db.collection("users").doc(me.uid).collection("blocked").doc(member.uid).set({uid:member.uid,createdAt:stamp()});blockedUids.add(member.uid);await removeOwnInboxRow(member.uid);ownersCache.p=null;contentCache.clear();refreshFeeds();listenChatInbox();msg("settingsMsg","Member blocked. Their posts are now hidden and their chat is hidden from your inbox.")}catch(e){msg("settingsMsg",e.message)}}
 async function blockByUid(uid){if(!me){openAuth();return}if(!uid||uid===me.uid)return;if(confirm("Block this member?")){try{await db.collection("users").doc(me.uid).collection("blocked").doc(uid).set({uid,createdAt:stamp()});blockedUids.add(uid);await removeOwnInboxRow(uid);ownersCache.p=null;contentCache.clear();refreshFeeds();listenChatInbox();alert("Member blocked. Their posts are now hidden and their chat is hidden from your inbox.")}catch(e){alert("Could not block member: "+e.message)}}}
 async function reportMember(){if(!me){openAuth();msg("settingsMsg","Log in before reporting a member.");return}const reportedPhone=$("reportEmail").value.trim(),reason=$("reportReason").value.trim();if(!reportedPhone&&!reason){msg("settingsMsg","Enter a member phone number or a reason.");return}if(!reason){msg("settingsMsg","Please enter a reason for the report.");return}try{await db.collection("reports").add({reporterUid:me.uid,reportedPhone,reason,createdAt:stamp(),status:"new"});msg("settingsMsg","Report submitted.")}catch(e){msg("settingsMsg",e.message)}}
@@ -562,36 +622,6 @@ startAuthListener();
 
 // Single-file deployment: no external service worker file is required.
 
-
-</script>
-<div id="rmgvCallOverlay" class="rmgv-call-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rmgvCallTitle">
- <div class="rmgv-call-card">
-  <div class="rmgv-call-mark">R</div><h2 id="rmgvCallTitle">RMGV Call</h2><p id="rmgvCallPeer" class="muted">Connecting…</p>
-  <p id="rmgvCallState" class="rmgv-call-state" aria-live="polite">Connecting…</p>
-  <video id="rmgvRemoteVideo" autoplay playsinline></video><video id="rmgvLocalVideo" autoplay muted playsinline></video>
-  <audio id="rmgvRemoteAudio" autoplay></audio>
-  <div id="rmgvIncomingActions" class="rmgv-call-actions hidden"><button id="rmgvAcceptCall">Accept</button><button id="rmgvRejectCall" class="danger">Reject</button></div>
-  <div id="rmgvActiveActions" class="rmgv-call-actions hidden"><button id="rmgvMuteCall" class="ghost">Mute</button><button id="rmgvCameraCall" class="ghost">Camera off</button><button id="rmgvEndCall" class="danger">End call</button></div>
- </div>
-</div>
-<style>
-.rmgv-call-overlay{position:fixed;inset:0;z-index:1000;background:#211832b8;display:grid;place-items:center;padding:18px}.rmgv-call-overlay.hidden{display:none!important}.rmgv-call-card{width:min(100%,430px);background:#fff;border:1px solid #eee6fa;border-radius:25px;padding:24px;text-align:center;box-shadow:0 20px 70px #1b102d55}.rmgv-call-mark{width:58px;height:58px;border-radius:20px;background:#eee7fc;color:#7552bd;font-size:28px;font-weight:900;display:grid;place-items:center;margin:auto}.rmgv-call-card h2{margin:12px 0 3px}.rmgv-call-state{font-size:13px;color:#7552bd;min-height:20px}.rmgv-call-card video{display:none;width:100%;max-height:280px;object-fit:cover;border-radius:15px;background:#211832;margin:8px 0}.rmgv-call-card video.active{display:block}.rmgv-call-card #rmgvLocalVideo{max-height:110px;width:130px;margin-left:auto}.rmgv-call-actions{display:flex;gap:9px;justify-content:center;margin-top:15px}.rmgv-call-actions button{flex:1}.rmgv-call-actions.hidden{display:none!important}
-</style>
-<script>
-// WebRTC calling: Firestore is used only for authenticated call signaling.
-let rmgvCall=null, rmgvCallUnsub=null, rmgvIncomingUnsub=null, rmgvCandidateUnsub=null, rmgvCallTimer=null;
-const RMGV_ICE_SERVERS=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
-function callUi(state,peer){$('rmgvCallOverlay').classList.remove('hidden');$('rmgvCallPeer').textContent=peer||'RMGV member';$('rmgvCallState').textContent=state||''}
-function callHide(){ $('rmgvCallOverlay').classList.add('hidden'); $('rmgvRemoteVideo').classList.remove('active');$('rmgvLocalVideo').classList.remove('active');$('rmgvRemoteVideo').srcObject=null;$('rmgvLocalVideo').srcObject=null;$('rmgvRemoteAudio').srcObject=null;$('rmgvIncomingActions').classList.add('hidden');$('rmgvActiveActions').classList.add('hidden') }
-function callListenCandidates(callId,remoteUid,pc){if(rmgvCandidateUnsub)rmgvCandidateUnsub();rmgvCandidateUnsub=db.collection('calls').doc(callId).collection('candidates').where('uid','==',remoteUid).onSnapshot(s=>s.docChanges().forEach(async ch=>{if(ch.type!=='added')return;try{const c=ch.doc.data();if(c.candidate)await pc.addIceCandidate(new RTCIceCandidate(c.candidate))}catch(e){console.warn('ICE candidate',e)}}),e=>callUi('Signaling error: '+e.message,rmgvCall?.peerName))}
-async function callGetMedia(kind){if(!navigator.mediaDevices?.getUserMedia)throw Error('This browser does not support microphone/camera. Open RMGV over HTTPS.');return navigator.mediaDevices.getUserMedia({audio:true,video:kind==='video'?{facingMode:'user'}:false})}
-function callSetupPeer(callId,remoteUid,kind){const pc=new RTCPeerConnection({iceServers:RMGV_ICE_SERVERS});rmgvCall.pc=pc;rmgvCall.remoteUid=remoteUid;rmgvCall.kind=kind;rmgvCall.localCandidates=[];pc.onicecandidate=e=>{if(e.candidate&&rmgvCall?.id===callId)db.collection('calls').doc(callId).collection('candidates').add({uid:me.uid,candidate:e.candidate.toJSON(),createdAt:stamp()}).catch(err=>callUi('Could not send call signal: '+err.message,rmgvCall?.peerName))};pc.ontrack=e=>{const stream=e.streams[0]||new MediaStream([e.track]);if(kind==='video'){$('rmgvRemoteVideo').srcObject=stream;$('rmgvRemoteVideo').classList.add('active');$('rmgvRemoteVideo').play().catch(()=>{})}else{$('rmgvRemoteAudio').srcObject=stream;$('rmgvRemoteAudio').play().catch(()=>{})}};pc.onconnectionstatechange=()=>{if(!rmgvCall||rmgvCall.id!==callId)return;if(pc.connectionState==='connected')$('rmgvCallState').textContent='Connected';if(['failed','disconnected'].includes(pc.connectionState))$('rmgvCallState').textContent='Connection interrupted. Check network/TURN settings.';if(pc.connectionState==='closed')callUi('Call ended',rmgvCall.peerName)};callListenCandidates(callId,remoteUid,pc);return pc}
-async function startCall(kind){if(!me){openAuth();return}if(!activeChatUser){$('callStatus').textContent='Open a member conversation before calling.';return}if(rmgvCall){$('callStatus').textContent='A call is already active.';return}if(blockedUids.has(activeChatUser)){alert('Unblock this member before calling.');return}try{const stream=await callGetMedia(kind);const ref=db.collection('calls').doc();rmgvCall={id:ref.id,peerUid:activeChatUser,peerName:activeChatName,kind,stream,initiator:true};const pc=callSetupPeer(ref.id,activeChatUser,kind);stream.getTracks().forEach(t=>pc.addTrack(t,stream));if(kind==='video'){$('rmgvLocalVideo').srcObject=stream;$('rmgvLocalVideo').classList.add('active')}await ref.set({callerUid:me.uid,calleeUid:activeChatUser,callerName:profile.name||me.displayName||'RMGV member',calleeName:activeChatName,kind,status:'ringing',createdAt:stamp(),updatedAt:stamp()});const offer=await pc.createOffer();await pc.setLocalDescription(offer);await ref.update({offer:{type:offer.type,sdp:offer.sdp},updatedAt:stamp()});callUi('Calling…',activeChatName);$('rmgvActiveActions').classList.remove('hidden');rmgvCallUnsub=ref.onSnapshot(s=>{if(!s.exists)return;const d=s.data();if(d.status==='answered'&&d.answer&&!pc.currentRemoteDescription)pc.setRemoteDescription(new RTCSessionDescription(d.answer)).catch(e=>callUi(e.message,activeChatName));if(['rejected','ended','missed'].includes(d.status)){callUi(d.status==='rejected'?'Call declined':d.status==='missed'?'No answer':'Call ended',activeChatName);setTimeout(()=>finishCall(false),1200)}});rmgvCallTimer=setTimeout(()=>{if(rmgvCall?.id===ref.id){ref.update({status:'missed',updatedAt:stamp()}).catch(()=>{});finishCall(false)}},45000)}catch(e){await finishCall(true);$('callStatus').textContent='Call could not start: '+e.message;alert('Call could not start: '+e.message)}}
-function listenIncomingCalls(){if(rmgvIncomingUnsub){rmgvIncomingUnsub();rmgvIncomingUnsub=null}if(!me)return;rmgvIncomingUnsub=db.collection('calls').where('calleeUid','==',me.uid).where('status','==','ringing').onSnapshot(s=>s.docChanges().forEach(ch=>{if(!['added','modified'].includes(ch.type)||rmgvCall)return;const d=ch.doc.data();if(!d.offer)return;if(d.createdAt?.toDate&&Date.now()-d.createdAt.toDate().getTime()>60000){ch.doc.ref.update({status:'missed',updatedAt:stamp()}).catch(()=>{});return;}rmgvCall={id:ch.doc.id,peerUid:d.callerUid,peerName:d.callerName||'RMGV member',kind:d.kind||'voice',initiator:false};callUi('Incoming '+(d.kind==='video'?'video':'voice')+' call',rmgvCall.peerName);$('rmgvIncomingActions').classList.remove('hidden');rmgvCallUnsub=ch.doc.ref.onSnapshot(x=>{if(x.exists&&['ended','rejected','missed'].includes(x.data().status)){callUi('Call ended',rmgvCall?.peerName);setTimeout(()=>finishCall(false),900)}})}),e=>console.warn('Incoming calls listener',e.message))}
-async function acceptCall(){if(!rmgvCall||rmgvCall.initiator)return;const c=rmgvCall,ref=db.collection('calls').doc(c.id);try{const snap=await ref.get();if(!snap.exists||snap.data().status!=='ringing')throw Error('This call is no longer available.');const d=snap.data();const stream=await callGetMedia(c.kind);c.stream=stream;const pc=callSetupPeer(c.id,c.peerUid,c.kind);stream.getTracks().forEach(t=>pc.addTrack(t,stream));if(c.kind==='video'){$('rmgvLocalVideo').srcObject=stream;$('rmgvLocalVideo').classList.add('active')}await pc.setRemoteDescription(new RTCSessionDescription(d.offer));const answer=await pc.createAnswer();await pc.setLocalDescription(answer);await ref.update({answer:{type:answer.type,sdp:answer.sdp},status:'answered',answeredAt:stamp(),updatedAt:stamp()});$('rmgvIncomingActions').classList.add('hidden');$('rmgvActiveActions').classList.remove('hidden');callUi('Connecting…',c.peerName)}catch(e){callUi('Could not accept: '+e.message,c.peerName);setTimeout(()=>finishCall(true),1500)}}
-async function rejectCall(){if(!rmgvCall)return;await db.collection('calls').doc(rmgvCall.id).update({status:'rejected',endedAt:stamp(),updatedAt:stamp()}).catch(()=>{});await finishCall(false)}
-async function finishCall(updateRemote=true){const c=rmgvCall;rmgvCall=null;if(rmgvCallTimer)clearTimeout(rmgvCallTimer);rmgvCallTimer=null;if(rmgvCallUnsub){rmgvCallUnsub();rmgvCallUnsub=null}if(rmgvCandidateUnsub){rmgvCandidateUnsub();rmgvCandidateUnsub=null}if(c){try{if(updateRemote)await db.collection('calls').doc(c.id).update({status:'ended',endedAt:stamp(),updatedAt:stamp()})}catch(e){console.warn('End call signal',e.message)}try{c.pc?.close();c.stream?.getTracks().forEach(t=>t.stop())}catch(e){}}callHide()}
-$('rmgvAcceptCall').onclick=acceptCall;$('rmgvRejectCall').onclick=rejectCall;$('rmgvEndCall').onclick=()=>finishCall(true);$('rmgvMuteCall').onclick=()=>{const t=rmgvCall?.stream?.getAudioTracks()[0];if(t){t.enabled=!t.enabled;$('rmgvMuteCall').textContent=t.enabled?'Mute':'Unmute'}};$('rmgvCameraCall').onclick=()=>{const t=rmgvCall?.stream?.getVideoTracks()[0];if(t){t.enabled=!t.enabled;$('rmgvCameraCall').textContent=t.enabled?'Camera off':'Camera on'}};
 </script>
 </body>
 </html>
