@@ -393,6 +393,9 @@ body{background:#fbfaff!important}
  #myProfilePosts.profile-post-grid{gap:2px!important}
 }
 
+
+.doubletap-heart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.35);font-size:104px;line-height:1;color:#ff3f78;text-shadow:0 4px 18px #0003;pointer-events:none;z-index:8;animation:rmgvHeartPop .78s ease-out forwards}
+@keyframes rmgvHeartPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}65%{opacity:1;transform:translate(-50%,-50%) scale(.95)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
 </style>
 <style>
 /* Instagram-style direct messages: inbox list first, then focused conversation */
@@ -553,7 +556,7 @@ body{background:#fbfaff!important}
  <section id="tab-profile" class="section">
   <div class="profile-page-head"><div class="profile-top-row"><img id="profilePhotoPreview" class="avatar profile-main-avatar" alt="Profile photo"><div class="profile-stats"><button type="button" class="profile-stat" aria-label="Posts"><strong id="myPostsCount">0</strong><span>Posts</span></button><button type="button" class="profile-stat" onclick="showFollowList('followers',me.uid,'Followers')"><strong id="myFollowersCount">0</strong><span>Followers</span></button><button type="button" class="profile-stat" onclick="showFollowList('following',me.uid,'Following')"><strong id="myFollowingCount">0</strong><span>Following</span></button></div></div>
    <div class="profile-identity"><h2 id="profileDisplayName">My profile</h2><p id="profileHandle" class="profile-handle">RMGV member</p><p id="profileBioDisplay" class="profile-bio">Add a short bio to tell people about yourself.</p></div>
-   <div class="profile-buttons"><button class="ghost" onclick="showTab('messages')">Messages</button><button onclick="toggleProfileEditor()">Edit profile</button><button class="ghost profile-more-btn" onclick="showMoreMenu()" aria-label="More profile options">⋯</button></div>
+   <div class="profile-buttons"><button class="ghost" onclick="shareProfile()">Share Profile</button><button onclick="toggleProfileEditor()">Edit profile</button><button class="ghost profile-more-btn" onclick="showMoreMenu()" aria-label="More profile options">⋯</button></div>
    <button class="ghost profile-follow-requests" onclick="showFollowRequests()">Follow requests <span id="followRequestBadge" class="pill hidden">0</span></button>
   </div>
   <div id="profileEditor" class="panel profile-editor hidden"><div class="profile-editor-title"><h3>Edit profile</h3><button class="ghost" onclick="toggleProfileEditor()" aria-label="Close edit profile">✕</button></div><div id="followRequestsList" class="muted small"></div><input id="profilePhoto" class="file-input" type="file" accept="image/*"><label class="file-plus" for="profilePhoto" title="Choose profile photo">＋</label><span class="muted small">Change profile photo</span><input id="profileName" class="field" placeholder="Display name"><textarea id="profileBio" class="field" placeholder="Bio"></textarea><select id="profilePrivacy" class="field"><option value="public">Public account</option><option value="private">Private account</option></select><button onclick="saveProfile()">Save profile</button><p id="profileMsg" class="muted small"></p></div>
@@ -975,6 +978,20 @@ function postCard(id,x,col="posts"){const d=document.createElement("article");d.
  const on=(a,f)=>{d.querySelector(`[data-act="${a}"]`).onclick=f};
  on("like",()=>toggleLike(col,id,d));on("comment",()=>toggleComments(col,id,d));on("share",()=>shareItem(id));on("save",()=>saveItem(col,id));on("report",()=>reportPost(col,id));const dl=d.querySelector('[data-act="delete"]'),bk=d.querySelector('[data-act="block"]');if(dl)dl.onclick=()=>deletePostItem(col,id,d);if(bk)bk.onclick=()=>blockByUid(x.uid);
  const st=itemStats.get(col+"/"+id);if(st)paintLike(d,st);else loadItemStats(col,id).then(s=>paintLike(d,s)).catch(()=>{});
+ 
+ // Instagram-style double-tap like on post photos (only likes; never unlikes).
+ let lastMediaTap=0;
+ const likeFromMedia=async(ev)=>{
+  const media=ev.target.closest('img.media');
+  if(!media||!d.contains(media))return;
+  const now=Date.now();
+  if(now-lastMediaTap<360){
+   ev.preventDefault();ev.stopPropagation();lastMediaTap=0;
+   try{const st=itemStats.get(col+"/"+id)||await loadItemStats(col,id);if(!st.liked){const burst=document.createElement('div');burst.className='doubletap-heart';burst.textContent='♥';media.parentElement.style.position='relative';media.parentElement.append(burst);setTimeout(()=>burst.remove(),850);await toggleLike(col,id,d)}}catch(e){console.warn('Double-tap like failed',e)}
+  }else lastMediaTap=now;
+ };
+ d.addEventListener('click',likeFromMedia);
+ d.addEventListener('dblclick',ev=>{if(ev.target.closest('img.media')){ev.preventDefault();ev.stopPropagation();}});
  hydratePrivateMedia(d);return d}
 async function toggleLike(col,id,card){if(!me){openAuth();return}try{const r=itemRef(col,id).collection("likes").doc(me.uid);const st=itemStats.get(col+"/"+id)||await loadItemStats(col,id);if(st.liked){await r.delete();st.liked=false;st.count=Math.max(0,st.count-1)}else{await r.set({uid:me.uid,createdAt:stamp()});st.liked=true;st.count++;const it=await itemRef(col,id).get();if(it.exists)createNotification(it.data().uid,"like","liked your post",{postId:id}).catch(console.error)}paintLike(card,st)}catch(e){alert("Like failed: "+e.message)}}
 async function toggleComments(col,id,card){
