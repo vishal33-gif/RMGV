@@ -443,6 +443,26 @@ body{background:#fbfaff!important}
  #tab-messages .chat-main{min-height:calc(100dvh - 155px)!important}
  #tab-messages .chatbox{height:calc(100dvh - 245px)!important;min-height:200px!important}
 }
+
+/* v13: story add on the left + immersive single-post feed */
+#tab-home .story-panel{display:flex!important;align-items:flex-start!important;gap:12px!important;}
+#tab-home .story-add-wrap{order:-1!important;flex:0 0 66px!important;margin:0!important;}
+#tab-home .storyrow{order:0!important;flex:1 1 auto!important;min-width:0!important;}
+#tab-home .story-add-wrap .file-plus{width:62px!important;height:62px!important;border-radius:50%!important;}
+#tab-home .composer-panel,#tab-home .post-composer,#tab-home [data-role="post-composer"]{display:none!important;}
+#tab-home #feed{width:100%!important;max-width:none!important;margin:0!important;}
+#tab-home #feed>.panel{width:100%!important;max-width:none!important;min-height:calc(100dvh - 160px)!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;margin:0!important;padding:12px 0 16px!important;border:0!important;border-bottom:1px solid #eee8f5!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;scroll-snap-align:start!important;}
+#tab-home #feed .posthead{flex:0 0 auto!important;padding:0 12px 10px!important;}
+#tab-home #feed .post-text{flex:0 0 auto!important;padding:0 12px!important;margin:4px 0 10px!important;}
+#tab-home #feed .media{display:block!important;flex:1 1 auto!important;width:100vw!important;max-width:100vw!important;height:calc(100dvh - 300px)!important;min-height:52vh!important;max-height:none!important;margin-left:calc(50% - 50vw)!important;object-fit:contain!important;border-radius:0!important;background:#fff!important;}
+#tab-home #feed .icon-actions,#tab-home #feed .like-count,#tab-home #feed .comments-box{flex:0 0 auto!important;padding-left:12px!important;padding-right:12px!important;}
+#tab-home #feed .icon-actions{margin-top:10px!important;}
+@media(max-width:600px){
+ #tab-home .story-add-wrap{flex-basis:62px!important;}
+ #tab-home .story-add-wrap .file-plus{width:58px!important;height:58px!important;}
+ #tab-home #feed>.panel{min-height:calc(100dvh - 145px)!important;}
+ #tab-home #feed .media{height:calc(100dvh - 280px)!important;min-height:55vh!important;}
+}
 </style>
 </head>
 <body>
