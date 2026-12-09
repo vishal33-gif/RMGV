@@ -396,6 +396,49 @@ body{background:#fbfaff!important}
 
 .doubletap-heart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.35);font-size:104px;line-height:1;color:#ff3f78;text-shadow:0 4px 18px #0003;pointer-events:none;z-index:8;animation:rmgvHeartPop .78s ease-out forwards}
 @keyframes rmgvHeartPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}65%{opacity:1;transform:translate(-50%,-50%) scale(.95)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+
+/* RMGV Home Instagram action row refresh */
+#tab-home .composer-heading{display:none!important}
+#tab-home .composer-panel{grid-template-columns:1fr auto;gap:8px;padding:10px 12px!important}
+#tab-home .composer-panel #postText{grid-column:1/-1;min-height:42px}
+#feed .icon-actions{display:flex!important;align-items:center!important;gap:17px!important;padding:2px 3px!important;margin-top:9px!important;flex-wrap:nowrap!important}
+#feed .icon-actions .icon-action{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:30px!important;height:34px!important;min-width:30px!important;padding:2px!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#26232b!important;opacity:1!important}
+#feed .icon-actions .icon-action svg{display:block!important;width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#feed .icon-actions .icon-action.liked{color:#e44772!important}
+#feed .icon-actions .icon-action.liked svg{fill:#e44772!important;stroke:#e44772!important}
+#feed .icon-actions .extra-action{margin-left:auto!important}
+#feed .icon-actions [data-act="delete"],#feed .icon-actions [data-act="block"],#feed .icon-actions [data-act="report"]{width:26px!important;min-width:26px!important;font-size:17px!important}
+#feed .like-count{font-size:13px!important;font-weight:700!important;color:#26232b!important;margin:3px 0 7px!important;padding:0 3px!important}
+#feed .posthead,#feed .post-text{color:#26232b!important}
+#feed>.panel{background:#fff!important;border:1px solid #eeeaf3!important;box-shadow:0 2px 12px #29203b0a!important}
+#feed .media{background:#f7f5fa!important}
+
+/* RMGV community / followers list refresh */
+.community-shell{padding:18px!important;border:1px solid #eeeaf5!important;border-radius:26px!important;background:linear-gradient(180deg,#fff 0%,#fcfaff 100%)!important;box-shadow:0 8px 28px #34245b0b!important}
+.community-shell>.row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin-bottom:16px!important}
+.community-shell>.row h2{font-size:25px!important;font-weight:800!important;letter-spacing:-.5px!important;color:#26223a!important;margin:0!important}
+.community-shell>.row button{min-height:48px!important;padding:0 20px!important;border-radius:16px!important;background:#29284f!important;color:#fff!important;border:1px solid #383765!important;font-weight:750!important;box-shadow:0 5px 14px #29284f20!important}
+.community-member-card{margin:12px 0!important;padding:16px!important;border-radius:23px!important;border:1px solid #eeeaf5!important;background:#fff!important;box-shadow:0 5px 18px #30234d0a!important}
+.community-member-head{display:flex!important;align-items:center!important;gap:13px!important;margin:0 0 15px!important;min-width:0!important}
+.community-member-avatar{width:62px!important;height:62px!important;min-width:62px!important;border:3px solid #e5dafa!important;box-shadow:0 0 0 3px #f8f4ff!important;object-fit:cover!important}
+.community-member-info{min-width:0!important;flex:1!important}
+.community-member-name{display:block!important;font-size:17px!important;line-height:1.25!important;font-weight:800!important;color:#28243a!important;overflow-wrap:anywhere!important}
+.community-member-bio{font-size:13px!important;color:#938ba4!important;margin-top:4px!important}
+.community-member-actions{display:flex!important;flex-wrap:wrap!important;gap:9px!important;margin:0!important}
+.community-member-actions button{min-height:43px!important;padding:9px 15px!important;border-radius:14px!important;border:1px solid #e6e1ef!important;background:#f8f6fc!important;color:#302b43!important;font-size:14px!important;font-weight:700!important;box-shadow:none!important}
+.community-member-actions button:first-child:not(:only-child){background:#eeebfa!important;border-color:#dcd3f2!important;color:#51417f!important}
+.community-member-actions button:disabled{opacity:.65!important}
+@media(max-width:600px){
+ .community-shell{padding:14px 12px!important;border-radius:22px!important}
+ .community-shell>.row h2{font-size:23px!important}
+ .community-shell>.row button{min-height:44px!important;padding:0 14px!important;font-size:13px!important}
+ .community-member-card{padding:14px!important;border-radius:20px!important}
+ .community-member-avatar{width:58px!important;height:58px!important;min-width:58px!important}
+ .community-member-name{font-size:16px!important}
+ .community-member-actions{gap:8px!important}
+ .community-member-actions button{min-height:41px!important;padding:8px 12px!important;font-size:13px!important}
+}
+
 </style>
 <style>
 /* Instagram-style direct messages: inbox list first, then focused conversation */
@@ -563,7 +606,7 @@ body{background:#fbfaff!important}
   <div class="profile-posts-section"><div class="profile-content-tabs"><div class="profile-content-tab active" aria-label="Posts"><span>▦</span> POSTS</div></div><div id="myProfilePosts" class="profile-post-grid"></div></div>
  </section>
 
- <section id="tab-community" class="section"><div class="panel"><div class="row"><h2 id="communityTitle">Followers</h2><button class="ghost" onclick="showTab('search')">Back to Search</button></div><div id="communityList" class="muted">Loading…</div></div></section>
+ <section id="tab-community" class="section"><div class="panel community-shell"><div class="row"><h2 id="communityTitle">Followers</h2><button class="ghost" onclick="showTab('search')">Back to Search</button></div><div id="communityList" class="muted">Loading…</div></div></section>
 
  <section id="tab-settings" class="section"><div class="panel"><h2>Settings & privacy</h2><p class="muted">Manage your account and safety.</p><button id="settingsLogout" class="danger" onclick="logout()">↪ Log out</button><input id="blockEmail" class="field" placeholder="Member phone number to block"><button class="ghost" onclick="blockMember()">Block member</button><input id="reportEmail" class="field" placeholder="Member phone number to report"><input id="reportReason" class="field" placeholder="Reason for report"><button class="danger" onclick="reportMember()">Submit report</button><p id="settingsMsg" class="muted small"></p><div class="notice">Media privacy requires the Supabase Videos bucket to be Private and the rmgv-upload Edge Function to be deployed with Firebase Admin credentials. Older public-URL media must be re-uploaded.</div></div></section>
 </main>
@@ -817,7 +860,7 @@ async function respondFollowRequest(requesterUid,accept){
  }catch(e){alert("Could not update follow request: "+e.message)}
 }
 async function showFollowList(kind,uid,title){if(!me)return;showTab("community");$("communityTitle").textContent=title;const box=$("communityList");box.textContent="Loading…";try{const snap=await db.collection("users").doc(uid).collection(kind).limit(100).get();box.innerHTML="";if(snap.empty){box.textContent="No members yet.";return}for(const f of snap.docs){const person=await db.collection("users").doc(f.id).get();if(person.exists)await renderPersonCard(f.id,person.data(),box)} }catch(e){box.textContent="Could not load list: "+e.message}}
-async function renderPersonCard(uid,data,parent){const card=document.createElement("div");card.className="panel";card.style.margin="8px 0";const head=document.createElement("div");head.className="posthead";const avatar=document.createElement("img");avatar.className="avatar";setAvatar(avatar,data.photo);const info=document.createElement("div");const name=document.createElement("strong");name.textContent=data.name||"RMGV Member";const bio=document.createElement("div");bio.className="muted small";bio.textContent=data.bio||"RMGV member";info.append(name,bio);head.append(avatar,info);card.append(head);const actions=document.createElement("div");actions.className="actions";if(uid!==me.uid){const btn=document.createElement("button");btn.className="ghost";btn.textContent="Checking…";btn.disabled=true;actions.append(btn);Promise.all([db.collection("users").doc(me.uid).collection("following").doc(uid).get(),db.collection("users").doc(uid).collection("followRequests").doc(me.uid).get()]).then(([s,r])=>{btn.disabled=false;btn.textContent=s.exists?"Following · Unfollow":(r.exists&&r.data().status==="pending"?"Requested · Cancel":"＋ Follow");btn.onclick=()=>followUser(uid,data)}).catch(e=>{btn.textContent="Follow status unavailable";console.warn(e)})}const messageBtn=document.createElement("button");messageBtn.className="ghost";messageBtn.textContent="Message";messageBtn.onclick=()=>startChatWithUid(uid,data.name||"RMGV Member",data);actions.append(messageBtn);if(data.privacy!=="private"){const followersBtn=document.createElement("button");followersBtn.className="ghost";followersBtn.textContent="Followers";followersBtn.onclick=()=>showFollowList("followers",uid,(data.name||"Member")+" · Followers");const followingBtn=document.createElement("button");followingBtn.className="ghost";followingBtn.textContent="Following";followingBtn.onclick=()=>showFollowList("following",uid,(data.name||"Member")+" · Following");actions.append(followersBtn,followingBtn)}card.append(actions);parent.append(card)}
+async function renderPersonCard(uid,data,parent){const card=document.createElement("div");card.className="panel community-member-card";const head=document.createElement("div");head.className="posthead community-member-head";const avatar=document.createElement("img");avatar.className="avatar community-member-avatar";setAvatar(avatar,data.photo);const info=document.createElement("div");info.className="community-member-info";const name=document.createElement("strong");name.className="community-member-name";name.textContent=data.name||"RMGV Member";const bio=document.createElement("div");bio.className="muted small community-member-bio";bio.textContent=data.bio||"RMGV member";info.append(name,bio);head.append(avatar,info);card.append(head);const actions=document.createElement("div");actions.className="actions community-member-actions";if(uid!==me.uid){const btn=document.createElement("button");btn.className="ghost";btn.textContent="Checking…";btn.disabled=true;actions.append(btn);Promise.all([db.collection("users").doc(me.uid).collection("following").doc(uid).get(),db.collection("users").doc(uid).collection("followRequests").doc(me.uid).get()]).then(([s,r])=>{btn.disabled=false;btn.textContent=s.exists?"Following · Unfollow":(r.exists&&r.data().status==="pending"?"Requested · Cancel":"＋ Follow");btn.onclick=()=>followUser(uid,data)}).catch(e=>{btn.textContent="Follow status unavailable";console.warn(e)})}const messageBtn=document.createElement("button");messageBtn.className="ghost";messageBtn.textContent="Message";messageBtn.onclick=()=>startChatWithUid(uid,data.name||"RMGV Member",data);actions.append(messageBtn);if(data.privacy!=="private"){const followersBtn=document.createElement("button");followersBtn.className="ghost";followersBtn.textContent="Followers";followersBtn.onclick=()=>showFollowList("followers",uid,(data.name||"Member")+" · Followers");const followingBtn=document.createElement("button");followingBtn.className="ghost";followingBtn.textContent="Following";followingBtn.onclick=()=>showFollowList("following",uid,(data.name||"Member")+" · Following");actions.append(followersBtn,followingBtn)}card.append(actions);parent.append(card)}
 async function uploadToStorage(file,folder){
  if(!me||!auth.currentUser)throw Error("Please log in before uploading.");
  if(!file)throw Error("Choose a file first.");
@@ -1049,20 +1092,3 @@ startAuthListener();
 </script>
 </body>
 </html>
-
-
-/* RMGV Home Instagram action row refresh */
-#tab-home .composer-heading{display:none!important}
-#tab-home .composer-panel{grid-template-columns:1fr auto;gap:8px;padding:10px 12px!important}
-#tab-home .composer-panel #postText{grid-column:1/-1;min-height:42px}
-#feed .icon-actions{display:flex!important;align-items:center!important;gap:17px!important;padding:2px 3px!important;margin-top:9px!important;flex-wrap:nowrap!important}
-#feed .icon-actions .icon-action{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:30px!important;height:34px!important;min-width:30px!important;padding:2px!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#26232b!important;opacity:1!important}
-#feed .icon-actions .icon-action svg{display:block!important;width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-#feed .icon-actions .icon-action.liked{color:#e44772!important}
-#feed .icon-actions .icon-action.liked svg{fill:#e44772!important;stroke:#e44772!important}
-#feed .icon-actions .extra-action{margin-left:auto!important}
-#feed .icon-actions [data-act="delete"],#feed .icon-actions [data-act="block"],#feed .icon-actions [data-act="report"]{width:26px!important;min-width:26px!important;font-size:17px!important}
-#feed .like-count{font-size:13px!important;font-weight:700!important;color:#26232b!important;margin:3px 0 7px!important;padding:0 3px!important}
-#feed .posthead,#feed .post-text{color:#26232b!important}
-#feed>.panel{background:#fff!important;border:1px solid #eeeaf3!important;box-shadow:0 2px 12px #29203b0a!important}
-#feed .media{background:#f7f5fa!important}
