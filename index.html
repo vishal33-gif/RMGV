@@ -464,6 +464,32 @@ body{background:#fbfaff!important}
  #tab-home #feed .media{height:calc(100dvh - 280px)!important;min-height:55vh!important;}
 }
 </style>
+
+<style id="rmgv-v14-like-icon-fix">
+/* Keep feed action icons purple; heart is outline until liked */
+#tab-home #feed .icon-actions .icon-action,
+#feed .icon-actions .icon-action{
+  color:#7657bd!important;
+  background:transparent!important;
+  border:0!important;
+}
+#tab-home #feed .icon-actions .icon-action svg,
+#feed .icon-actions .icon-action svg{
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:2.1!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+#tab-home #feed .icon-actions .icon-action.liked,
+#feed .icon-actions .icon-action.liked{color:#e53968!important}
+#tab-home #feed .icon-actions .icon-action.liked svg,
+#feed .icon-actions .icon-action.liked svg{
+  fill:#e53968!important;
+  stroke:#e53968!important;
+}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="topin"><div class="brand" onclick="showTab('home')">RMGV</div><div class="row top-actions" style="flex:0;align-items:center"><span id="who" class="muted small"></span><img id="topProfileAvatar" class="avatar top-profile-avatar" alt="My profile" onclick="showTab('profile')"><button class="top-action" title="Notifications" onclick="showTab('notifications')">♡ <span id="notificationBadge" class="pill hidden">0</span></button><button class="top-action top-menu-button" title="More features" aria-label="More features" onclick="showMoreMenu()">☰</button><button id="logout" class="ghost hidden" onclick="logout()">Log out</button></div></div></header>
